@@ -1,0 +1,117 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfcf40564157e234c8dc294d84695a33, type: 3}
+  m_Name: Mood_Knight
+  m_EditorClassIdentifier: Assembly-CSharp::Echoheart.World.AtmosphereMood
+  SunColor: {r: 1, g: 0.72, b: 0.4, a: 1}
+  SunIntensity: 1.5
+  SunPitch: 20
+  SunYaw: 215
+  SkyLight: {r: 0.42, g: 0.46, b: 0.6, a: 1}
+  HorizonLight: {r: 0.52, g: 0.43, b: 0.4, a: 1}
+  GroundLight: {r: 0.27, g: 0.2, b: 0.15, a: 1}
+  FogColor: {r: 0.52, g: 0.45, b: 0.43, a: 1}
+  FogStart: 18
+  FogEnd: 170
+  SkyTop: {r: 0.14, g: 0.18, b: 0.3, a: 1}
+  SkyHorizon: {r: 0.94, g: 0.62, b: 0.3, a: 1}
+  SkyBottom: {r: 0.3, g: 0.22, b: 0.2, a: 1}
+  CloudColor: {r: 0.55, g: 0.4, b: 0.36, a: 1}
+  CloudAmount: 0.72
+  Exposure: 0.15
+  Contrast: 18
+  Saturation: -10
+  ColorFilter: {r: 1, g: 0.97, b: 0.93, a: 1}
+  Warmth: 8
+  ShadowTint: {r: 0.4, g: 0.46, b: 0.62, a: 1}
+  HighlightTint: {r: 0.72, g: 0.55, b: 0.34, a: 1}
+  Vignette: 0.34
+  Bloom: 1.5
+  BloomThreshold: 0.95
+  Heat: 0
+  RayStrength: 0.7
+  RayColor: {r: 1, g: 0.74, b: 0.36, a: 1}
+  Wind: 1.2
+  CloudShadow: 0.45
+  Ambience: {fileID: 8300000, guid: 9470f53e29aa85f48a87242c3d7971ad, type: 3}
+  AmbienceVolume: 0.45
+  Detail: {fileID: 8300000, guid: 608eea196df16c841929b8be67ef5988, type: 3}
+  DetailVolume: 0.4
+  MusicLevel: 0.8
+  WorldAmbienceLevel: 0.2
+  Variation: 0.95
+  ShadowFill: {r: 0.015, g: 0.025, b: 0.075, a: 1}
+  RimLight: {r: 0.7, g: 0.45, b: 0.16, a: 1}
+  SurfaceTint: {r: 0.52, g: 0.46, b: 0.34, a: 0.35}
+  Snow: 0
+  Scorch: 0
+  LavaCracks: 0
+  Glints: {r: 1, g: 1, b: 1, a: 0}
+  MistColor: {r: 0.68, g: 0.56, b: 0.46, a: 1}
+  MistTop: 5
+  MistDepth: 6
+  MistDistance: 35
+  MistStrength: 0.5
+  SunScatter: 0.3
+  GrassTips: {r: 0.72, g: 0.52, b: 0.18, a: 0.65}
+  GrassGlow: {r: 0, g: 0, b: 0, a: 1}
+  GrassHeight: 1.15
+  Flowers: 0.15
+  WaterShallow: {r: 0.2, g: 0.3, b: 0.34, a: 1}
+  WaterDeep: {r: 0.05, g: 0.08, b: 0.14, a: 1}
+  Frozen: 0
+  Molten: 0
+  SunSize: 1.1
+  Ridges: {r: 0.2, g: 0.19, b: 0.28, a: 1}
+  Stars: 0
+  Aurora: {r: 0.2, g: 1, b: 0.6, a: 0}
+  Nebula: {r: 0.5, g: 0.2, b: 0.9, a: 0}
+  Particles:
+  - Name: Golden dust
+    Material: {fileID: 2100000, guid: f828a8b090dc21e44b690d5ac0a096c9, type: 2}
+    PerSecond: 18
+    Size: {x: 0.03, y: 0.07}
+    Lifetime: {x: 5, y: 8}
+    ColorA: {r: 1, g: 0.8, b: 0.4, a: 0.9}
+    ColorB: {r: 1, g: 0.64, b: 0.24, a: 0.7}
+    Velocity: {x: 0.5, y: 0.06, z: 0.1}
+    Turbulence: 0.35
+    Box: {x: 26, y: 6, z: 26}
+    Lift: 2.5
+    Spin: 0
+    Stretch: 0
+  - Name: Blown leaves
+    Material: {fileID: 2100000, guid: 09a55b0f2d15f4e4a9097ad03fdcb07e, type: 2}
+    PerSecond: 5
+    Size: {x: 0.1, y: 0.18}
+    Lifetime: {x: 5, y: 8}
+    ColorA: {r: 0.66, g: 0.18, b: 0.08, a: 1}
+    ColorB: {r: 0.8, g: 0.46, b: 0.1, a: 1}
+    Velocity: {x: 1.6, y: -0.4, z: 0.4}
+    Turbulence: 0.7
+    Box: {x: 30, y: 5, z: 30}
+    Lift: 4
+    Spin: 130
+    Stretch: 0
+  - Name: Ground mist
+    Material: {fileID: 2100000, guid: 1fa3c8b430c0f8241b158681dff52dda, type: 2}
+    PerSecond: 2.5
+    Size: {x: 4, y: 8}
+    Lifetime: {x: 8, y: 12}
+    ColorA: {r: 0.74, g: 0.62, b: 0.52, a: 0.14}
+    ColorB: {r: 0.6, g: 0.52, b: 0.52, a: 0.09}
+    Velocity: {x: 0.5, y: 0, z: 0.1}
+    Turbulence: 0.1
+    Box: {x: 40, y: 1, z: 40}
+    Lift: 0.4
+    Spin: 4
+    Stretch: 0

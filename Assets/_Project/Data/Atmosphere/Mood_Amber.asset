@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfcf40564157e234c8dc294d84695a33, type: 3}
+  m_Name: Mood_Amber
+  m_EditorClassIdentifier: Assembly-CSharp::Echoheart.World.AtmosphereMood
+  SunColor: {r: 1, g: 0.7, b: 0.38, a: 1}
+  SunIntensity: 1.65
+  SunPitch: 28
+  SunYaw: 255
+  SkyLight: {r: 0.52, g: 0.46, b: 0.52, a: 1}
+  HorizonLight: {r: 0.52, g: 0.38, b: 0.24, a: 1}
+  GroundLight: {r: 0.24, g: 0.16, b: 0.09, a: 1}
+  FogColor: {r: 0.74, g: 0.52, b: 0.32, a: 1}
+  FogStart: 25
+  FogEnd: 200
+  SkyTop: {r: 0.3, g: 0.38, b: 0.62, a: 1}
+  SkyHorizon: {r: 0.98, g: 0.7, b: 0.42, a: 1}
+  SkyBottom: {r: 0.38, g: 0.26, b: 0.18, a: 1}
+  CloudColor: {r: 1, g: 0.82, b: 0.62, a: 1}
+  CloudAmount: 0.42
+  Exposure: 0.12
+  Contrast: 12
+  Saturation: 14
+  ColorFilter: {r: 1, g: 0.97, b: 0.92, a: 1}
+  Warmth: 14
+  ShadowTint: {r: 0.46, g: 0.47, b: 0.6, a: 1}
+  HighlightTint: {r: 0.7, g: 0.54, b: 0.34, a: 1}
+  Vignette: 0.26
+  Bloom: 1.4
+  BloomThreshold: 0.95
+  Heat: 0
+  RayStrength: 0.6
+  RayColor: {r: 1, g: 0.68, b: 0.34, a: 1}
+  Wind: 0.85
+  CloudShadow: 0.25
+  Ambience: {fileID: 8300000, guid: 9470f53e29aa85f48a87242c3d7971ad, type: 3}
+  AmbienceVolume: 0.38
+  Detail: {fileID: 8300000, guid: f35207f70158d994586c2d078b05ebfe, type: 3}
+  DetailVolume: 0.14
+  MusicLevel: 0.85
+  WorldAmbienceLevel: 0.7
+  Particles:
+  - Name: Amber leaves
+    Material: {fileID: 2100000, guid: 09a55b0f2d15f4e4a9097ad03fdcb07e, type: 2}
+    PerSecond: 7
+    Size: {x: 0.13, y: 0.24}
+    Lifetime: {x: 6, y: 9}
+    ColorA: {r: 0.95, g: 0.5, b: 0.12, a: 1}
+    ColorB: {r: 0.85, g: 0.26, b: 0.1, a: 1}
+    Velocity: {x: 1.2, y: -0.6, z: 0.4}
+    Turbulence: 0.8
+    Box: {x: 34, y: 3, z: 34}
+    Lift: 6
+    Spin: 150
+    Stretch: 0
+  - Name: Gold dust
+    Material: {fileID: 2100000, guid: f828a8b090dc21e44b690d5ac0a096c9, type: 2}
+    PerSecond: 12
+    Size: {x: 0.035, y: 0.08}
+    Lifetime: {x: 4, y: 8}
+    ColorA: {r: 1, g: 0.72, b: 0.28, a: 0.8}
+    ColorB: {r: 1, g: 0.9, b: 0.5, a: 0.5}
+    Velocity: {x: 0.35, y: 0.05, z: 0.1}
+    Turbulence: 0.4
+    Box: {x: 28, y: 6, z: 28}
+    Lift: 2
+    Spin: 0
+    Stretch: 0

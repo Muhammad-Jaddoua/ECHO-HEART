@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfcf40564157e234c8dc294d84695a33, type: 3}
+  m_Name: Mood_Pine
+  m_EditorClassIdentifier: Assembly-CSharp::Echoheart.World.AtmosphereMood
+  SunColor: {r: 0.8, g: 0.86, b: 0.94, a: 1}
+  SunIntensity: 0.95
+  SunPitch: 36
+  SunYaw: 250
+  SkyLight: {r: 0.46, g: 0.55, b: 0.66, a: 1}
+  HorizonLight: {r: 0.38, g: 0.46, b: 0.5, a: 1}
+  GroundLight: {r: 0.17, g: 0.21, b: 0.22, a: 1}
+  FogColor: {r: 0.5, g: 0.59, b: 0.65, a: 1}
+  FogStart: 6
+  FogEnd: 110
+  SkyTop: {r: 0.32, g: 0.44, b: 0.58, a: 1}
+  SkyHorizon: {r: 0.62, g: 0.7, b: 0.74, a: 1}
+  SkyBottom: {r: 0.26, g: 0.32, b: 0.36, a: 1}
+  CloudColor: {r: 0.8, g: 0.84, b: 0.88, a: 1}
+  CloudAmount: 0.72
+  Exposure: 0
+  Contrast: 8
+  Saturation: -6
+  ColorFilter: {r: 0.95, g: 0.98, b: 1, a: 1}
+  Warmth: -14
+  ShadowTint: {r: 0.42, g: 0.5, b: 0.62, a: 1}
+  HighlightTint: {r: 0.52, g: 0.52, b: 0.5, a: 1}
+  Vignette: 0.3
+  Bloom: 1
+  BloomThreshold: 1
+  Heat: 0
+  RayStrength: 0.28
+  RayColor: {r: 0.8, g: 0.9, b: 1, a: 1}
+  Wind: 0.4
+  CloudShadow: 0.2
+  Ambience: {fileID: 8300000, guid: 9470f53e29aa85f48a87242c3d7971ad, type: 3}
+  AmbienceVolume: 0.32
+  Detail: {fileID: 8300000, guid: f35207f70158d994586c2d078b05ebfe, type: 3}
+  DetailVolume: 0.08
+  MusicLevel: 0.7
+  WorldAmbienceLevel: 0.7
+  Particles:
+  - Name: Ground mist
+    Material: {fileID: 2100000, guid: 1fa3c8b430c0f8241b158681dff52dda, type: 2}
+    PerSecond: 4
+    Size: {x: 5, y: 9}
+    Lifetime: {x: 8, y: 12}
+    ColorA: {r: 0.78, g: 0.85, b: 0.9, a: 0.1}
+    ColorB: {r: 0.7, g: 0.78, b: 0.84, a: 0.07}
+    Velocity: {x: 0.35, y: 0, z: 0.1}
+    Turbulence: 0.1
+    Box: {x: 40, y: 1, z: 40}
+    Lift: 0.4
+    Spin: 6
+    Stretch: 0
+  - Name: Drifting seeds
+    Material: {fileID: 2100000, guid: f828a8b090dc21e44b690d5ac0a096c9, type: 2}
+    PerSecond: 6
+    Size: {x: 0.03, y: 0.06}
+    Lifetime: {x: 5, y: 8}
+    ColorA: {r: 0.8, g: 0.9, b: 1, a: 0.5}
+    ColorB: {r: 0.9, g: 0.95, b: 1, a: 0.35}
+    Velocity: {x: 0.2, y: -0.05, z: 0.05}
+    Turbulence: 0.3
+    Box: {x: 26, y: 6, z: 26}
+    Lift: 2.5
+    Spin: 0
+    Stretch: 0

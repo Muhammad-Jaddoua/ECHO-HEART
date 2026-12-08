@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfcf40564157e234c8dc294d84695a33, type: 3}
+  m_Name: Mood_BossFight
+  m_EditorClassIdentifier: Assembly-CSharp::Echoheart.World.AtmosphereMood
+  SunColor: {r: 1, g: 0.55, b: 0.4, a: 1}
+  SunIntensity: 1.25
+  SunPitch: 32
+  SunYaw: 255
+  SkyLight: {r: 0.48, g: 0.34, b: 0.52, a: 1}
+  HorizonLight: {r: 0.54, g: 0.28, b: 0.27, a: 1}
+  GroundLight: {r: 0.22, g: 0.09, b: 0.1, a: 1}
+  FogColor: {r: 0.22, g: 0.11, b: 0.16, a: 1}
+  FogStart: 18
+  FogEnd: 140
+  SkyTop: {r: 0.07, g: 0.04, b: 0.11, a: 1}
+  SkyHorizon: {r: 0.52, g: 0.17, b: 0.13, a: 1}
+  SkyBottom: {r: 0.1, g: 0.05, b: 0.08, a: 1}
+  CloudColor: {r: 0.2, g: 0.08, b: 0.12, a: 1}
+  CloudAmount: 0.8
+  Exposure: 0.32
+  Contrast: 20
+  Saturation: 4
+  ColorFilter: {r: 1, g: 0.95, b: 0.95, a: 1}
+  Warmth: 6
+  ShadowTint: {r: 0.52, g: 0.42, b: 0.62, a: 1}
+  HighlightTint: {r: 0.7, g: 0.48, b: 0.38, a: 1}
+  Vignette: 0.32
+  Bloom: 1.6
+  BloomThreshold: 0.95
+  Heat: 0
+  RayStrength: 0
+  RayColor: {r: 1, g: 0.4, b: 0.3, a: 1}
+  Wind: 1.3
+  CloudShadow: 0.35
+  Ambience: {fileID: 8300000, guid: 689e0d10ead26374d8b0e65af8bcdd63, type: 3}
+  AmbienceVolume: 0.28
+  Detail: {fileID: 8300000, guid: 644ef5237dfdd57439e9d81bca4a57c9, type: 3}
+  DetailVolume: 0.35
+  MusicLevel: 1.1
+  WorldAmbienceLevel: 0
+  Particles:
+  - Name: Fight embers
+    Material: {fileID: 2100000, guid: 9f7a0c17826495244b506773d030a1ca, type: 2}
+    PerSecond: 22
+    Size: {x: 0.035, y: 0.09}
+    Lifetime: {x: 3, y: 5}
+    ColorA: {r: 1, g: 0.46, b: 0.14, a: 1}
+    ColorB: {r: 1, g: 0.22, b: 0.12, a: 0.9}
+    Velocity: {x: 0.5, y: 1.1, z: 0.2}
+    Turbulence: 0.7
+    Box: {x: 28, y: 2, z: 28}
+    Lift: 0.3
+    Spin: 0
+    Stretch: 0

@@ -32,6 +32,10 @@ distant tree LODs are derived with Blender. The original forest atlas is unchang
 
 Engine/packages: Unity 6 (URP, Input System, Cinemachine, ProBuilder, AI Navigation). Unity Technologies.
 
+Atmosphere (AnimationPolish_V5): the sounds in `Assets/_Project/Audio/SFX/Atmosphere` (4 bush rustles, 10 area loops)
+and the sprites in `Assets/_Project/Materials/Atmosphere` were synthesised by script for Echoheart; no third-party
+source material.
+
 ## Project-original V1.5 presentation
 
 The six environment/Guardian music loops, three ambience loops, and 23 sound effects in

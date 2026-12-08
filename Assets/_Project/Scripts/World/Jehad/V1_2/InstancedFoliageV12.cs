@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -28,6 +29,21 @@ namespace Echoheart.World
         [SerializeField] private Batch[] _batches;
         private Matrix4x4[][] _matrices;
         private readonly Plane[] _planes = new Plane[6];
+
+        public Material Material => _material;
+        /// <summary>Draws with another material (e.g. a wind shader) without touching the saved one.</summary>
+        public Material MaterialOverride { get; set; }
+
+        /// <summary>Adds every plant's mesh and world matrix to the list.</summary>
+        public void Collect(List<(Mesh mesh, Matrix4x4 matrix)> into)
+        {
+            if (_matrices == null) Initialize();
+            if (_matrices == null) return;
+            Matrix4x4 root = transform.localToWorldMatrix;
+            for (int b = 0; b < _batches.Length; b++)
+                foreach (Matrix4x4 matrix in _matrices[b])
+                    into.Add((_batches[b].Mesh, root * matrix));
+        }
 
         private void OnEnable()
         {
@@ -82,7 +98,7 @@ namespace Echoheart.World
                     Mathf.Abs(x.y) + Mathf.Abs(y.y) + Mathf.Abs(z.y),
                     Mathf.Abs(x.z) + Mathf.Abs(y.z) + Mathf.Abs(z.z)) * 2f);
                 if (!GeometryUtility.TestPlanesAABB(_planes, bounds)) continue;
-                var parameters = new RenderParams(_material)
+                var parameters = new RenderParams(MaterialOverride != null ? MaterialOverride : _material)
                 {
                     worldBounds = bounds,
                     camera = camera,

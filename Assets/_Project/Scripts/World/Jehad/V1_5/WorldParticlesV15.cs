@@ -18,6 +18,8 @@ namespace Echoheart.World
         private ParticleSystem _ambient;
         private int _next;
         public int BurstCapacity => _pool.Length;
+        /// <summary>Off when something else (the Atmosphere prefab) fills the air.</summary>
+        public bool AmbientMotes { get; set; } = true;
 
         private ParticleSystem Create(string label, int maximum)
         {
@@ -50,7 +52,7 @@ namespace Echoheart.World
         private void Update()
         {
             if (_ambient == null || _player == null || _audio == null || _flow == null) return;
-            bool show = _flow.State == GameState.Playing && _audio.Region != MusicRegionV15.Guardian;
+            bool show = AmbientMotes && _flow.State == GameState.Playing && _audio.Region != MusicRegionV15.Guardian;
             if (!show) { if (_ambient.isPlaying) _ambient.Stop(false, ParticleSystemStopBehavior.StopEmitting); return; }
             _ambient.transform.position = _player.position + Vector3.up * 2f;
             var main = _ambient.main;

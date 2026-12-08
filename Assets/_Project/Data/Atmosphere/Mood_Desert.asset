@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfcf40564157e234c8dc294d84695a33, type: 3}
+  m_Name: Mood_Desert
+  m_EditorClassIdentifier: Assembly-CSharp::Echoheart.World.AtmosphereMood
+  SunColor: {r: 1, g: 0.93, b: 0.72, a: 1}
+  SunIntensity: 2
+  SunPitch: 62
+  SunYaw: 260
+  SkyLight: {r: 0.8, g: 0.78, b: 0.74, a: 1}
+  HorizonLight: {r: 0.8, g: 0.66, b: 0.46, a: 1}
+  GroundLight: {r: 0.54, g: 0.4, b: 0.24, a: 1}
+  FogColor: {r: 0.95, g: 0.82, b: 0.58, a: 1}
+  FogStart: 20
+  FogEnd: 200
+  SkyTop: {r: 0.38, g: 0.6, b: 0.83, a: 1}
+  SkyHorizon: {r: 1, g: 0.88, b: 0.62, a: 1}
+  SkyBottom: {r: 0.72, g: 0.56, b: 0.34, a: 1}
+  CloudColor: {r: 1, g: 0.95, b: 0.85, a: 1}
+  CloudAmount: 0.08
+  Exposure: 0.28
+  Contrast: 6
+  Saturation: -4
+  ColorFilter: {r: 1, g: 0.96, b: 0.86, a: 1}
+  Warmth: 24
+  ShadowTint: {r: 0.52, g: 0.46, b: 0.52, a: 1}
+  HighlightTint: {r: 0.72, g: 0.6, b: 0.36, a: 1}
+  Vignette: 0.2
+  Bloom: 1.7
+  BloomThreshold: 0.85
+  Heat: 0.75
+  RayStrength: 0.1
+  RayColor: {r: 1, g: 0.9, b: 0.6, a: 1}
+  Wind: 1.1
+  CloudShadow: 0
+  Ambience: {fileID: 8300000, guid: 73c8659da1139eb4796cf017534a6fa6, type: 3}
+  AmbienceVolume: 0.45
+  Detail: {fileID: 0}
+  DetailVolume: 0
+  MusicLevel: 0.7
+  WorldAmbienceLevel: 0
+  Particles:
+  - Name: Blown sand
+    Material: {fileID: 2100000, guid: 61f0fbd1f25409346bbe41b9514d5da3, type: 2}
+    PerSecond: 70
+    Size: {x: 0.02, y: 0.06}
+    Lifetime: {x: 2, y: 3.5}
+    ColorA: {r: 0.98, g: 0.82, b: 0.52, a: 0.8}
+    ColorB: {r: 0.9, g: 0.7, b: 0.4, a: 0.5}
+    Velocity: {x: 7, y: 0.05, z: 2}
+    Turbulence: 0.5
+    Box: {x: 34, y: 3, z: 34}
+    Lift: 1
+    Spin: 0
+    Stretch: 4
+  - Name: Dust haze
+    Material: {fileID: 2100000, guid: 1fa3c8b430c0f8241b158681dff52dda, type: 2}
+    PerSecond: 2.5
+    Size: {x: 4, y: 8}
+    Lifetime: {x: 5, y: 8}
+    ColorA: {r: 0.95, g: 0.8, b: 0.55, a: 0.1}
+    ColorB: {r: 0.9, g: 0.72, b: 0.45, a: 0.06}
+    Velocity: {x: 3, y: 0, z: 0.8}
+    Turbulence: 0.2
+    Box: {x: 40, y: 2, z: 40}
+    Lift: 0.8
+    Spin: 8
+    Stretch: 0

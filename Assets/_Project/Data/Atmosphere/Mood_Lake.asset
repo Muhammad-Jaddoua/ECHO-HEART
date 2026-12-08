@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfcf40564157e234c8dc294d84695a33, type: 3}
+  m_Name: Mood_Lake
+  m_EditorClassIdentifier: Assembly-CSharp::Echoheart.World.AtmosphereMood
+  SunColor: {r: 0.9, g: 0.95, b: 0.92, a: 1}
+  SunIntensity: 1.15
+  SunPitch: 38
+  SunYaw: 255
+  SkyLight: {r: 0.48, g: 0.64, b: 0.74, a: 1}
+  HorizonLight: {r: 0.38, g: 0.52, b: 0.54, a: 1}
+  GroundLight: {r: 0.18, g: 0.25, b: 0.24, a: 1}
+  FogColor: {r: 0.52, g: 0.72, b: 0.76, a: 1}
+  FogStart: 28
+  FogEnd: 210
+  SkyTop: {r: 0.22, g: 0.45, b: 0.72, a: 1}
+  SkyHorizon: {r: 0.7, g: 0.86, b: 0.86, a: 1}
+  SkyBottom: {r: 0.22, g: 0.36, b: 0.4, a: 1}
+  CloudColor: {r: 0.94, g: 0.98, b: 1, a: 1}
+  CloudAmount: 0.38
+  Exposure: 0
+  Contrast: 9
+  Saturation: 10
+  ColorFilter: {r: 0.96, g: 1, b: 1, a: 1}
+  Warmth: -12
+  ShadowTint: {r: 0.38, g: 0.53, b: 0.6, a: 1}
+  HighlightTint: {r: 0.56, g: 0.55, b: 0.46, a: 1}
+  Vignette: 0.2
+  Bloom: 1.5
+  BloomThreshold: 0.9
+  Heat: 0
+  RayStrength: 0.25
+  RayColor: {r: 0.8, g: 0.96, b: 1, a: 1}
+  Wind: 0.45
+  CloudShadow: 0.22
+  Ambience: {fileID: 8300000, guid: f219be2f9619d614087d403f0a33fdb6, type: 3}
+  AmbienceVolume: 0.22
+  Detail: {fileID: 8300000, guid: 9470f53e29aa85f48a87242c3d7971ad, type: 3}
+  DetailVolume: 0.14
+  MusicLevel: 0.8
+  WorldAmbienceLevel: 1
+  Particles:
+  - Name: Fireflies
+    Material: {fileID: 2100000, guid: 9f7a0c17826495244b506773d030a1ca, type: 2}
+    PerSecond: 9
+    Size: {x: 0.045, y: 0.09}
+    Lifetime: {x: 4, y: 7}
+    ColorA: {r: 0.7, g: 1, b: 0.4, a: 1}
+    ColorB: {r: 0.4, g: 1, b: 0.8, a: 0.9}
+    Velocity: {x: 0.05, y: 0.06, z: 0.02}
+    Turbulence: 0.9
+    Box: {x: 30, y: 3, z: 30}
+    Lift: 1.2
+    Spin: 0
+    Stretch: 0

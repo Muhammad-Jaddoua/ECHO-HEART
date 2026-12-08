@@ -1,0 +1,244 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &7969859262938498380
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3282027601894744375}
+  - component: {fileID: 3661897499368684396}
+  - component: {fileID: 636723615409500149}
+  - component: {fileID: 799686269508685304}
+  - component: {fileID: 7060120376261158814}
+  - component: {fileID: 4116902272457427804}
+  - component: {fileID: 4732599157015570855}
+  - component: {fileID: 5392485960841649988}
+  - component: {fileID: 5990815878509623225}
+  - component: {fileID: 241142593992129654}
+  - component: {fileID: 2636482767603557041}
+  m_Layer: 0
+  m_Name: Atmosphere
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3282027601894744375
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7969859262938498380}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3661897499368684396
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7969859262938498380}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d03d26c7e528bd449a2dc9ab80369ba9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Echoheart.World.AtmosphereDirector
+  _baseMood: {fileID: 11400000, guid: 329ad918a0e60054b92a477406504a9d, type: 2}
+  _bossFightMood: {fileID: 11400000, guid: f1b4835d400a76249af0eacef65181a9, type: 2}
+  _titleMood: {fileID: 11400000, guid: 5cd57257ca35c87409c41278011679ee, type: 2}
+  _blendSeconds: 2.5
+  _mutedSaturation: -8
+  _restoredSaturation: 25
+  _controlSun: 1
+  _controlFog: 1
+  _controlSky: 1
+  _controlCamera: 1
+  _skyMaterial: {fileID: 2100000, guid: 2c529485e1e51b1489efb2914b7380db, type: 2}
+  _particles: {fileID: 636723615409500149}
+  _shafts: {fileID: 799686269508685304}
+  _clouds: {fileID: 7060120376261158814}
+  _ambience: {fileID: 4116902272457427804}
+  _wind: {fileID: 4732599157015570855}
+--- !u!114 &636723615409500149
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7969859262938498380}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8458989868c8054797461b901de8086, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Echoheart.World.AtmosphereParticles
+--- !u!114 &799686269508685304
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7969859262938498380}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 74a948c08c84fd445ae6b2a578dcfb3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Echoheart.World.SunShafts
+  _material: {fileID: 2100000, guid: 139f0644fef9a654f92fc1288a6292f2, type: 2}
+  _cellSize: 8
+  _cellsAround: 5
+  _density: 0.4
+  _width: {x: 0.7, y: 2.6}
+  _length: {x: 14, y: 24}
+  _brightness: 0.55
+--- !u!114 &7060120376261158814
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7969859262938498380}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 749f6cb2c4be0c941aac2e9d71ed23d0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Echoheart.World.CloudShadows
+  _patternMetres: 90
+  _driftSpeed: 2.2
+  _driftDirection: {x: 1, y: 0.35}
+--- !u!114 &4116902272457427804
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7969859262938498380}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b66382051420f947b8acf8093f17813, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Echoheart.World.AtmosphereAmbience
+--- !u!114 &4732599157015570855
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7969859262938498380}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a337c5a13e306404daf8764f1c1f5f1a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Echoheart.World.FoliageWind
+  _template: {fileID: 2100000, guid: 5d9572b0c51a5b74f92c1c6144750066, type: 2}
+  _plantNames:
+  - bush
+  - shrub
+  - grass
+  - flower
+  - fern
+  - plant
+  _direction: {x: 1, y: 0.35}
+  _swayPerMetre: 0.09
+--- !u!114 &5392485960841649988
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7969859262938498380}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 423e71feaf807d945aa95fab6d0c05c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Echoheart.World.FoliageRustle
+  _bushNames:
+  - bush
+  - shrub
+  _rustles:
+  - {fileID: 8300000, guid: 09f28278786cbaf4ab2704deae6d43bd, type: 3}
+  - {fileID: 8300000, guid: 72ec4e36a4975534ca995422f5f5f6a3, type: 3}
+  - {fileID: 8300000, guid: 6abcbd77538f9194e88b8c0a8bf1284d, type: 3}
+  - {fileID: 8300000, guid: 028b7a3490ce6f949b03e69a170ff0cf, type: 3}
+  _volume: 0.6
+  _minimumGap: 0.1
+  _hearingRange: 28
+  _leafMaterial: {fileID: 2100000, guid: 09a55b0f2d15f4e4a9097ad03fdcb07e, type: 2}
+  _leavesPerShake: 5
+  _leafA: {r: 0.45, g: 0.72, b: 0.25, a: 1}
+  _leafB: {r: 0.78, g: 0.8, b: 0.28, a: 1}
+--- !u!114 &5990815878509623225
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7969859262938498380}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ada13d78d0dce624dbdfaf3f6f0d5a16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Echoheart.World.WorldStyle
+  _painted: {fileID: 2100000, guid: 6f807c7a60f7beb4ea694c7b4f9e4ad2, type: 2}
+  _water: {fileID: 2100000, guid: e12210ce0f471ce42bddc4b4a80541c7, type: 2}
+  _layers:
+    serializedVersion: 2
+    m_Bits: 8193
+--- !u!114 &241142593992129654
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7969859262938498380}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e853566e10800c41bd68fc161945a77, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Echoheart.World.GrassField
+  _material: {fileID: 2100000, guid: 5cbfe8b77d7e66f4592d03d0c3840ddf, type: 2}
+  _grassy:
+  - Meadow
+  - MeadowLight
+  - Pine
+  - Amber
+  _clear:
+  - Path
+  - Sand
+  - ValleyWater
+  - Wood
+  - WoodLight
+  - Stone
+  _clumpsPerSquareMetre: 3.2
+  _flowerShare: 0.06
+  _range: 55
+  _flowerColors:
+  - {r: 1, g: 0.96, b: 0.86, a: 1}
+  - {r: 1, g: 0.78, b: 0.22, a: 1}
+  - {r: 0.62, g: 0.5, b: 1, a: 1}
+--- !u!114 &2636482767603557041
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7969859262938498380}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d20189ac43eb714396dc38949d08107, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Echoheart.World.ThemePreview
+  _themes:
+  - {fileID: 8786640153824731597, guid: ea6cd64b73df2ef4baba5b1125d03b98, type: 3}
+  - {fileID: 3379690666990604753, guid: 3bd576024ade7d84d94be9524854951d, type: 3}
+  - {fileID: 2800339942359948812, guid: 1a755dbddde2775498a5a089834b8eb6, type: 3}
+  - {fileID: 1034360045506700304, guid: 0afe0be7e3ff45644b92bd160a2ced90, type: 3}

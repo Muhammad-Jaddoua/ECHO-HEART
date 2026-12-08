@@ -23,6 +23,7 @@ namespace Echoheart.Audio
         private bool _arena;
         private bool _resetting;
         private int _nextVoice;
+        private float _areaMusic = 1f, _areaAmbience = 1f;
         public MusicRegionV15 Region => _mix.Region;
         public int VoiceCapacity => _voices.Length;
         public float SfxVolume => _volumes != null ? _volumes.SfxVolume : 0.8f;
@@ -127,7 +128,7 @@ namespace Echoheart.Audio
             {
                 AudioSource source = _music[i]; float weight = _mix.Weight(i);
                 if (source == null || source.clip == null) continue;
-                source.volume = MusicVolume * MusicLevel * Mathf.Sqrt(weight) * duck;
+                source.volume = MusicVolume * MusicLevel * _areaMusic * Mathf.Sqrt(weight) * duck;
                 if (weight > 0.001f && !source.isPlaying)
                 {
                     source.time = i == (int)MusicRegionV15.Guardian ? 0f : (float)(AudioSettings.dspTime % source.clip.length);
@@ -138,10 +139,11 @@ namespace Echoheart.Audio
             for (int i = 0; i < _voices.Length; i++) if (_voices[i] != null) _voices[i].volume = SfxVolume * 0.7f * _levels[i];
             if (_stinger != null) _stinger.volume = SfxVolume * 0.7f;
             bool ambient = _state == GameState.Playing && !_arena;
+            float nature = SfxVolume * _areaAmbience;
             if (_player != null) _water.transform.position = NearestWater(_player.position);
-            Loop(_water, ambient ? SfxVolume * 0.5f : 0f);
-            Loop(_forest, ambient ? SfxVolume * 0.24f * (1f - _mix.Weight((int)MusicRegionV15.Alpine)) : 0f);
-            Loop(_alpine, ambient ? SfxVolume * 0.45f * _mix.Weight((int)MusicRegionV15.Alpine) : 0f);
+            Loop(_water, ambient ? nature * 0.5f : 0f);
+            Loop(_forest, ambient ? nature * 0.24f * (1f - _mix.Weight((int)MusicRegionV15.Alpine)) : 0f);
+            Loop(_alpine, ambient ? nature * 0.45f * _mix.Weight((int)MusicRegionV15.Alpine) : 0f);
         }
         private static void Loop(AudioSource source, float volume)
         {
@@ -163,6 +165,12 @@ namespace Echoheart.Audio
                 float d = (point - p).sqrMagnitude; if (d < distance) { distance = d; best = point; }
             }
             return best;
+        }
+        /// <summary>Lets an area quieten or lift the music and the built-in nature loops (1 = unchanged).</summary>
+        public void SetAreaMix(float music, float ambience)
+        {
+            _areaMusic = Mathf.Max(0f, music);
+            _areaAmbience = Mathf.Max(0f, ambience);
         }
         public void PlayWorld(WorldCueV15 cue, Vector3 position)
         {

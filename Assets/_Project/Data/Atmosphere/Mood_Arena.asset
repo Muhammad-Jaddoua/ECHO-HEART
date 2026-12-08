@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfcf40564157e234c8dc294d84695a33, type: 3}
+  m_Name: Mood_Arena
+  m_EditorClassIdentifier: Assembly-CSharp::Echoheart.World.AtmosphereMood
+  SunColor: {r: 1, g: 0.76, b: 0.58, a: 1}
+  SunIntensity: 1.35
+  SunPitch: 32
+  SunYaw: 255
+  SkyLight: {r: 0.46, g: 0.44, b: 0.68, a: 1}
+  HorizonLight: {r: 0.5, g: 0.36, b: 0.46, a: 1}
+  GroundLight: {r: 0.22, g: 0.17, b: 0.24, a: 1}
+  FogColor: {r: 0.48, g: 0.4, b: 0.58, a: 1}
+  FogStart: 30
+  FogEnd: 220
+  SkyTop: {r: 0.16, g: 0.18, b: 0.44, a: 1}
+  SkyHorizon: {r: 0.84, g: 0.56, b: 0.55, a: 1}
+  SkyBottom: {r: 0.24, g: 0.18, b: 0.3, a: 1}
+  CloudColor: {r: 1, g: 0.74, b: 0.68, a: 1}
+  CloudAmount: 0.45
+  Exposure: 0
+  Contrast: 12
+  Saturation: 8
+  ColorFilter: {r: 0.98, g: 0.96, b: 1, a: 1}
+  Warmth: 0
+  ShadowTint: {r: 0.48, g: 0.45, b: 0.66, a: 1}
+  HighlightTint: {r: 0.66, g: 0.52, b: 0.44, a: 1}
+  Vignette: 0.26
+  Bloom: 1.4
+  BloomThreshold: 0.95
+  Heat: 0
+  RayStrength: 0.28
+  RayColor: {r: 1, g: 0.76, b: 0.72, a: 1}
+  Wind: 0.7
+  CloudShadow: 0.25
+  Ambience: {fileID: 8300000, guid: 689e0d10ead26374d8b0e65af8bcdd63, type: 3}
+  AmbienceVolume: 0.14
+  Detail: {fileID: 8300000, guid: 9470f53e29aa85f48a87242c3d7971ad, type: 3}
+  DetailVolume: 0.18
+  MusicLevel: 0.95
+  WorldAmbienceLevel: 0.5
+  Particles:
+  - Name: Heart motes
+    Material: {fileID: 2100000, guid: 9f7a0c17826495244b506773d030a1ca, type: 2}
+    PerSecond: 10
+    Size: {x: 0.05, y: 0.1}
+    Lifetime: {x: 4, y: 7}
+    ColorA: {r: 0.55, g: 0.95, b: 0.85, a: 0.9}
+    ColorB: {r: 0.8, g: 0.6, b: 1, a: 0.8}
+    Velocity: {x: 0, y: 0.35, z: 0}
+    Turbulence: 0.4
+    Box: {x: 26, y: 3, z: 26}
+    Lift: 1
+    Spin: 0
+    Stretch: 0

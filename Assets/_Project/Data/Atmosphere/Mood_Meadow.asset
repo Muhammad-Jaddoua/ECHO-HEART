@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfcf40564157e234c8dc294d84695a33, type: 3}
+  m_Name: Mood_Meadow
+  m_EditorClassIdentifier: Assembly-CSharp::Echoheart.World.AtmosphereMood
+  SunColor: {r: 1, g: 0.84, b: 0.56, a: 1}
+  SunIntensity: 1.55
+  SunPitch: 34
+  SunYaw: 250
+  SkyLight: {r: 0.4, g: 0.52, b: 0.66, a: 1}
+  HorizonLight: {r: 0.37, g: 0.43, b: 0.38, a: 1}
+  GroundLight: {r: 0.15, g: 0.16, b: 0.11, a: 1}
+  FogColor: {r: 0.36, g: 0.5, b: 0.48, a: 1}
+  FogStart: 20
+  FogEnd: 200
+  SkyTop: {r: 0.17, g: 0.36, b: 0.62, a: 1}
+  SkyHorizon: {r: 0.66, g: 0.74, b: 0.66, a: 1}
+  SkyBottom: {r: 0.18, g: 0.25, b: 0.25, a: 1}
+  CloudColor: {r: 0.98, g: 0.93, b: 0.8, a: 1}
+  CloudAmount: 0.45
+  Exposure: -0.05
+  Contrast: 18
+  Saturation: 10
+  ColorFilter: {r: 0.97, g: 1, b: 0.97, a: 1}
+  Warmth: -2
+  ShadowTint: {r: 0.4, g: 0.51, b: 0.6, a: 1}
+  HighlightTint: {r: 0.64, g: 0.55, b: 0.39, a: 1}
+  Vignette: 0.3
+  Bloom: 1.25
+  BloomThreshold: 0.95
+  Heat: 0
+  RayStrength: 1
+  RayColor: {r: 1, g: 0.84, b: 0.5, a: 1}
+  Wind: 0.55
+  CloudShadow: 0.38
+  Ambience: {fileID: 8300000, guid: 9470f53e29aa85f48a87242c3d7971ad, type: 3}
+  AmbienceVolume: 0.26
+  Detail: {fileID: 8300000, guid: f35207f70158d994586c2d078b05ebfe, type: 3}
+  DetailVolume: 0.3
+  MusicLevel: 0.55
+  WorldAmbienceLevel: 0.6
+  Particles:
+  - Name: Pollen
+    Material: {fileID: 2100000, guid: f828a8b090dc21e44b690d5ac0a096c9, type: 2}
+    PerSecond: 16
+    Size: {x: 0.04, y: 0.09}
+    Lifetime: {x: 5, y: 9}
+    ColorA: {r: 1, g: 0.9, b: 0.55, a: 0.75}
+    ColorB: {r: 0.85, g: 1, b: 0.65, a: 0.55}
+    Velocity: {x: 0.18, y: 0.03, z: 0.07}
+    Turbulence: 0.35
+    Box: {x: 28, y: 6, z: 28}
+    Lift: 2
+    Spin: 0
+    Stretch: 0
+  - Name: Falling leaves
+    Material: {fileID: 2100000, guid: 09a55b0f2d15f4e4a9097ad03fdcb07e, type: 2}
+    PerSecond: 1.6
+    Size: {x: 0.13, y: 0.22}
+    Lifetime: {x: 7, y: 10}
+    ColorA: {r: 0.45, g: 0.62, b: 0.18, a: 1}
+    ColorB: {r: 0.75, g: 0.66, b: 0.22, a: 1}
+    Velocity: {x: 0.55, y: -0.55, z: 0.2}
+    Turbulence: 0.55
+    Box: {x: 32, y: 2, z: 32}
+    Lift: 6.5
+    Spin: 110
+    Stretch: 0

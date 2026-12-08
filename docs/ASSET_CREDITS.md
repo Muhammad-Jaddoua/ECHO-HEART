@@ -6,6 +6,11 @@ Every third-party asset in the build. Add a row in the same commit that imports 
 |---|---|---|---|---|---|
 | Nature Kit 2.1 (15 selected models) | Kenney | https://kenney.nl/assets/nature-kit | CC0 1.0; included LICENSE.txt | Trees, grass, bushes, flowers, mushrooms, rocks, log, stump, grotto arch in Jehad V1.1 | Jehad_V1.1 |
 | Forest Nature Pack (18 selected models and shared gradient atlas) | Kay Lousberg | https://kaylousberg.itch.io/kaykit-forest | CC0 1.0; included LICENSE.txt | Textured trees, autumn variants, shrubs, grass and rocks in Jehad V1.2; derived distant tree LODs | Jehad_V1.2 |
+| KayKit Adventurers 2.0 (Rogue, Knight, one-handed sword) | Kay Lousberg | https://kaylousberg.itch.io/kaykit-adventurers | CC0 1.0; included License.txt | Player model; sword enemy (retinted, with added eye glow) | AnimationPolish_V1 |
+| KayKit Character Animations 1.1 (Rig_Medium) | Kay Lousberg | https://kaylousberg.itch.io/kaykit-character-animations | CC0 1.0 | Player and sword enemy animations | AnimationPolish_V1 |
+| Stan - The Golem | Shyr | https://shyr.itch.io/stan-the-golem | CC0 1.0 (stated on the asset page) | Knight boss (stock textures) and fire, ice and celestial boss variants (retinted) | AnimationPolish_V1 |
+| Golden Dragon Slayer sword (from "Dragons & Mythical Beasts"); AI-generated (image-to-3D), per the pack's README | Stuffin3D | https://stuffin3dcom.itch.io/free-dragon-3d-models | CC0 1.0; included LICENSE-CC0.txt | Player's sword while holding the Sword power (decimated, 1024 px textures) | AnimationPolish_V1 |
+| Lava Dragonet (same pack); AI-generated (image-to-3D), per the pack's README | Stuffin3D | https://stuffin3dcom.itch.io/free-dragon-3d-models | CC0 1.0; included LICENSE-CC0.txt | Fire enemy (decimated; skeleton and animations added by the team in Blender) | AnimationPolish_V1 |
 
 
 Pinned download mirror, original file checksums, and conversion details:

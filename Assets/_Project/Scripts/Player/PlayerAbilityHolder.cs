@@ -29,6 +29,8 @@ namespace Echoheart.Player
 
         [Header("Aiming")]
         [SerializeField, Min(1f)] private float _maxAimDistance = 60f;
+        [Tooltip("After a slash or shot the spirit keeps facing the aim this long, strafing if walking.")]
+        [SerializeField, Min(0f)] private float _attackFacingSeconds = 0.4f;
         [Tooltip("What the crosshair ray can stop on (environment and enemies).")]
         [SerializeField] private LayerMask _aimMask = (1 << Layers.Environment) | (1 << Layers.Enemy) | (1 << Layers.Boss) | 1;
 
@@ -62,7 +64,7 @@ namespace Echoheart.Player
             if (!canAttack || !(held ? IsFlaming : _input.AttackPressed)) return;
 
             Vector3 flatForward = CameraFlatForward();
-            _motor.FaceDirection(flatForward);
+            _motor.FaceDirection(flatForward, held ? 0.15f : _attackFacingSeconds);
 
             Vector3 aim = Current.Type == AbilityType.Bow ? CrosshairAim() : flatForward;
             // The flame calls TryUse every frame; its visuals follow IsFlaming, not the one-shot attack event.
@@ -72,7 +74,7 @@ namespace Echoheart.Player
         private void LateUpdate()
         {
             // Movement turns the spirit toward where it walks; a spraying spirit keeps facing the aim instead.
-            if (IsFlaming) _motor.FaceDirection(CameraFlatForward());
+            if (IsFlaming) _motor.FaceDirection(CameraFlatForward(), 0.15f);
         }
 
         private void OnDisable() => IsFlaming = false;

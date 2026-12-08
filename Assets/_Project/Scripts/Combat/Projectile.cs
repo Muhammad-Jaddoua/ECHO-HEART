@@ -46,6 +46,8 @@ namespace Echoheart.Combat
         private static void ResetStatics() => s_live.Clear(); // domain reload may be disabled
 
         public int AttackId => _attackId;
+        /// <summary>Who fired it; null before Launch. Lets a projectile dress itself to match its shooter.</summary>
+        public GameObject Owner => _owner;
 
         private void OnEnable() => s_live.Add(this);
 

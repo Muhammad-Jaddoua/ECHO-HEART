@@ -45,7 +45,9 @@
 - Models and animation go **inside the prefabs**, so every scene gets them without a merge.
   Muhammad owns the visual children of those prefabs today; Tariq owns gameplay components. Say before editing the
   same prefab.
-- One final integration step puts the newest scene into `Echoheart.unity` before the build.
+- One final integration step adds the polish objects (`Atmosphere`, `GameFeel`, mood zones, bloom volume) to
+  `Echoheart.unity` before the build. **Do not copy an AnimationPolish scene over it:** those scenes do not have
+  the Spring Grotto dungeon.
 
 ## Models
 
@@ -92,7 +94,13 @@ PlayerVisual.SetSwimming(bool swimming);
   RangedWarning sounds.
 - Third playtest (also `AnimationPolish_V4`, changes live in prefabs and code): ability-coloured inhale, single-hit
   slam, boss disintegration with its defeat sound no longer cut off.
-- Boss: wants a third attack; wait for Tariq's boss work first.
+- `AnimationPolish_V5` (waiting for playtest, not pushed): atmosphere per area, bush wobble and rustle, camera
+  shake, low-health edge, squash. How to use: `docs/reference/atmosphere.md`.
+  Also in V5: painted surfaces, dense grass, new sky and water, four boss themes (F6 to F9 to preview) and an idle
+  camera.
+- `AnimationPolish_V6` (waiting for playtest, not pushed): walk while inhaling and attacking, upper-body attack
+  animations, inhale colour builds with distance, element-themed boss projectiles and ground slams.
+- Boss: wants a third attack.
 - VFX: inhale swirl, sword and arrow trails, capture poof, hit sparks, boss telegraph rings, splash.
 - Post-processing volume: neutral tonemapping, mild bloom, a little saturation, light vignette.
 - CC0 or our own assets only. No Asset Store imports (possible redistribution problem in the repo).

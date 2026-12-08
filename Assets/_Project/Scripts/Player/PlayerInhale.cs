@@ -24,6 +24,8 @@ namespace Echoheart.Player
         private enum State { Ready, Pulling, WaitRelease }
 
         private const int BufferSize = 16;
+        // Long enough to cover a slow frame, short enough that turning back is instant to the eye.
+        private const float FacingHold = 0.15f;
 
         [Header("References")]
         [SerializeField] private PlayerInputReader _input;
@@ -75,6 +77,17 @@ namespace Echoheart.Player
         public AbilityDefinition PullingAbility => _state == State.Pulling ? _target?.GrantedAbility : null;
         /// <summary>0..1 progress of the current pull, for feedback (squash, VFX intensity).</summary>
         public float PullProgress => _state == State.Pulling ? Mathf.Clamp01(_pullTimer / _pullSeconds) : 0f;
+        /// <summary>0 with the catch at full inhale range, 1 as it reaches the mouth. For visuals.</summary>
+        public float PullCloseness
+        {
+            get
+            {
+                if (_state != State.Pulling || _targetRoot == null) return 0f;
+                Vector3 gap = _targetRoot.position - _mouth.position;
+                gap.y = 0f;
+                return Mathf.InverseLerp(_range, _swallowDistance, gap.magnitude);
+            }
+        }
 
         private void Awake()
         {
@@ -106,7 +119,7 @@ namespace Echoheart.Player
         {
             if (!_input.InhaleHeld || (_health != null && _health.IsDead)) return;
 
-            _motor.FaceDirection(AimForward());
+            _motor.FaceDirection(AimForward(), FacingHold);
             IInhalable target = FindTarget(out Transform root);
             if (target == null) return; // keep facing the aim; a target walking into the cone is picked up next frame
 
@@ -117,7 +130,6 @@ namespace Echoheart.Player
             _pullTimer = 0f;
             _nextRefreshTime = Time.time + _refreshInterval;
             _state = State.Pulling;
-            _motor.SetMovementLocked(true);
             _onPullStarted.Invoke();
         }
 
@@ -135,6 +147,8 @@ namespace Echoheart.Player
                 _nextRefreshTime = Time.time + _refreshInterval;
             }
 
+            // The spirit may walk while pulling; it keeps its mouth turned to the catch.
+            _motor.FaceDirection(_targetRoot.position - transform.position, FacingHold);
             _pullTimer += Time.deltaTime;
             float t = Mathf.Clamp01(_pullTimer / _pullSeconds);
 
@@ -175,7 +189,6 @@ namespace Echoheart.Player
         {
             _target = null;
             _targetRoot = null;
-            _motor.SetMovementLocked(false);
         }
 
         private bool TargetStillValid()

@@ -11,6 +11,7 @@ namespace Echoheart.Player
     public class PlayerVisual : MonoBehaviour
     {
         private const float Blend = 0.1f;
+        private const int Body = 0, Arms = 1; // animator layers; Arms is masked to the spine and above
 
         [SerializeField] private Animator _animator;
         [SerializeField] private PlayerMotor _motor;
@@ -27,7 +28,9 @@ namespace Echoheart.Player
         [SerializeField] private float _swimTiltDegrees = 65f;
 
         private string _state;
-        private float _lockedUntil;
+        private string _arms, _oneShot;
+        private float _armsWeight;
+        private float _lockedUntil, _oneShotUntil;
         private bool _swimming;
         private Quaternion _modelRest;
 
@@ -37,7 +40,10 @@ namespace Echoheart.Player
         {
             _health.Damaged += HandleDamaged;
             _state = null;
+            _arms = null;
             _lockedUntil = 0f;
+            _oneShotUntil = 0f;
+            SetArms(0f);
         }
 
         private void OnDisable() => _health.Damaged -= HandleDamaged;
@@ -53,7 +59,7 @@ namespace Echoheart.Player
             Spray(_fireEffect, flaming);
             if (_inhaleVortex != null && _inhaleVortex.activeSelf != sucking) _inhaleVortex.SetActive(sucking);
 
-            if (_swingTrail != null) _swingTrail.emitting = _state == "Sword" && Time.time < _lockedUntil;
+            if (_swingTrail != null) _swingTrail.emitting = _oneShot == "Sword" && Time.time < _oneShotUntil;
 
             // Swimming has no clip in the pack, so the walk cycle is tipped forward.
             Quaternion tilt = _swimming ? Quaternion.Euler(_swimTiltDegrees, 0f, 0f) : Quaternion.identity;
@@ -63,25 +69,59 @@ namespace Echoheart.Player
             {
                 Show("Death");
                 _lockedUntil = 0f;
+                _oneShotUntil = 0f;
+                SetArms(0f);
                 return;
             }
 
-            if (Time.time < _lockedUntil) return;
+            if (Time.time < _lockedUntil)
+            {
+                SetArms(0f); // a hit or roll takes the whole body
+                return;
+            }
+
+            // The arms act while the legs keep doing whatever movement asks for.
+            string action = Time.time < _oneShotUntil ? _oneShot : flaming ? "Magic" : sucking ? "Inhale" : null;
+            if (action != null && action != _arms) _animator.CrossFadeInFixedTime(action, Blend, Arms);
+            _arms = action;
+            SetArms(Mathf.MoveTowards(_armsWeight, action != null ? 1f : 0f, Time.deltaTime / Blend));
 
             if (_swimming) Show("Swim");
-            else if (flaming) Show("Magic");
-            else if (sucking) Show("Inhale");
             else if (!_motor.IsGrounded) Show("Air");
-            else if (_motor.NormalizedSpeed > 0.5f) Show("Run");
-            else if (_motor.NormalizedSpeed > 0.05f) Show("Walk");
-            else Show("Idle");
+            else if (_motor.NormalizedSpeed > 0.05f) Show(Stride());
+            else Show(action ?? "Idle"); // standing still, the whole body joins the action
+        }
+
+        // Forward, sideways or backward, judged by where the spirit walks compared with where it faces.
+        private string Stride()
+        {
+            Vector3 local = transform.InverseTransformDirection(_motor.Velocity);
+            float angle = Mathf.Atan2(local.x, local.z) * Mathf.Rad2Deg;
+            if (Mathf.Abs(angle) > 130f) return "WalkBack";
+            if (angle > 55f) return "StrafeRight";
+            if (angle < -55f) return "StrafeLeft";
+            return _motor.NormalizedSpeed > 0.5f ? "Run" : "Walk";
+        }
+
+        private void SetArms(float weight)
+        {
+            _armsWeight = weight;
+            if (_animator.layerCount > Arms) _animator.SetLayerWeight(Arms, weight);
         }
 
         /// <summary>Wired to the ability holder's attack event.</summary>
         public void OnAttack()
         {
             if (_holder.Current == null) return;
-            OneShot(_holder.Current.Type == AbilityType.Sword ? "Sword" : "Bow", _attackSeconds);
+            _oneShot = _holder.Current.Type == AbilityType.Sword ? "Sword" : "Bow";
+            _oneShotUntil = Time.time + _attackSeconds;
+            _arms = _oneShot;
+            _animator.CrossFadeInFixedTime(_oneShot, Blend, Arms, 0f);
+            if (_motor.IsGrounded && _motor.NormalizedSpeed <= 0.05f)
+            {
+                _state = _oneShot;
+                _animator.CrossFadeInFixedTime(_oneShot, Blend, Body, 0f);
+            }
         }
 
         public void PlayRoll(float duration) => OneShot("Roll", duration);
@@ -94,7 +134,7 @@ namespace Echoheart.Player
             // A hit interrupts anything and snaps straight into the recoil: a blend would stall in the hit freeze.
             _state = "Hit";
             _lockedUntil = Time.time + _hitSeconds;
-            _animator.Play("Hit", 0, 0.2f);
+            _animator.Play("Hit", Body, 0.2f);
         }
 
         private static void Spray(ParticleSystem effect, bool on)
@@ -108,14 +148,14 @@ namespace Echoheart.Player
         {
             _state = state;
             _lockedUntil = Time.time + seconds;
-            _animator.CrossFadeInFixedTime(state, Blend, 0, 0f);
+            _animator.CrossFadeInFixedTime(state, Blend, Body, 0f);
         }
 
         private void Show(string state)
         {
             if (_state == state) return;
             _state = state;
-            _animator.CrossFadeInFixedTime(state, Blend);
+            _animator.CrossFadeInFixedTime(state, Blend, Body);
         }
     }
 }

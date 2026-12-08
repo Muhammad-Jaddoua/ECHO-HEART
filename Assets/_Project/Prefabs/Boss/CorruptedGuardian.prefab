@@ -497,6 +497,7 @@ GameObject:
   - component: {fileID: 2996056363315536750}
   - component: {fileID: 723652131456096871}
   - component: {fileID: 4696932795067938020}
+  - component: {fileID: 1509465383070796988}
   m_Layer: 10
   m_Name: CorruptedGuardian
   m_TagString: Untagged
@@ -606,6 +607,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Echoheart.AI.BossBrain
   _definition: {fileID: 11400000, guid: 0cf6a818fe2c9d6428931d52f341fcfe, type: 2}
   _muzzle: {fileID: 7627510526348139189}
+  _isMainBoss: 1
   _onTelegraph:
     m_PersistentCalls:
       m_Calls: []
@@ -679,6 +681,24 @@ MonoBehaviour:
   _edgeGlow: {r: 1.8, g: 0.85, b: 0.25, a: 1}
   _moteA: {r: 0.62, g: 0.58, b: 0.52, a: 1}
   _moteB: {r: 0.95, g: 0.52, b: 0.12, a: 1}
+--- !u!114 &1509465383070796988
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8139399714539478567}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f353046fb0521314f8e84f53293a9e0f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Echoheart.AI.BossElementEffects
+  _element: 0
+  _solid: {fileID: 2100000, guid: 6f807c7a60f7beb4ea694c7b4f9e4ad2, type: 2}
+  _glow: {fileID: 2100000, guid: cb30ad5674927a14588fb21f618c9f4a, type: 2}
+  _decal: {fileID: 2100000, guid: 34e98cdf84af1934ea55e0e49eb780a6, type: 2}
+  _spark: {fileID: 2100000, guid: 9f7a0c17826495244b506773d030a1ca, type: 2}
+  _puff: {fileID: 2100000, guid: 1fa3c8b430c0f8241b158681dff52dda, type: 2}
 --- !u!1001 &258969051798805691
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -17,6 +17,7 @@ Instructor: Dr. Omar Hammad. Repo: https://github.com/Muhammad-Jaddoua/ECHO-HEAR
 | `docs/reference/course-requirements.md` | Phase deliverables, rubrics, deadlines, required competencies. Check before writing any phase doc. |
 | `docs/reference/architecture.md` | Unity setup, folder layout, scene structure, code contracts (interfaces/events), ownership. |
 | `docs/reference/assets.md` | Approved free asset sources, license rules, import rules. |
+| `docs/reference/atmosphere.md` | Which mood and boss theme goes where. **Read before changing the map or adding a boss area.** |
 | `docs/plan/milestone2-plan.md` | Current plan, team split, day-by-day schedule, issue list for Milestone 2. |
 | `CONTRIBUTING.md` | Git/branch/PR/issue workflow (graded!). |
 | `docs/reference/contract-changes.md` | Log of changes to shared contracts + what each teammate must do. **Read before touching Player/World code; add an entry whenever you change a contract.** |

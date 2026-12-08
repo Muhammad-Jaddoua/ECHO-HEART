@@ -41,6 +41,7 @@ namespace Echoheart.Player
         private float _lastGroundedAt = float.NegativeInfinity;
         private bool _jumpedSinceGrounded;
         private bool _movementLocked;
+        private float _facingHeldUntil;
 
         public bool IsGrounded { get; private set; }
         public Vector3 Velocity => _horizontalVelocity + Vector3.up * _verticalVelocity;
@@ -66,18 +67,23 @@ namespace Echoheart.Player
             if ((flags & CollisionFlags.Above) != 0 && _verticalVelocity > 0f) _verticalVelocity = 0f;
         }
 
-        /// <summary>Stops walking/jumping input (inhale pull, death, menus). Gravity still applies.</summary>
+        /// <summary>Stops walking/jumping input (death, menus). Gravity still applies.</summary>
         public void SetMovementLocked(bool locked)
         {
             _movementLocked = locked;
             if (locked) _horizontalVelocity = Vector3.zero;
         }
 
-        /// <summary>Turns the spirit instantly to a flat world direction (attacking or inhaling toward the camera aim).</summary>
-        public void FaceDirection(Vector3 direction)
+        /// <summary>
+        /// Turns the spirit instantly to a flat world direction (attacking or inhaling toward the camera aim).
+        /// For <paramref name="holdSeconds"/> walking does not turn it back, so it can strafe while aiming.
+        /// </summary>
+        public void FaceDirection(Vector3 direction, float holdSeconds = 0f)
         {
             direction.y = 0f;
-            if (direction.sqrMagnitude > 0.0001f) transform.rotation = Quaternion.LookRotation(direction, Vector3.up);
+            if (direction.sqrMagnitude <= 0.0001f) return;
+            transform.rotation = Quaternion.LookRotation(direction, Vector3.up);
+            _facingHeldUntil = Mathf.Max(_facingHeldUntil, Time.time + holdSeconds);
         }
 
         /// <summary>Moves the player instantly, clearing momentum. CharacterController must be off to set position.</summary>
@@ -95,6 +101,7 @@ namespace Echoheart.Player
             _horizontalVelocity = Vector3.zero;
             _verticalVelocity = 0f;
             _jumpedSinceGrounded = false;
+            _facingHeldUntil = 0f;
         }
 
         private void UpdateGrounded()
@@ -117,7 +124,7 @@ namespace Echoheart.Player
             if (!IsGrounded) rate *= _airControl;
             _horizontalVelocity = Vector3.MoveTowards(_horizontalVelocity, desired, rate * dt);
 
-            if (desired.sqrMagnitude > 0.0001f)
+            if (desired.sqrMagnitude > 0.0001f && Time.time >= _facingHeldUntil)
             {
                 Quaternion target = Quaternion.LookRotation(desired, Vector3.up);
                 transform.rotation = Quaternion.RotateTowards(transform.rotation, target, _turnSpeedDegrees * dt);

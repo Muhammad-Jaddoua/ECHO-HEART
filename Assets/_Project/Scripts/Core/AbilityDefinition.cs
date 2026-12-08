@@ -19,9 +19,9 @@ namespace Echoheart.Core
         [Header("Attack")]
         [SerializeField, Min(0)] private int _damage = 1;
         [SerializeField, Min(0f)] private float _cooldown = 0.5f;
-        [Tooltip("Sword: reach of the hit box. Bow/Fire: max projectile travel distance.")]
+        [Tooltip("Sword: reach of the hit box. Bow: max projectile travel. Fire: flame reach.")]
         [SerializeField, Min(0f)] private float _range = 2f;
-        [Tooltip("Bow/Fire only. Leave empty for Sword.")]
+        [Tooltip("Bow only. Leave empty for Sword and Fire.")]
         [SerializeField] private GameObject _projectilePrefab;
         [SerializeField, Min(0f)] private float _projectileSpeed = 20f;
 

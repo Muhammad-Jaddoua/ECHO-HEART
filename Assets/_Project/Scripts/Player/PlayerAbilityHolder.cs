@@ -8,8 +8,9 @@ namespace Echoheart.Player
     /// <summary>
     /// The player's single power slot. Equip replaces the held power (the only way to get one is inhaling),
     /// swaps the accessory prop, and raises GameEvents.AbilityChanged so the HUD never references the player.
-    /// Left click fires the held power through Combat's AbilityAttackRunner: Bow/Fire aim at whatever is under the
-    /// screen centre (the crosshair), Sword slashes along the camera's flat forward.
+    /// Left click fires the held power through Combat's AbilityAttackRunner: Bow aims at whatever is under the
+    /// screen centre (the crosshair), Sword slashes along the camera's flat forward. Fire is held: it sprays
+    /// along that flat forward for as long as the button is down.
     /// </summary>
     public class PlayerAbilityHolder : MonoBehaviour, IResettable
     {
@@ -38,6 +39,8 @@ namespace Echoheart.Player
         private GameObject _accessoryInstance;
 
         public AbilityDefinition Current { get; private set; }
+        /// <summary>True while the flamethrower is spraying. Visuals and audio follow this.</summary>
+        public bool IsFlaming { get; private set; }
 
         private void Awake()
         {
@@ -52,16 +55,27 @@ namespace Echoheart.Player
 
         private void Update()
         {
-            if (!_input.AttackPressed || Current == null) return;
-            if (_health != null && _health.IsDead) return;
-            if (_inhale != null && _inhale.IsInhaling) return;
+            bool canAttack = Current != null && (_health == null || !_health.IsDead)
+                && (_inhale == null || !_inhale.IsInhaling);
+            bool held = canAttack && Current.Type == AbilityType.Fire;
+            IsFlaming = held && _input.AttackHeld;
+            if (!canAttack || !(held ? IsFlaming : _input.AttackPressed)) return;
 
             Vector3 flatForward = CameraFlatForward();
             _motor.FaceDirection(flatForward);
 
-            Vector3 aim = Current.IsRanged ? CrosshairAim() : flatForward;
-            if (_runner.TryUse(Current, _muzzle, aim, gameObject)) _onAttack.Invoke();
+            Vector3 aim = Current.Type == AbilityType.Bow ? CrosshairAim() : flatForward;
+            // The flame calls TryUse every frame; its visuals follow IsFlaming, not the one-shot attack event.
+            if (_runner.TryUse(Current, _muzzle, aim, gameObject) && !held) _onAttack.Invoke();
         }
+
+        private void LateUpdate()
+        {
+            // Movement turns the spirit toward where it walks; a spraying spirit keeps facing the aim instead.
+            if (IsFlaming) _motor.FaceDirection(CameraFlatForward());
+        }
+
+        private void OnDisable() => IsFlaming = false;
 
         /// <summary>Replaces the held power. Passing null clears it (main-area retry, new game).</summary>
         public void Equip(AbilityDefinition ability)

@@ -59,7 +59,7 @@ namespace Echoheart.World
             main.startSize = _audio.Region == MusicRegionV15.Alpine ? 0.055f : 0.035f;
             if (!_ambient.isPlaying) _ambient.Play();
         }
-        public void Burst(WorldBurstV15 kind, Vector3 position)
+        public void Burst(WorldBurstV15 kind, Vector3 position, ParticleSystem.MinMaxGradient? tint = null)
         {
             if (_flow == null || (_flow.State != GameState.Playing && kind != WorldBurstV15.Restore)) return;
             ParticleSystem ps = _pool[_next]; _next = (_next + 1) % _pool.Length;
@@ -72,6 +72,7 @@ namespace Echoheart.World
             main.startColor = kind == WorldBurstV15.Hit ? new Color(1f, 0.53f, 0.38f) :
                 kind == WorldBurstV15.Capture || kind == WorldBurstV15.Restore ? new Color(0.4f, 1f, 0.78f) :
                 kind == WorldBurstV15.Dust ? new Color(0.8f, 0.81f, 0.65f, 0.5f) : new Color(1f, 0.83f, 0.34f);
+            if (tint.HasValue) main.startColor = tint.Value;
             ps.Play(); ps.Emit(kind == WorldBurstV15.Dust ? 3 : kind == WorldBurstV15.Restore ? 56 : 22);
         }
         public void Clear()

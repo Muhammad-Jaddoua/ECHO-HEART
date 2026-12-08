@@ -16,7 +16,9 @@ namespace Echoheart.Audio
         private readonly EnvironmentMusicV15 _mix = new EnvironmentMusicV15();
         private readonly AudioSource[] _music = new AudioSource[6];
         private readonly AudioSource[] _voices = new AudioSource[8];
-        private AudioSource _stinger, _water, _forest, _alpine;
+        private readonly float[] _levels = new float[8];
+        private const float MusicLevel = 0.45f;
+        private AudioSource _stinger, _water, _forest, _alpine, _flameLoop, _inhaleLoop;
         private GameState _state = GameState.Title;
         private bool _arena;
         private bool _resetting;
@@ -42,6 +44,7 @@ namespace Echoheart.Audio
             for (int i = 0; i < _music.Length; i++) { _music[i] = Source("Music " + (MusicRegionV15)i, false, true); _music[i].clip = _bank.Music(i); }
             for (int i = 0; i < _voices.Length; i++) _voices[i] = Source("World SFX " + i, true, false);
             _stinger = Source("Session stingers", false, false);
+            _flameLoop = Source("Held flame", false, true); _inhaleLoop = Source("Held inhale", false, true);
             _water = Source("Nearest water", true, true); _water.clip = _bank.Water;
             _forest = Source("Forest air", false, true); _forest.clip = _bank.Forest;
             _alpine = Source("Alpine air", false, true); _alpine.clip = _bank.Alpine;
@@ -124,7 +127,7 @@ namespace Echoheart.Audio
             {
                 AudioSource source = _music[i]; float weight = _mix.Weight(i);
                 if (source == null || source.clip == null) continue;
-                source.volume = MusicVolume * 0.7f * Mathf.Sqrt(weight) * duck;
+                source.volume = MusicVolume * MusicLevel * Mathf.Sqrt(weight) * duck;
                 if (weight > 0.001f && !source.isPlaying)
                 {
                     source.time = i == (int)MusicRegionV15.Guardian ? 0f : (float)(AudioSettings.dspTime % source.clip.length);
@@ -132,7 +135,7 @@ namespace Echoheart.Audio
                 }
                 else if (weight <= 0.001f && source.isPlaying) source.Stop();
             }
-            foreach (AudioSource source in _voices) if (source != null) source.volume = SfxVolume * 0.7f;
+            for (int i = 0; i < _voices.Length; i++) if (_voices[i] != null) _voices[i].volume = SfxVolume * 0.7f * _levels[i];
             if (_stinger != null) _stinger.volume = SfxVolume * 0.7f;
             bool ambient = _state == GameState.Playing && !_arena;
             if (_player != null) _water.transform.position = NearestWater(_player.position);
@@ -165,8 +168,33 @@ namespace Echoheart.Audio
         {
             if (_state != GameState.Playing || _resetting || _bank == null) return;
             AudioClip clip = _bank.Cue(cue); if (clip == null) return;
-            AudioSource source = _voices[_nextVoice]; _nextVoice = (_nextVoice + 1) % _voices.Length;
-            source.Stop(); source.transform.position = position; source.clip = clip; source.volume = SfxVolume * 0.7f; source.Play();
+            AudioSource source = _voices[_nextVoice];
+            _levels[_nextVoice] = Level(cue); source.volume = SfxVolume * 0.7f * _levels[_nextVoice];
+            _nextVoice = (_nextVoice + 1) % _voices.Length;
+            source.Stop(); source.transform.position = position; source.clip = clip; source.Play();
+        }
+        // Sounds that repeat constantly sit well under the ones that carry information.
+        private static float Level(WorldCueV15 cue)
+        {
+            switch (cue)
+            {
+                case WorldCueV15.StepGrass:
+                case WorldCueV15.StepStone:
+                case WorldCueV15.StepWater: return 0.22f;
+                case WorldCueV15.Land: return 0.45f;
+                case WorldCueV15.Jump: return 0.6f;
+                default: return 1f;
+            }
+        }
+        /// <summary>Loops Fire or Inhale while the player keeps the button down.</summary>
+        public void Hold(WorldCueV15 cue, bool on)
+        {
+            AudioSource source = cue == WorldCueV15.Inhale ? _inhaleLoop : _flameLoop;
+            if (source == null) return;
+            if (!on || _state != GameState.Playing) { if (source.isPlaying) source.Stop(); return; }
+            source.volume = SfxVolume * 0.55f;
+            if (source.isPlaying) return;
+            source.clip = _bank.Cue(cue); if (source.clip != null) source.Play();
         }
         private void PlayStinger(WorldCueV15 cue)
         {

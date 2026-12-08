@@ -20,7 +20,7 @@ namespace Echoheart.Player
         [SerializeField] private Transform _model;
         [SerializeField] private GameObject _swordProp;
         [SerializeField] private ParticleSystem _fireEffect;
-        [SerializeField] private ParticleSystem _inhaleEffect;
+        [SerializeField] private GameObject _inhaleVortex;
         [SerializeField] private TrailRenderer _swingTrail;
         [SerializeField, Min(0.1f)] private float _attackSeconds = 0.45f;
         [SerializeField, Min(0.1f)] private float _hitSeconds = 0.3f;
@@ -47,17 +47,13 @@ namespace Echoheart.Player
             if (_swordProp != null)
                 _swordProp.SetActive(_holder.Current != null && _holder.Current.Type == AbilityType.Sword);
 
-            if (_fireEffect != null && _fireEffect.isEmitting && (_state != "Magic" || Time.time >= _lockedUntil))
-                _fireEffect.Stop();
+            bool flaming = _holder.IsFlaming && !_health.IsDead;
+            bool sucking = _inhale.IsSucking && !_health.IsDead;
+
+            Spray(_fireEffect, flaming);
+            if (_inhaleVortex != null && _inhaleVortex.activeSelf != sucking) _inhaleVortex.SetActive(sucking);
 
             if (_swingTrail != null) _swingTrail.emitting = _state == "Sword" && Time.time < _lockedUntil;
-
-            if (_inhaleEffect != null)
-            {
-                bool pulling = _inhale.IsInhaling && !_health.IsDead;
-                if (pulling && !_inhaleEffect.isEmitting) _inhaleEffect.Play();
-                else if (!pulling && _inhaleEffect.isEmitting) _inhaleEffect.Stop();
-            }
 
             // Swimming has no clip in the pack, so the walk cycle is tipped forward.
             Quaternion tilt = _swimming ? Quaternion.Euler(_swimTiltDegrees, 0f, 0f) : Quaternion.identity;
@@ -73,7 +69,8 @@ namespace Echoheart.Player
             if (Time.time < _lockedUntil) return;
 
             if (_swimming) Show("Swim");
-            else if (_inhale.IsInhaling) Show("Inhale");
+            else if (flaming) Show("Magic");
+            else if (sucking) Show("Inhale");
             else if (!_motor.IsGrounded) Show("Air");
             else if (_motor.NormalizedSpeed > 0.5f) Show("Run");
             else if (_motor.NormalizedSpeed > 0.05f) Show("Walk");
@@ -84,11 +81,7 @@ namespace Echoheart.Player
         public void OnAttack()
         {
             if (_holder.Current == null) return;
-            string state = _holder.Current.Type == AbilityType.Sword ? "Sword"
-                : _holder.Current.Type == AbilityType.Bow ? "Bow"
-                : "Magic";
-            OneShot(state, _attackSeconds);
-            if (state == "Magic" && _fireEffect != null) _fireEffect.Play();
+            OneShot(_holder.Current.Type == AbilityType.Sword ? "Sword" : "Bow", _attackSeconds);
         }
 
         public void PlayRoll(float duration) => OneShot("Roll", duration);
@@ -97,7 +90,18 @@ namespace Echoheart.Player
 
         private void HandleDamaged(DamageInfo info)
         {
-            if (!_health.IsDead && Time.time >= _lockedUntil) OneShot("Hit", _hitSeconds);
+            if (_health.IsDead) return;
+            // A hit interrupts anything and snaps straight into the recoil: a blend would stall in the hit freeze.
+            _state = "Hit";
+            _lockedUntil = Time.time + _hitSeconds;
+            _animator.Play("Hit", 0, 0.2f);
+        }
+
+        private static void Spray(ParticleSystem effect, bool on)
+        {
+            if (effect == null) return;
+            if (on && !effect.isEmitting) effect.Play(true);
+            else if (!on && effect.isEmitting) effect.Stop(true);
         }
 
         private void OneShot(string state, float seconds)

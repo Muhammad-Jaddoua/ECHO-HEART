@@ -496,6 +496,7 @@ GameObject:
   - component: {fileID: 5973304569983579869}
   - component: {fileID: 2996056363315536750}
   - component: {fileID: 723652131456096871}
+  - component: {fileID: 4696932795067938020}
   m_Layer: 10
   m_Name: CorruptedGuardian
   m_TagString: Untagged
@@ -656,6 +657,28 @@ MonoBehaviour:
   _brain: {fileID: 5973304569983579869}
   _health: {fileID: 2435726271437355419}
   _hitSeconds: 0.4
+  _slamApex: 0.37
+  _slamImpact: 0.59
+--- !u!114 &4696932795067938020
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8139399714539478567}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fa8c3153030fcf49a0404f0c0afbbb5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Echoheart.AI.BossDisintegration
+  _health: {fileID: 2435726271437355419}
+  _dissolveMaterial: {fileID: 2100000, guid: f0d55e08a8117e24aac4d75d8abf11bf, type: 2}
+  _moteMaterial: {fileID: 2100000, guid: a60de05f6ebe39a4e9d7443c0b0094bb, type: 2}
+  _fallSeconds: 1.35
+  _breakSeconds: 2.2
+  _edgeGlow: {r: 1.8, g: 0.85, b: 0.25, a: 1}
+  _moteA: {r: 0.62, g: 0.58, b: 0.52, a: 1}
+  _moteB: {r: 0.95, g: 0.52, b: 0.12, a: 1}
 --- !u!1001 &258969051798805691
 PrefabInstance:
   m_ObjectHideFlags: 0

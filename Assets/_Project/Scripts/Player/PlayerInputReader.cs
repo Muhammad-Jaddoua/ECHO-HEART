@@ -30,6 +30,7 @@ namespace Echoheart.Player
         /// <summary>True when the current Look value comes from a stick (scale by time) rather than a mouse delta.</summary>
         public bool LookIsGamepad => _look.activeControl?.device is Gamepad;
         public bool AttackPressed => _attack.WasPressedThisFrame();
+        public bool AttackHeld => _attack.IsPressed();
         public bool InhaleHeld => _inhale.IsPressed();
         public bool SprintHeld => _sprint.IsPressed();
         public bool InteractPressed => _interact.WasPressedThisFrame();

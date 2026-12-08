@@ -15746,6 +15746,55 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: c58a03fe070f565691f2e2eebf0e4661, type: 2}
+--- !u!1 &1084253879
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1084253880}
+  - component: {fileID: 1084253881}
+  m_Layer: 0
+  m_Name: FireBossHealthBar
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1084253880
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1084253879}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1760513550}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1084253881
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1084253879}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0af174fb019f4f54595786a9ef14cf1e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Echoheart.World.SideBossHealthBar
+  _boss: {fileID: 1745020444}
+  _title: CINDER COLOSSUS
+  _fillColor: {r: 1, g: 0.45, b: 0.15, a: 1}
+  _hideDistance: 60
+  _hideDelayAfterDefeat: 1.2
 --- !u!1 &1085884140
 GameObject:
   m_ObjectHideFlags: 0
@@ -19608,6 +19657,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3590034408800685566, guid: 481c71be37b30da4a84850689e94218d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1745020447}
+    - targetCorrespondingSourceObject: {fileID: 3590034408800685566, guid: 481c71be37b30da4a84850689e94218d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1745020449}
   m_SourcePrefab: {fileID: 100100000, guid: 481c71be37b30da4a84850689e94218d, type: 3}
 --- !u!114 &1745020444 stripped
 MonoBehaviour:
@@ -19647,6 +19699,35 @@ MonoBehaviour:
   _toast: {fileID: 51000013}
   _heading: WEAK POINT
   _message: The Bow hits the Fire boss twice as hard!
+--- !u!4 &1745020448 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2953505682348607852, guid: 481c71be37b30da4a84850689e94218d, type: 3}
+  m_PrefabInstance: {fileID: 1745020443}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1745020449
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1745020445}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9d2c3d3be5122543a871045b1b0bfe5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Echoheart.World.FireBossAttacks
+  _patchPrefab: {fileID: 7703111364990978267, guid: 9dcebc4c52ea80644a15fef6b5bcaddf, type: 3}
+  _muzzle: {fileID: 1745020448}
+  _extraFireballsPerSide: 1
+  _fanAngle: 20
+  _eruption: 1
+  _eruptionWarnSeconds: 1.1
+  _eruptionBurnSeconds: 2.5
+  _ringCount: 8
+  _ringRadius: 6.5
+  _ringWarnSeconds: 0.5
+  _ringBurnSeconds: 3
+  _fireDamage: 1
 --- !u!1 &1760513548
 GameObject:
   m_ObjectHideFlags: 0
@@ -19715,6 +19796,7 @@ Transform:
   - {fileID: 2033532849}
   - {fileID: 1745020446}
   - {fileID: 1282731967}
+  - {fileID: 1084253880}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1760840579 stripped

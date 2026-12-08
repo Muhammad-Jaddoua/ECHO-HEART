@@ -63,6 +63,7 @@ If you change a contract, add an entry in the same PR. `CLAUDE.md` rule 4 still 
 | 2026-12-08 | Muhammad | Bloom (`PolishVolume.asset` + camera post-processing) exists only in `AnimationPolish_V4.unity`. | Must be in `Echoheart.unity` before the build. |
 | 2026-12-08 | Muhammad | `PlayerInhale.PullingAbility` and `AbilityPalette` added (inhale effects use the power's colours). | Reuse `AbilityPalette` for other per-power effects. |
 | 2026-12-08 | Muhammad | Boss defeat disintegrates the body (`BossDisintegration` on `CorruptedGuardian.prefab`; boss variants inherit it with their own palette). The effect outlives the boss; deactivate delay unchanged (1.5 s). | Keep `_fallSeconds` below the boss's deactivate delay. |
+| 2026-12-08 | Tariq | Fire boss gets its own health bar (`SideBossHealthBar` under `Dungeon_SpringGrotto`, listens to the boss's local `BossBrain` events; the HUD's Guardian bar is unchanged) and fire attacks (`FireBossAttacks` on `FireBoss`: fireball fan + eruption under the player on ranged, ring of fire on slam; `FirePatch.prefab` warns, then burns 1 dmg per 0.75 s). `BossBrain` and `BossDefinition` unchanged. | **Muhammad:** keep `FireBossAttacks` when changing the `Boss_Fire` visuals. Tune the numbers on the `FireBossAttacks` component. |
 
 Status: `IAbilityAttack`, `HealthEventRelay`, the attack components, the enemy FSM, the inhale protocol, the spawner,
 the boss and the boss health bar are implemented and covered by self tests (issues #4-#9). The earlier 2026-11-13 row

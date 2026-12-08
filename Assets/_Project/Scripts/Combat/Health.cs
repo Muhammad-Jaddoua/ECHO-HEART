@@ -40,6 +40,12 @@ namespace Echoheart.Combat
         public int Max => _maxHealth + _bonusMax;
         public bool IsDead => Current <= 0;
 
+        /// <summary>
+        /// Optional per-hit adjustment (e.g. an elemental weakness doubling one power). Gets the hit, returns the
+        /// damage to apply. Null means the hit's own amount.
+        /// </summary>
+        public Func<DamageInfo, int> AmountModifier { get; set; }
+
         private void Awake() => Current = Max;
 
         /// <summary>
@@ -62,7 +68,8 @@ namespace Echoheart.Combat
             if (Time.time < _invulnerableUntil) return false;
             if (!RememberAttack(info.AttackId)) return false;
 
-            Current = Mathf.Max(0, Current - info.Amount);
+            int amount = AmountModifier != null ? Mathf.Max(0, AmountModifier(info)) : info.Amount;
+            Current = Mathf.Max(0, Current - amount);
             _invulnerableUntil = Time.time + _invulnerabilitySeconds;
 
             Damaged?.Invoke(info);

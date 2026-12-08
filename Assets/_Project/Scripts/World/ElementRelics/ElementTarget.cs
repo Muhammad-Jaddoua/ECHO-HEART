@@ -1,6 +1,5 @@
 using System;
 using Echoheart.Core;
-using Echoheart.Player;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -62,7 +61,7 @@ namespace Echoheart.World
             _lastAttackId = info.AttackId;
 
             Shake();
-            if (HeldPower(info.Source) != _requiredPower)
+            if (AttackerPower.Of(info.Source) != _requiredPower)
             {
                 _onWrongPower?.Invoke();
                 WrongPowerUsed?.Invoke(this);
@@ -112,12 +111,6 @@ namespace Echoheart.World
         {
             foreach (GameObject go in _showWhenDone) if (go != null) go.SetActive(Done);
             foreach (GameObject go in _hideWhenDone) if (go != null) go.SetActive(!Done);
-        }
-
-        private static AbilityType HeldPower(GameObject source)
-        {
-            PlayerAbilityHolder holder = source != null ? source.GetComponentInParent<PlayerAbilityHolder>() : null;
-            return holder != null && holder.Current != null ? holder.Current.Type : AbilityType.None;
         }
     }
 }

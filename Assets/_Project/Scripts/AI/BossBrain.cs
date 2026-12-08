@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Echoheart.Combat;
 using Echoheart.Core;
@@ -39,6 +40,9 @@ namespace Echoheart.AI
         [SerializeField] private BossDefinition _definition;
         [Tooltip("Where the ranged shot spawns. Defaults to a point above the boss.")]
         [SerializeField] private Transform _muzzle;
+        [Tooltip("On for the Corrupted Guardian. Off for an optional side boss: it raises no boss GameEvents (those drive " +
+                 "the Guardian HUD, music and the Heart unlock) and a main-area retry restores it unless already defeated.")]
+        [SerializeField] private bool _isMainBoss = true;
 
         [Header("Inspector hooks (telegraph visuals, audio, camera shake). Read TelegraphProgress for a warning bar.")]
         [SerializeField] private UnityEvent _onTelegraph;
@@ -77,6 +81,13 @@ namespace Echoheart.AI
         public State Current => _state;
         public AttackKind CurrentAttack => _attack;
         public bool EncounterBegun => _beginRequested;
+        public bool IsMainBoss => _isMainBoss;
+
+        /// <summary>Raised for every boss (main or side) so a side boss can drive its own health bar and reward.</summary>
+        public event Action EncounterStarted;
+        /// <summary>(current, max)</summary>
+        public event Action<int, int> HealthChanged;
+        public event Action Defeated;
 
         /// <summary>Tuning data (read-only), e.g. for telegraph visuals that need the slam radius.</summary>
         public BossDefinition Definition => _definition;
@@ -150,6 +161,9 @@ namespace Echoheart.AI
             _beginRequested = true;
             if (_encounterRaised) return;
             _encounterRaised = true;
+            EncounterStarted?.Invoke();
+            HealthChanged?.Invoke(_health.Current, _health.Max);
+            if (!_isMainBoss) return;
             GameEvents.RaiseBossEncounterStarted();
             GameEvents.RaiseBossHealthChanged(_health.Current, _health.Max);
         }
@@ -421,7 +435,8 @@ namespace Echoheart.AI
         private void HandleHealthChanged(int current, int max)
         {
             if (_state == State.Defeated) return; // nothing left to show once defeated
-            GameEvents.RaiseBossHealthChanged(current, max);
+            HealthChanged?.Invoke(current, max);
+            if (_isMainBoss) GameEvents.RaiseBossHealthChanged(current, max);
         }
 
         private void HandleDied()
@@ -439,7 +454,8 @@ namespace Echoheart.AI
             StopAgent();
 
             _onDefeated?.Invoke();
-            GameEvents.RaiseBossDefeated();
+            Defeated?.Invoke();
+            if (_isMainBoss) GameEvents.RaiseBossDefeated();
         }
 
         private void HandlePlayerDied()
@@ -464,8 +480,9 @@ namespace Echoheart.AI
             // main-area retry that otherwise leaves the boss alone.
             _playerDown = false;
 
-            // The boss lives in the arena: only a boss-arena retry or a new game restores it.
-            if (scope == RetryScope.MainArea) return;
+            // The Guardian lives in the arena: only a boss-arena retry or a new game restores it. A side boss has no
+            // retry point of its own, so dying to it is a main-area retry; it comes back unless already beaten.
+            if (scope == RetryScope.MainArea && (_isMainBoss || _state == State.Defeated)) return;
 
             gameObject.SetActive(true); // a defeated boss was switched off; OnEnable re-subscribes
 

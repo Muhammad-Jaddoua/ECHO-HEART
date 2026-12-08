@@ -15,7 +15,7 @@ namespace Echoheart.UI
         public RectTransform ModalCard { get; private set; }
         public CanvasGroup PagesGroup;
         public Button StartButton,ResumeButton,RetryButton,AgainButton,CancelButton,ConfirmButton;
-        public Text ModalTitle,ModalBody,DeathBody,CompleteStats,PauseStats;
+        public Text ModalTitle,ModalBody,DeathBody,CompleteStats,PauseStats,CompleteKicker,CompleteTitle;
         private RectTransform[] _tabs;
         private Button[] _tabButtons;
         private Slider _music,_sfx,_hud;
@@ -82,8 +82,8 @@ namespace Echoheart.UI
         private void BuildComplete(Transform parent)
         {
             Complete=Card("Completion",parent,760,742);_ui.Icon(Complete,UiGlyphKindV16.Heart,331,-30,98,UiFactoryV17.Mint);
-            _ui.Label(Complete,"THE ISLAND BREATHES AGAIN",40,-154,680,28,17,UiFactoryV17.Mint,true,TextAnchor.MiddleCenter);
-            _ui.Label(Complete,"Heart restored",30,-208,700,76,56,UiFactoryV17.Cream,true,TextAnchor.MiddleCenter);
+            CompleteKicker=_ui.Label(Complete,"THE ISLAND BREATHES AGAIN",40,-154,680,28,17,UiFactoryV17.Mint,true,TextAnchor.MiddleCenter);
+            CompleteTitle=_ui.Label(Complete,"Heart restored",30,-208,700,76,56,UiFactoryV17.Cream,true,TextAnchor.MiddleCenter);
             CompleteStats=_ui.Label(Complete,"",55,-322,650,108,27,UiFactoryV17.Muted,false,TextAnchor.MiddleCenter);
             AgainButton=_ui.Button(Complete,"Explore again",80,-474,600,()=>_owner.StartGame(),true);
             _ui.Button(Complete,"Settings",80,-554,600,()=>_owner.Open(UiPageV17.Settings));

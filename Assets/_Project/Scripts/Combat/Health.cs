@@ -27,6 +27,8 @@ namespace Echoheart.Combat
         private readonly Queue<int> _recentAttackOrder = new Queue<int>();
         private readonly HashSet<int> _recentAttackIds = new HashSet<int>();
         private float _invulnerableUntil;
+        // Run rewards (e.g. all relics found) raise the cap without touching the authored base value.
+        private int _bonusMax;
 
         public event Action<DamageInfo> Damaged;
         public event Action Died;
@@ -35,10 +37,24 @@ namespace Echoheart.Combat
 
         public Team Team => _team;
         public int Current { get; private set; }
-        public int Max => _maxHealth;
+        public int Max => _maxHealth + _bonusMax;
         public bool IsDead => Current <= 0;
 
-        private void Awake() => Current = _maxHealth;
+        private void Awake() => Current = Max;
+
+        /// <summary>
+        /// Sets extra max health on top of the authored value. Raising it also fills the new points, so a reward
+        /// feels like a reward; lowering it (new game) only clamps. Ignored while dead.
+        /// </summary>
+        public void SetBonusMax(int bonus)
+        {
+            bonus = Mathf.Max(0, bonus);
+            if (bonus == _bonusMax) return;
+            int gained = bonus - _bonusMax;
+            _bonusMax = bonus;
+            if (!IsDead) Current = Mathf.Clamp(Current + Mathf.Max(0, gained), 0, Max);
+            Changed?.Invoke(Current, Max);
+        }
 
         public bool TryApplyDamage(in DamageInfo info)
         {
@@ -52,7 +68,7 @@ namespace Echoheart.Combat
             Damaged?.Invoke(info);
             // Null-safe: Health can be added from code (spawners, tests) where inspector UnityEvents were never created.
             _onDamaged?.Invoke();
-            Changed?.Invoke(Current, _maxHealth);
+            Changed?.Invoke(Current, Max);
 
             if (IsDead)
             {
@@ -66,18 +82,18 @@ namespace Echoheart.Combat
         public void Heal(int amount)
         {
             if (IsDead || amount <= 0) return;
-            Current = Mathf.Min(_maxHealth, Current + amount);
-            Changed?.Invoke(Current, _maxHealth);
+            Current = Mathf.Min(Max, Current + amount);
+            Changed?.Invoke(Current, Max);
         }
 
         /// <summary>Full health, clears hit memory. Call from retry/respawn.</summary>
         public void ResetHealth()
         {
-            Current = _maxHealth;
+            Current = Max;
             _invulnerableUntil = 0f;
             _recentAttackIds.Clear();
             _recentAttackOrder.Clear();
-            Changed?.Invoke(Current, _maxHealth);
+            Changed?.Invoke(Current, Max);
         }
 
         /// <returns>False if this attack already hit us.</returns>

@@ -146,6 +146,11 @@ namespace Echoheart.UI
             _views.PauseStats.text="Relics  "+_flow.Relics.Collected+" / "+_flow.Relics.Total+"       Time  "+Clock(_flow.ElapsedSeconds);
             _views.DeathBody.text=_flow.CurrentRetryScope==RetryScope.BossArena?"Return to the Guardian with full health\nand your selected power.\nYour discovered relics stay with you.":"Return to the clearing with full health\nand an empty power slot.\nYour discovered relics stay with you.";
             _views.CompleteStats.text="RELICS FOUND     "+_flow.Relics.Collected+" / "+_flow.Relics.Total+"\n\nEXPLORATION TIME     "+Clock(_flow.ElapsedSeconds);
+            // Secret ending: restoring the Heart with every relic found changes the completion card.
+            bool secret=_flow.Relics.Total>0&&_flow.Relics.Collected>=_flow.Relics.Total;
+            _views.CompleteKicker.text=secret?"SECRET ENDING":"THE ISLAND BREATHES AGAIN";
+            _views.CompleteTitle.text=secret?"Every echo remembered":"Heart restored";
+            if(secret)_views.CompleteStats.text="All "+_flow.Relics.Total+" relics sing with the Heart.\n\nEXPLORATION TIME     "+Clock(_flow.ElapsedSeconds);
             _hud.State(state,_settings.Values);Objective();Render(true);
         }
         private RectTransform ActivePage()

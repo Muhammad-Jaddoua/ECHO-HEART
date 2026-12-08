@@ -3,6 +3,7 @@ using Echoheart.AI;
 using Echoheart.Audio;
 using Echoheart.Combat;
 using Echoheart.Core;
+using Echoheart.Player;
 using Echoheart.UI;
 using UnityEngine;
 
@@ -23,6 +24,8 @@ namespace Echoheart.World
         private readonly HashSet<Health> _bound = new HashSet<Health>();
         private bool[] _collected;
         private CharacterController _controller;
+        private PlayerAbilityHolder _holder;
+        private PlayerInhale _inhale;
         private Vector3 _lastPlayer;
         private float _walked, _nextStep, _movementAfter;
         private bool _grounded, _refresh;
@@ -52,7 +55,12 @@ namespace Echoheart.World
             if (_flow == null || _audio == null || _particles == null || _relics == null)
             { Debug.LogError("V1.5 feedback references are missing.", this); enabled = false; return; }
             _collected = new bool[_relics.Total];
-            if (_flow.Player.Player != null) _controller = _flow.Player.Player.GetComponent<CharacterController>();
+            if (_flow.Player.Player != null)
+            {
+                _controller = _flow.Player.Player.GetComponent<CharacterController>();
+                _holder = _flow.Player.Player.GetComponent<PlayerAbilityHolder>();
+                _inhale = _flow.Player.Player.GetComponent<PlayerInhale>();
+            }
             Bind(_flow.Player.Health, null); _refresh = true;
         }
         private void Bind(Health health, EnemyBrain enemy)
@@ -68,7 +76,7 @@ namespace Echoheart.World
         private void HandleBossDefeated()
         {
             if (_arena != null && _arena.Boss != null)
-            { _audio.PlayWorld(WorldCueV15.Defeat, _arena.Boss.transform.position); _particles.Burst(WorldBurstV15.Capture, _arena.Boss.transform.position + Vector3.up); }
+            { _audio.PlayWorld(WorldCueV15.BossDefeat, _arena.Boss.transform.position); _particles.Burst(WorldBurstV15.Capture, _arena.Boss.transform.position + Vector3.up); }
         }
         private void HandleComplete() { if (_heart != null) _particles.Burst(WorldBurstV15.Restore, _heart.position); }
         private void LateUpdate()
@@ -81,6 +89,8 @@ namespace Echoheart.World
                 _presentedBoss = _arena.Boss; Bind(_presentedBoss.GetComponent<Health>(), null);
                 var presenter = _presentedBoss.gameObject.AddComponent<GuardianFeedbackV15>(); presenter.Bind(_presentedBoss, this, _warningMaterial);
             }
+            _audio.Hold(WorldCueV15.Fire, Playing && _holder != null && _holder.IsFlaming);
+            _audio.Hold(WorldCueV15.Inhale, Playing && _inhale != null && _inhale.IsSucking);
             for (int i = 0; i < _collected.Length; i++)
             {
                 HiddenRelicV12 relic = _relics.Relics[i]; if (relic == null) continue;
@@ -107,12 +117,12 @@ namespace Echoheart.World
                     if (grounded)
                     {
                         _walked += distance;
-                        if (_walked >= 1.7f && Time.time >= _nextStep)
+                        if (_walked >= 2.2f && Time.time >= _nextStep)
                         {
                             WorldCueV15 cue = _audio.Region == MusicRegionV15.Lake && position.y < 3.2f ? WorldCueV15.StepWater :
                                 _audio.Region == MusicRegionV15.Alpine ? WorldCueV15.StepStone : WorldCueV15.StepGrass;
                             _audio.PlayWorld(cue, position); _particles.Burst(WorldBurstV15.Dust, position - Vector3.up * 0.7f);
-                            _walked = 0f; _nextStep = Time.time + 0.24f;
+                            _walked = 0f; _nextStep = Time.time + 0.3f;
                         }
                     }
                 }

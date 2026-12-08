@@ -116,6 +116,42 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 844a24b2f81a6b34b89f8b38d861baea, type: 2}
+    - target: {fileID: 4696932795067938020, guid: 3826a2c2a5d73a14e92af1648366817b, type: 3}
+      propertyPath: _moteA.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4696932795067938020, guid: 3826a2c2a5d73a14e92af1648366817b, type: 3}
+      propertyPath: _moteA.g
+      value: 0.97
+      objectReference: {fileID: 0}
+    - target: {fileID: 4696932795067938020, guid: 3826a2c2a5d73a14e92af1648366817b, type: 3}
+      propertyPath: _moteA.r
+      value: 0.84
+      objectReference: {fileID: 0}
+    - target: {fileID: 4696932795067938020, guid: 3826a2c2a5d73a14e92af1648366817b, type: 3}
+      propertyPath: _moteB.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4696932795067938020, guid: 3826a2c2a5d73a14e92af1648366817b, type: 3}
+      propertyPath: _moteB.g
+      value: 0.52
+      objectReference: {fileID: 0}
+    - target: {fileID: 4696932795067938020, guid: 3826a2c2a5d73a14e92af1648366817b, type: 3}
+      propertyPath: _moteB.r
+      value: 0.22
+      objectReference: {fileID: 0}
+    - target: {fileID: 4696932795067938020, guid: 3826a2c2a5d73a14e92af1648366817b, type: 3}
+      propertyPath: _edgeGlow.b
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 4696932795067938020, guid: 3826a2c2a5d73a14e92af1648366817b, type: 3}
+      propertyPath: _edgeGlow.g
+      value: 2.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4696932795067938020, guid: 3826a2c2a5d73a14e92af1648366817b, type: 3}
+      propertyPath: _edgeGlow.r
+      value: 0.6
+      objectReference: {fileID: 0}
     - target: {fileID: 4711882046610643700, guid: 3826a2c2a5d73a14e92af1648366817b, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 

@@ -6,7 +6,7 @@ namespace Echoheart.Audio
     {
         Relic, Chest, Secret, Capture, Hit, Defeat, PlayerHurt, Death, Restore,
         EnemyWarning, SlamWarning, RangedWarning, Slam, RangedShot, Power,
-        StepGrass, StepStone, StepWater, Jump, Land, Sword, Bow, Fire
+        StepGrass, StepStone, StepWater, Jump, Land, Sword, Bow, Fire, Inhale, Roll, Swim, BossDefeat
     }
 
     [CreateAssetMenu(menuName = "Echoheart/Jehad/World Audio V1.5")]

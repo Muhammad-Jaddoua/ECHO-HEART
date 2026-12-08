@@ -18,10 +18,10 @@ MonoBehaviour:
   _moveSpeed: 3
   _sightRange: 12
   _loseSightRange: 16
-  _attackRange: 6
+  _attackRange: 4
   _attackWindup: 0.6
   _attackCooldown: 1.6
   _damage: 1
-  _projectilePrefab: {fileID: 849876485025229360, guid: 150dfa6abfb84d84ab6aa865795084ec, type: 3}
+  _projectilePrefab: {fileID: 0}
   _projectileSpeed: 10
   _projectileRange: 10

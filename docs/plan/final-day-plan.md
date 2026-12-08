@@ -54,7 +54,7 @@
 | Player | KayKit Rogue | Approved |
 | Sword enemy (was Blade Beetle) | KayKit Knight, tarnished armour, dark gray skin, red eyes with trails | Approved |
 | Fire enemy | Stuffin3D Lava Dragonet, rigged by us; flame cone breath | Approved |
-| Ice (snow) shooter | Floating ice spirit built in Unity | Rejected; kept only until a replacement is found |
+| Ice (snow) shooter | KayKit Skeleton Mage, navy robes, glowing cyan eyes; icicle shot | Chosen by Muhammad; in `AnimationPolish_V4` |
 | Fire boss, Ice boss, Celestial boss | Stan the Golem in fire, ice and celestial colours | Approved |
 | Knight boss | Stan the Golem, stock rock textures | Stand-in until a knight asset is found |
 
@@ -85,6 +85,14 @@ PlayerVisual.SetSwimming(bool swimming);
 
 - Replace the existing bank (rejected on 8 Dec) with polished packs; approve samples first. Add inhale, roll and swim/splash.
 - New cues are appended to the end of `WorldCueV15` (the bank is index-mapped).
+- 8 Dec evening playtest: held cartoon flamethrower, inhale funnel, player hit freeze/flash and picked sounds are in
+  `AnimationPolish_V3`. Still old: Relic, Chest, Capture, Fire, RangedWarning, SlamWarning sounds.
+- `AnimationPolish_V4` (second playtest): ice mage, dragon flame breath, softer translucent flame, new inhale streaks,
+  quieter music and footsteps, bloom, snappier ground slam, boss defeat sound. Still old: Relic, Chest, Capture,
+  RangedWarning sounds.
+- Third playtest (also `AnimationPolish_V4`, changes live in prefabs and code): ability-coloured inhale, single-hit
+  slam, boss disintegration with its defeat sound no longer cut off.
+- Boss: wants a third attack; wait for Tariq's boss work first.
 - VFX: inhale swirl, sword and arrow trails, capture poof, hit sparks, boss telegraph rings, splash.
 - Post-processing volume: neutral tonemapping, mild bloom, a little saturation, light vignette.
 - CC0 or our own assets only. No Asset Store imports (possible redistribution problem in the repo).

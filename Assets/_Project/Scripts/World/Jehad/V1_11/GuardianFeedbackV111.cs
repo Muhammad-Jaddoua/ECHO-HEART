@@ -87,7 +87,7 @@ namespace Echoheart.World
         private void Defeated()
         {
             if(!BindBoss()||!Playing)return;Clear();
-            Play(_impact,WorldCueV15.Defeat,_boss.transform.position);_feedback.Particles.Burst(WorldBurstV15.Capture,_boss.transform.position+Vector3.up);
+            Play(_impact,WorldCueV15.BossDefeat,_boss.transform.position);_feedback.Particles.Burst(WorldBurstV15.Capture,_boss.transform.position+Vector3.up);
         }
         private static GuardianPhaseV111 Phase(BossBrain.State state)
         {
@@ -98,7 +98,8 @@ namespace Echoheart.World
             if(_root==null)return;
             _warning.volume=_impact.volume=_feedback.Audio.SfxVolume*.8f;
             if(!BindBoss()||_boss.Definition==null||!Playing){Hide();return;}
-            if(!_boss.isActiveAndEnabled){Clear();return;}
+            // A defeated boss switching off must not cut its own defeat sound.
+            if(!_boss.isActiveAndEnabled){if(_boss.Current==BossBrain.State.Defeated)Hide();else Clear();return;}
             bool slam=_boss.CurrentAttack==BossBrain.AttackKind.Slam;
             GuardianCueV111 cue=_policy.Step(Phase(_boss.Current),slam,true);
             if(cue==GuardianCueV111.SlamWarning||cue==GuardianCueV111.RangedWarning)

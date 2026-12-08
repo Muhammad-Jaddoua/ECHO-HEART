@@ -6,9 +6,8 @@ using UnityEngine.Events;
 namespace Echoheart.Combat
 {
     /// <summary>
-    /// Fires Bow and Fire projectiles. Both powers share this component; they differ only by AbilityDefinition
-    /// data (damage, cooldown, range, speed, prefab, VFX). Cooldown is tracked per power type so switching
-    /// powers cannot bypass it. This is the PLAYER's power; the team is still read from the owner. Enemies do not
+    /// Fires Bow projectiles; the numbers come from the AbilityDefinition (damage, cooldown, range, speed,
+    /// prefab, VFX). Fire is no longer a projectile: see FlameAttack. This is the PLAYER's power; the team is still read from the owner. Enemies do not
     /// use it: they use EnemyAttackBehaviour subclasses (RangedEnemyAttack) driven by EnemyDefinition, sharing only Projectile.
     /// </summary>
     public class ProjectileAttack : MonoBehaviour, IAbilityAttack
@@ -19,7 +18,7 @@ namespace Echoheart.Combat
         private readonly Dictionary<AbilityType, float> _readyAt = new Dictionary<AbilityType, float>();
         private readonly HashSet<AbilityType> _warnedMissingPrefab = new HashSet<AbilityType>();
 
-        public bool Handles(AbilityType type) => type == AbilityType.Bow || type == AbilityType.Fire;
+        public bool Handles(AbilityType type) => type == AbilityType.Bow;
 
         public bool TryUse(AbilityDefinition ability, Transform origin, Vector3 aimDirection, GameObject owner)
         {

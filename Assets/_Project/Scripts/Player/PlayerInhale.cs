@@ -68,6 +68,11 @@ namespace Echoheart.Player
         private float _nextRefreshTime;
 
         public bool IsInhaling => _state == State.Pulling;
+        /// <summary>True whenever the mouth is open, with or without a target yet. For visuals and audio.</summary>
+        public bool IsSucking => _state == State.Pulling
+            || (_state == State.Ready && isActiveAndEnabled && _input.InhaleHeld && (_health == null || !_health.IsDead));
+        /// <summary>Power held by the enemy being pulled in; null while nothing is caught. For visuals.</summary>
+        public AbilityDefinition PullingAbility => _state == State.Pulling ? _target?.GrantedAbility : null;
         /// <summary>0..1 progress of the current pull, for feedback (squash, VFX intensity).</summary>
         public float PullProgress => _state == State.Pulling ? Mathf.Clamp01(_pullTimer / _pullSeconds) : 0f;
 

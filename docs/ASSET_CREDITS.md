@@ -11,6 +11,14 @@ Every third-party asset in the build. Add a row in the same commit that imports 
 | Stan - The Golem | Shyr | https://shyr.itch.io/stan-the-golem | CC0 1.0 (stated on the asset page) | Knight boss (stock textures) and fire, ice and celestial boss variants (retinted) | AnimationPolish_V1 |
 | Golden Dragon Slayer sword (from "Dragons & Mythical Beasts"); AI-generated (image-to-3D), per the pack's README | Stuffin3D | https://stuffin3dcom.itch.io/free-dragon-3d-models | CC0 1.0; included LICENSE-CC0.txt | Player's sword while holding the Sword power (decimated, 1024 px textures) | AnimationPolish_V1 |
 | Lava Dragonet (same pack); AI-generated (image-to-3D), per the pack's README | Stuffin3D | https://stuffin3dcom.itch.io/free-dragon-3d-models | CC0 1.0; included LICENSE-CC0.txt | Fire enemy (decimated; skeleton and animations added by the team in Blender) | AnimationPolish_V1 |
+| 80 CC0 creature SFX (2 clips) | rubberduck | https://opengameart.org/content/80-cc0-creature-sfx | CC0 1.0 | Player hurt and enemy warning sounds | AnimationPolish_V3 |
+| RPG Essentials SFX (free), 18 clips, silent lead-ins trimmed | Leohpaz | https://leohpaz.itch.io/rpg-essentials-sfx-free | Free download; licence text not confirmed | Attack, movement, power and reward sounds | AnimationPolish_V3 |
+| Free Fantasy Music Pack (5 loops) | TomMusic | https://tommusic.itch.io | Free download; licence text not confirmed | Region and boss music | AnimationPolish_V3 |
+| KayKit Skeletons 1.1 (Skeleton Mage, staff, texture; cloth recoloured navy, glowing eyes added) | Kay Lousberg | https://kaylousberg.itch.io/kaykit-skeletons | CC0 1.0; included License.txt | Ice enemy | AnimationPolish_V4 |
+
+Sounds in `Assets/_Project/Audio/SFX/Polish` that the team generated or edited (AnimationPolish_V4): `Fire` and
+`SlamWarning` are synthesised (no samples). `Slam` is the second hit of Leohpaz's `30_Earth_02`, cut out on its own.
+`BossDefeat` mixes four Leohpaz RPG Essentials clips. The three `Step*` clips are filtered to sound softer.
 
 
 Pinned download mirror, original file checksums, and conversion details:

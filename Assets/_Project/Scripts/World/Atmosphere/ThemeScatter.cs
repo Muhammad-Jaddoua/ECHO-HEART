@@ -21,6 +21,8 @@ namespace Echoheart.World
         [Tooltip("Nothing is placed this close to the centre, so the fight stays readable.")]
         [SerializeField, Min(0f)] private float _clearRadius = 7f;
         [SerializeField] private int _seed = 7;
+        [Tooltip("Keeps this half-angle behind the zone (its -Z side) empty, so an entrance stays in view.")]
+        [SerializeField, Range(0f, 180f)] private float _openBackDegrees;
 
         private readonly List<Object> _made = new List<Object>();
         private readonly List<(Transform body, Vector3 home, float phase)> _floating = new List<(Transform, Vector3, float)>();
@@ -38,7 +40,9 @@ namespace Echoheart.World
             {
                 float angle = Next(0f, Mathf.PI * 2f);
                 float distance = Mathf.Sqrt(Next(_clearRadius * _clearRadius, _radius * _radius));
-                Vector3 above = transform.position + new Vector3(Mathf.Cos(angle) * distance, 25f, Mathf.Sin(angle) * distance);
+                var out2d = new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle));
+                if (Vector3.Angle(-transform.forward, out2d) < _openBackDegrees) continue;
+                Vector3 above = transform.position + out2d * distance + Vector3.up * 25f;
                 if (!Physics.Raycast(above, Vector3.down, out RaycastHit ground, 60f, Layers.EnvironmentMask, QueryTriggerInteraction.Ignore)) continue;
                 if (ground.normal.y < 0.85f) continue;
                 Place(ground.point);

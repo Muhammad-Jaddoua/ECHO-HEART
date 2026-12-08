@@ -23,15 +23,17 @@ Boss areas. Match the zone to the boss prefab:
 
 | Boss prefab (`Prefabs/Boss`) | Element effects | Zone prefab | Where in `Echoheart.unity` |
 |---|---|---|---|
-| `CorruptedGuardian`, `Boss_Knight` | Stone | `AtmosphereZone_Knight` | Guardian arena, about (42, 14, 102) |
-| `Boss_Fire` | Fire | `AtmosphereZone_Volcano` | `Dungeon_SpringGrotto` (fire boss at (320, 20, 50)) |
+| `CorruptedGuardian`, `Boss_Knight` | Stone | `AtmosphereZone_Knight` | Placed: Guardian arena, (42, 14, 104) / 32 x 20 x 32 |
+| `Boss_Fire` | Fire | `AtmosphereZone_Volcano` with `Mood_Grotto` | Placed: `Dungeon_SpringGrotto`, (320, 25, 28) / 40 x 20 x 72 |
 | `Boss_Ice` | Ice | `AtmosphereZone_Ice` | No area yet |
 | `Boss_Celestial` | Celestial | `AtmosphereZone_Celestial` | No area yet |
 
 - Theme zones have priority 5, so a Knight zone placed on the arena wins over the Arena mood.
-- The dungeon is outside every island zone, so without a zone it gets the sunny Meadow mood. Suggested box for the
-  whole dungeon: position (320, 25, 28), size 40 x 20 x 72, and **Count 0** on its `ThemeScatter` so no spires grow
-  inside the walls. Not tried in the dungeon yet.
+- `Echoheart.unity` already has `Atmosphere`, `GameFeel`, the island zones and the two boss zones above.
+- The grotto uses `Mood_Grotto`, a calmer copy of Volcano, so the fire boss's warning circles stay readable. Its
+  `ThemeScatter` Count is 0 so no spires grow inside the walls.
+- The arena's banners stand at the edge (`ThemeScatter` radius 12 to 15.5) with **Open Back Degrees** 65, which
+  keeps the entrance clear.
 - `AtmosphereZone_Desert` is a spare preset with no area.
 - If you move or add an area, update these two tables in the same commit.
 

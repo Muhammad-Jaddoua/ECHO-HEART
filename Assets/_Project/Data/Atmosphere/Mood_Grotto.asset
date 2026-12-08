@@ -1,0 +1,117 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfcf40564157e234c8dc294d84695a33, type: 3}
+  m_Name: Mood_Grotto
+  m_EditorClassIdentifier: Assembly-CSharp::Echoheart.World.AtmosphereMood
+  SunColor: {r: 1, g: 0.46, b: 0.26, a: 1}
+  SunIntensity: 1.3
+  SunPitch: 35
+  SunYaw: 255
+  SkyLight: {r: 0.36, g: 0.27, b: 0.3, a: 1}
+  HorizonLight: {r: 0.55, g: 0.27, b: 0.18, a: 1}
+  GroundLight: {r: 0.44, g: 0.16, b: 0.07, a: 1}
+  FogColor: {r: 0.27, g: 0.13, b: 0.1, a: 1}
+  FogStart: 8
+  FogEnd: 125
+  SkyTop: {r: 0.05, g: 0.03, b: 0.04, a: 1}
+  SkyHorizon: {r: 0.85, g: 0.28, b: 0.06, a: 1}
+  SkyBottom: {r: 0.2, g: 0.06, b: 0.03, a: 1}
+  CloudColor: {r: 0.11, g: 0.07, b: 0.07, a: 1}
+  CloudAmount: 0.9
+  Exposure: 0.15
+  Contrast: 16
+  Saturation: -8
+  ColorFilter: {r: 1, g: 0.94, b: 0.92, a: 1}
+  Warmth: 8
+  ShadowTint: {r: 0.46, g: 0.42, b: 0.54, a: 1}
+  HighlightTint: {r: 0.74, g: 0.48, b: 0.3, a: 1}
+  Vignette: 0.34
+  Bloom: 0.6
+  BloomThreshold: 1.2
+  Heat: 0.1
+  RayStrength: 0
+  RayColor: {r: 1, g: 0.4, b: 0.2, a: 1}
+  Wind: 0.5
+  CloudShadow: 0.5
+  Ambience: {fileID: 8300000, guid: c6ac1d4adf7546b4484ee509206c066e, type: 3}
+  AmbienceVolume: 0.55
+  Detail: {fileID: 8300000, guid: 644ef5237dfdd57439e9d81bca4a57c9, type: 3}
+  DetailVolume: 0.35
+  MusicLevel: 0.65
+  WorldAmbienceLevel: 0
+  Variation: 0.9
+  ShadowFill: {r: 0.09, g: 0.015, b: 0.02, a: 1}
+  RimLight: {r: 0.95, g: 0.3, b: 0.06, a: 1}
+  SurfaceTint: {r: 0.5, g: 0.5, b: 0.5, a: 0}
+  Snow: 0
+  Scorch: 0.88
+  LavaCracks: 0.3
+  Glints: {r: 1, g: 1, b: 1, a: 0}
+  MistColor: {r: 0.5, g: 0.17, b: 0.07, a: 1}
+  MistTop: 5
+  MistDepth: 6
+  MistDistance: 35
+  MistStrength: 0.32
+  SunScatter: 0.18
+  GrassTips: {r: 0.25, g: 0.1, b: 0.05, a: 0.9}
+  GrassGlow: {r: 0.3, g: 0.06, b: 0, a: 1}
+  GrassHeight: 0.18
+  Flowers: 0
+  WaterShallow: {r: 0.1, g: 0.66, b: 0.68, a: 1}
+  WaterDeep: {r: 0.02, g: 0.24, b: 0.42, a: 1}
+  Frozen: 0
+  Molten: 1
+  SunSize: 1.8
+  Ridges: {r: 0.09, g: 0.035, b: 0.04, a: 1}
+  Stars: 0
+  Aurora: {r: 0.2, g: 1, b: 0.6, a: 0}
+  Nebula: {r: 0.5, g: 0.2, b: 0.9, a: 0}
+  Particles:
+  - Name: Falling ash
+    Material: {fileID: 2100000, guid: 61f0fbd1f25409346bbe41b9514d5da3, type: 2}
+    PerSecond: 45
+    Size: {x: 0.04, y: 0.11}
+    Lifetime: {x: 6, y: 9}
+    ColorA: {r: 0.62, g: 0.56, b: 0.54, a: 0.9}
+    ColorB: {r: 0.34, g: 0.3, b: 0.3, a: 0.85}
+    Velocity: {x: 0.4, y: -0.55, z: 0.15}
+    Turbulence: 0.45
+    Box: {x: 34, y: 6, z: 34}
+    Lift: 5
+    Spin: 40
+    Stretch: 0
+  - Name: Rising embers
+    Material: {fileID: 2100000, guid: 9f7a0c17826495244b506773d030a1ca, type: 2}
+    PerSecond: 26
+    Size: {x: 0.04, y: 0.1}
+    Lifetime: {x: 3, y: 5}
+    ColorA: {r: 1, g: 0.5, b: 0.12, a: 1}
+    ColorB: {r: 1, g: 0.24, b: 0.06, a: 0.9}
+    Velocity: {x: 0.3, y: 1.4, z: 0.1}
+    Turbulence: 0.8
+    Box: {x: 30, y: 1, z: 30}
+    Lift: 0.2
+    Spin: 0
+    Stretch: 0
+  - Name: Smoke
+    Material: {fileID: 2100000, guid: 1fa3c8b430c0f8241b158681dff52dda, type: 2}
+    PerSecond: 2
+    Size: {x: 5, y: 9}
+    Lifetime: {x: 7, y: 10}
+    ColorA: {r: 0.16, g: 0.1, b: 0.1, a: 0.22}
+    ColorB: {r: 0.3, g: 0.14, b: 0.09, a: 0.14}
+    Velocity: {x: 0.5, y: 0.25, z: 0.1}
+    Turbulence: 0.2
+    Box: {x: 42, y: 2, z: 42}
+    Lift: 1
+    Spin: 8
+    Stretch: 0

@@ -45,9 +45,8 @@
 - Models and animation go **inside the prefabs**, so every scene gets them without a merge.
   Muhammad owns the visual children of those prefabs today; Tariq owns gameplay components. Say before editing the
   same prefab.
-- One final integration step adds the polish objects (`Atmosphere`, `GameFeel`, mood zones, bloom volume) to
-  `Echoheart.unity` before the build. **Do not copy an AnimationPolish scene over it:** those scenes do not have
-  the Spring Grotto dungeon.
+- `Atmosphere`, `GameFeel` and the mood zones are in `Echoheart.unity` (8 Dec night); `Atmosphere` brings its own
+  bloom. **Do not copy an AnimationPolish scene over it:** those scenes do not have the Spring Grotto dungeon.
 
 ## Models
 

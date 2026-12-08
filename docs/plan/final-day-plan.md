@@ -35,7 +35,11 @@
 
 ## Scene and merge rules
 
-- Work in `Scenes/AnimationPolish/AnimationPolish_V1.unity`, copied from `Echoheart.unity`. New number on every push.
+- **From 8 Dec evening: push straight to `main`, with no branches and no PRs** (team decision; this replaces the
+  branch and PR rule in `CONTRIBUTING.md` for the final day). Run `git pull --rebase` before every push.
+- Visual and audio work goes in `Scenes/AnimationPolish/AnimationPolish_V#.unity`, first copied from
+  `Echoheart.unity`. New number on every change; the highest number is current.
+- Only commit asset files the game actually uses, never a whole downloaded pack.
 - Copy from `Echoheart.unity`, because the collider fixes exist only as overrides in that scene.
 - Do **not** rerun the `Tools/Jehad` world builders. They overwrite prefabs.
 - Models and animation go **inside the prefabs**, so every scene gets them without a merge.
@@ -95,7 +99,7 @@ PlayerVisual.SetSwimming(bool swimming);
 | 20:00–21:00 | Fire, Ice, Knight visual prefabs; integrate Tariq's work | Tariq merges by 20:30 or it is not in the build |
 | 21:00 | **Content freeze** | Only blocker fixes after this |
 | 21:00–22:30 | Windows build, full playthrough, profiler capture, fallback video | |
-| 22:30–24:00 | `final_report.md`, README, credits, PRs + review, tag and release | |
+| 22:30–24:00 | `final_report.md`, README, credits, tag and release | |
 
 **Cut order if late:** extra boss visuals, player swim/roll animation, post-processing, extra VFX.
 

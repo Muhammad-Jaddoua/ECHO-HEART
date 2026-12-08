@@ -1,0 +1,7 @@
+/Tools/Tests/bin/
+/Tools/Tests/obj/
+/Tools/Audit/bin/
+/Tools/Audit/obj/
+__pycache__/
+!/Tools/Tests/ProgressTests.csproj
+!/Tools/Audit/Merged2Audit.csproj

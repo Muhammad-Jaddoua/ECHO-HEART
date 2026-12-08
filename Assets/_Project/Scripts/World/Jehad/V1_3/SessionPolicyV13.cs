@@ -62,9 +62,12 @@ namespace Echoheart.World
             return true;
         }
 
-        public bool Complete()
+        public bool Complete() => Complete(HeartUnlocked);
+
+        /// <summary>Allows a scene-owned objective gate without latching a boss-arena retry.</summary>
+        public bool Complete(bool objectiveReady)
         {
-            if (State != GameState.Playing || !HeartUnlocked) return false;
+            if (State != GameState.Playing || !objectiveReady) return false;
             State = GameState.Complete;
             return true;
         }

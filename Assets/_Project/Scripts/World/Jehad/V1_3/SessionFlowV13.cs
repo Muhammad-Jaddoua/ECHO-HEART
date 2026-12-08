@@ -22,15 +22,19 @@ namespace Echoheart.World
         private readonly SessionPolicyV13 _policy = new SessionPolicyV13();
         private bool _transitioning;
         private bool _ready;
+        private Func<bool> _completionGate;
         private CursorLockMode _originalCursorLock;
         private bool _originalCursorVisible;
 
         public GameState State => _policy.State;
         public RetryScope CurrentRetryScope => _policy.RetryScope == RetryScope.BossArena ? RetryScope.BossArena : RetryScope.MainArea;
-        public bool HeartUnlocked => _policy.HeartUnlocked;
+        public bool HeartUnlocked => _completionGate != null ? _completionGate() : _policy.HeartUnlocked;
         public float ElapsedSeconds { get; private set; }
         public PlayerFlowBindingV13 Player => _player;
         public RelicCounterV13 Relics => _relics;
+
+        /// <summary>Optional scene-owned objective. Null preserves the original Guardian flow.</summary>
+        public void SetCompletionGate(Func<bool> completionGate) => _completionGate = completionGate;
 
         private void Awake()
         {
@@ -120,7 +124,7 @@ namespace Echoheart.World
 
         public bool CompleteFromHeart()
         {
-            if (!_ready || _transitioning || !_policy.Complete()) return false;
+            if (!_ready || _transitioning || !_policy.Complete(HeartUnlocked)) return false;
             _transitioning = true;
             try
             {

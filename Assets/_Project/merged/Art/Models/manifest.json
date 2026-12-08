@@ -1,0 +1,17 @@
+{
+  "files": [
+    {"path":"KayKitCharacters/Animations/Rig_Medium_CombatMelee.fbx","sha256":"018ba1c4f2ad30e9d4b051f12c46eb3fa3da01c1d4cba3603f673dca3bf899ca","size":3313740},
+    {"path":"KayKitCharacters/Animations/Rig_Medium_CombatRanged.fbx","sha256":"b70e1d5ef64fafaad5c50ca2225c238f33ec9622876014f38478deeb10ee2ba4","size":3068636},
+    {"path":"KayKitCharacters/Animations/Rig_Medium_General.fbx","sha256":"0a3420d6cbbf00694e625d84e55c2afbf0a7284c4280c46642f62f066dbd3950","size":2382700},
+    {"path":"KayKitCharacters/Animations/Rig_Medium_MovementAdvanced.fbx","sha256":"09a2462f554fae1f36ef083b3ea089626e60f258b09aabdad4be2c38012a4f07","size":2062124},
+    {"path":"KayKitCharacters/Animations/Rig_Medium_MovementBasic.fbx","sha256":"6b0339d304a07d87ac0a02028d1822078e581924eddf9c7c7f2049132ad89ec4","size":1821068},
+    {"path":"KayKitCharacters/Characters/Knight.fbx","sha256":"e293bb352e62ddaa9ef79734026a9a86ddee71c2bca93f99b2c449afccdf62ab","size":486428},
+    {"path":"KayKitCharacters/Characters/Rogue.fbx","sha256":"cac991031020e199290c1352739886947f618821cf9f0fdeb6dc6a9f46ee7d80","size":498940},
+    {"path":"KayKitCharacters/sword_1handed.fbx","sha256":"bc018b8251fae18c7c2cb247ad9492344855ee53df974447534967c8d7c59ba1","size":28236},
+    {"path":"KayKitSkeletons/Skeleton_Mage.fbx","sha256":"8fdb86072d8caff46595dc0a57310c6ab908d98475976ca9b47b121082542679","size":406812},
+    {"path":"KayKitSkeletons/Skeleton_Staff.fbx","sha256":"36ca395d337d91eaa693335ec6440aab23f5a97cb86fee74431fc7e977dfbfbe","size":77788},
+    {"path":"StanGolem/StanGolem.fbx","sha256":"2ad88bb71def139bef2dd98fc81f0998b0b74f3e9bd4061eb7c05e655c9660ac","size":29273548},
+    {"path":"Stuffin3D/GoldenSword.fbx","sha256":"3f9d4a52a5bcfd36581775a28bca508a46d1456716f0bc40186bc646da23d8d2","size":420300},
+    {"path":"Stuffin3D/LavaDragon.fbx","sha256":"2677ea9f287f80f529ba543034ee70360f1c7083d7b02b25c5144dd57375ea9c","size":1007756}
+  ]
+}

@@ -2,6 +2,13 @@
 
 Every third-party asset in the build. Add a row in the same commit that imports it.
 
+Merged2 reuses the approved character and animation subset listed below in
+Assets/_Project/merged/Art/Models. These reuse the existing Git LFS payloads;
+the Editor can restore missing payloads from pinned, checksum-verified originals.
+Their authors and licences are unchanged. The faceted Echoheart
+logo, ICE/Sword/Fire/relic UI marks, atlas and interface layout are original
+project graphics implemented as resolution-independent UI geometry.
+
 | Asset | Author | Source URL | License | Used for | Added in |
 |---|---|---|---|---|---|
 | Nature Kit 2.1 (15 selected models) | Kenney | https://kenney.nl/assets/nature-kit | CC0 1.0; included LICENSE.txt | Trees, grass, bushes, flowers, mushrooms, rocks, log, stump, grotto arch in Jehad V1.1 | Jehad_V1.1 |

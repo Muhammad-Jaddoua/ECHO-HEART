@@ -3,10 +3,19 @@
 *Borrow their powers. Restore your world.*
 
 A short third-person 3D ability-copying adventure made in Unity for **SWE 402 Game Programming** (KFUPM, Term 261).
-A small round spirit explores an island clearing, inhales enemies to copy **Sword**, **Bow**, or **Fire**, finds hidden
-rewards, and defeats the Corrupted Guardian to restore the Island Heart.
+An adventurer explores an island, inhales enemies to copy **Sword**, **ICE**, or **Fire**, and finds hidden rewards.
+The current merged scene has four independent guardians whose Heart pieces awaken the lake portal.
 
-> Status: **Milestone 2 (Systems Vertical Slice) in progress, due 19 Nov 2026.**
+## Current merged scene
+
+Open [Echoheart_Merged2.unity](Assets/_Project/merged/Scenes/Echoheart_Merged2.unity),
+or use **Echoheart → Merged → Open Merged2** in Unity. Four independent guardians,
+Sword / ICE / Fire, an expandable island atlas, a redesigned interface and
+character models with automatic restoration are included. Combined scene work is grouped in
+[Assets/_Project/merged](Assets/_Project/merged/README.md).
+
+The published v0.2 milestone release and the default Build Settings still use
+the earlier Echoheart.unity scene. Select Merged2 explicitly when making a build.
 
 ## Team
 
@@ -34,19 +43,19 @@ rewards, and defeats the Corrupted Guardian to restore the Island Heart.
 
 1. Install **Unity 6000.3.27f1** via Unity Hub (with Windows Build Support) and **Git LFS** (`git lfs install`).
 2. `git clone https://github.com/Muhammad-Jaddoua/ECHO-HEART`
-3. Open the folder in Unity Hub → open `Assets/_Project/Scenes/Echoheart.unity` → Play.
+3. Open the folder in Unity Hub → **Echoheart → Merged → Open Merged2**. Wait for any character restoration/import to finish, then press Play.
 
 ## Build
 
-`File → Build Profiles → Windows` → scene list contains only `Echoheart.unity` → Build into `Builds/` (git-ignored).
+`File → Build Profiles → Windows` → select only `Assets/_Project/merged/Scenes/Echoheart_Merged2.unity` in the scene list → Build into `Builds/` (git-ignored).
 Builds for each milestone are attached to the GitHub Release for that tag.
 
 ## Jehad world, UI and audio checkpoint
 
 The combined review scene is [`Jehad_V1.27.unity`](Assets/_Project/Scenes/Jehad/Jehad_V1.27.unity).
 It contains Jehad's world, collectibles/secrets, flow, menus, music, SFX and VFX
-with the movement-only review player. Native Unity acceptance, profiling and
-production-player integration remain pending.
+with the historical movement-only review player. The production player is
+integrated in Echoheart and Merged2; see the merged folder for current scene work.
 
 Contribution, validation evidence and integration details: [`docs/jehad/README.md`](docs/jehad/README.md).
 

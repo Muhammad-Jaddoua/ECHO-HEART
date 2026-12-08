@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../Scripts/World/Merged2Progress.cs"/>
+    <Compile Include="../../../Scripts/Core/CoreTypes.cs"/>
+    <Compile Include="../../../Scripts/World/Jehad/V1_3/SessionPolicyV13.cs"/>
+    <Compile Include="Program.cs"/>
+  </ItemGroup>
+</Project>

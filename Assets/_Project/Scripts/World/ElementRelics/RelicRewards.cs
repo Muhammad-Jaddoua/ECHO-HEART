@@ -27,7 +27,8 @@ namespace Echoheart.World
         {
             if (_granted || total <= 0 || collected < total) return;
             _granted = true;
-            if (_playerHealth != null) _playerHealth.SetBonusMax(_bonusHealth);
+            // Added on top, so other rewards (Echo Heart pieces) keep their share of the bonus.
+            if (_playerHealth != null) _playerHealth.SetBonusMax(_playerHealth.BonusMax + _bonusHealth);
             if (_toast != null)
                 _toast.Show(new ToastNoticeV110("relics:all", ToastKindV110.Objective, "EVERY RELIC FOUND",
                     $"+{_bonusHealth} max health. Restore the Heart to see what the relics remember."));

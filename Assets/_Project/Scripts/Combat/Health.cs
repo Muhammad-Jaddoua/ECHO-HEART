@@ -38,6 +38,8 @@ namespace Echoheart.Combat
         public Team Team => _team;
         public int Current { get; private set; }
         public int Max => _maxHealth + _bonusMax;
+        /// <summary>Extra max health currently granted; add to it so separate rewards stack.</summary>
+        public int BonusMax => _bonusMax;
         public bool IsDead => Current <= 0;
 
         /// <summary>

@@ -44,6 +44,19 @@ namespace Echoheart.AI
         [SerializeField, Min(0f)] private float _projectileRange = 40f;
         [SerializeField, Min(0f)] private float _rangedRecover = 1.2f;
 
+        [Header("Charge (mid range)")]
+        [Tooltip("The boss may charge when the player is between Min and Max flat distance. Max 0 turns the charge off.")]
+        [SerializeField, Min(0f)] private float _chargeMinRange = 5f;
+        [SerializeField, Min(0f)] private float _chargeMaxRange = 0f;
+        [Tooltip("The ground line is aimed at the player for the first part of this time, then locked so a sidestep dodges it.")]
+        [SerializeField, Min(0f)] private float _chargeTelegraph = 0.8f;
+        [SerializeField, Min(0f)] private float _chargeSpeed = 15f;
+        [SerializeField, Min(0f)] private float _chargeDistance = 14f;
+        [SerializeField, Min(0.1f)] private float _chargeHitRadius = 1.5f;
+        [SerializeField, Min(0)] private int _chargeDamage = 2;
+        [Tooltip("Vulnerable, non-attacking window after a charge.")]
+        [SerializeField, Min(0f)] private float _chargeRecover = 1.6f;
+
         [Header("Defeat")]
         [Tooltip("The boss stays active this long after BossDefeated so listeners (Heart) and the death feedback can react.")]
         [SerializeField, Min(0f)] private float _defeatDeactivateDelay = 1.5f;
@@ -65,6 +78,14 @@ namespace Echoheart.AI
         public float ProjectileSpeed => _projectileSpeed;
         public float ProjectileRange => _projectileRange;
         public float RangedRecover => _rangedRecover;
+        public float ChargeMinRange => _chargeMinRange;
+        public float ChargeMaxRange => _chargeMaxRange;
+        public float ChargeTelegraph => _chargeTelegraph;
+        public float ChargeSpeed => _chargeSpeed;
+        public float ChargeDistance => _chargeDistance;
+        public float ChargeHitRadius => _chargeHitRadius;
+        public int ChargeDamage => _chargeDamage;
+        public float ChargeRecover => _chargeRecover;
         public float DefeatDeactivateDelay => _defeatDeactivateDelay;
     }
 }

@@ -30,12 +30,14 @@ namespace Echoheart.AI
     public class BossBrain : MonoBehaviour, IResettable
     {
         public enum State { Idle, Telegraph, Attack, Recover, Defeated }
-        public enum AttackKind { None, Slam, Ranged }
+        public enum AttackKind { None, Slam, Ranged, Charge }
 
         private const float ScanInterval = 0.2f;
         private const float RepathInterval = 0.25f;
         private const float AimHeight = 1f;
         private const int OverlapBufferSize = 16;
+        // Share of the warning during which the charge line still follows the player; after it the line is fixed.
+        private const float ChargeLockAt = 0.6f;
 
         [SerializeField] private BossDefinition _definition;
         [Tooltip("Where the ranged shot spawns. Defaults to a point above the boss.")]
@@ -75,6 +77,11 @@ namespace Echoheart.AI
         private bool _warnedOffNavMesh;
         private bool _warnedNoProjectile;
 
+        private Vector3 _chargeDirection;
+        private int _chargeAttackId;
+        private float _chargeTravelled;
+        private int _attacksSinceCharge = 1; // the first mid-range decision may already be a charge
+
         private Vector3 _homePosition;
         private Quaternion _homeRotation;
 
@@ -82,6 +89,10 @@ namespace Echoheart.AI
         public AttackKind CurrentAttack => _attack;
         public bool EncounterBegun => _beginRequested;
         public bool IsMainBoss => _isMainBoss;
+        /// <summary>Flat unit direction of the current or last charge, for the ground warning.</summary>
+        public Vector3 ChargeDirection => _chargeDirection;
+        /// <summary>True once the warning line stopped following the player and the dodge window is open.</summary>
+        public bool ChargeLocked => _attack == AttackKind.Charge && (_state == State.Attack || TelegraphProgress >= ChargeLockAt);
 
         /// <summary>Raised for every boss (main or side) so a side boss can drive its own health bar and reward.</summary>
         public event Action EncounterStarted;
@@ -103,6 +114,9 @@ namespace Echoheart.AI
             _homeRotation = transform.rotation;
 
             WarnAboutSetup();
+
+            if (_definition != null && _definition.ChargeMaxRange > 0f && !TryGetComponent<BossChargeWarning>(out _))
+                gameObject.AddComponent<BossChargeWarning>();
 
             if (_definition == null)
             {
@@ -205,9 +219,11 @@ namespace Echoheart.AI
             _timer += dt;
             if (_timer < _definition.IdlePause) return;
 
-            // Explicit rule: close player gets the slam, anyone farther gets the ranged shot.
-            // Distance is judged now, so the choice always matches what the player sees.
-            AttackKind kind = FlatDistanceToTarget() <= _definition.SlamRange ? AttackKind.Slam : AttackKind.Ranged;
+            // Explicit rule: close player gets the slam, a player at mid range gets a charge every other attack,
+            // anyone else gets the ranged shot. Distance is judged now, so the choice matches what the player sees.
+            float distance = FlatDistanceToTarget();
+            AttackKind kind = distance <= _definition.SlamRange ? AttackKind.Slam
+                : CanCharge(distance) ? AttackKind.Charge : AttackKind.Ranged;
             EnterTelegraph(kind);
         }
 
@@ -220,7 +236,9 @@ namespace Echoheart.AI
             }
 
             // Stays still (agent stopped) but keeps facing so the warning reads as aimed at the player.
-            FaceTarget(dt);
+            // A charge stops turning part-way through, so the player can sidestep a line that is already fixed.
+            if (_attack != AttackKind.Charge || TelegraphProgress < ChargeLockAt) FaceTarget(dt);
+            if (_attack == AttackKind.Charge && TelegraphProgress < ChargeLockAt) _chargeDirection = FlatForward();
             _timer += dt;
             float duration = TelegraphDuration();
             TelegraphProgress = duration > 0f ? Mathf.Clamp01(_timer / duration) : 1f;
@@ -230,6 +248,7 @@ namespace Echoheart.AI
         private void TickAttack(float dt)
         {
             _timer += dt;
+            if (_attack == AttackKind.Charge) { TickCharge(dt); return; }
             if (_timer >= _definition.AttackActiveSeconds) EnterRecover();
         }
 
@@ -237,7 +256,8 @@ namespace Echoheart.AI
         {
             // Deliberately does nothing: this is the player's safe window (Sword approach and strikes).
             _timer += dt;
-            float duration = _attack == AttackKind.Slam ? _definition.SlamRecover : _definition.RangedRecover;
+            float duration = _attack == AttackKind.Slam ? _definition.SlamRecover
+                : _attack == AttackKind.Charge ? _definition.ChargeRecover : _definition.RangedRecover;
             if (_timer >= duration) EnterIdle();
         }
 
@@ -278,8 +298,19 @@ namespace Echoheart.AI
             _timer = 0f;
             TelegraphProgress = 1f;
 
-            if (_attack == AttackKind.Slam) DoSlam();
-            else DoRangedShot();
+            if (_attack == AttackKind.Charge)
+            {
+                _chargeTravelled = 0f;
+                _attacksSinceCharge = 0;
+                _slamVictims.Clear();
+                _chargeAttackId = AttackIds.Next();
+            }
+            else
+            {
+                _attacksSinceCharge++;
+                if (_attack == AttackKind.Slam) DoSlam();
+                else DoRangedShot();
+            }
             _onAttack?.Invoke();
         }
 
@@ -357,7 +388,49 @@ namespace Echoheart.AI
         }
 
         private float TelegraphDuration() =>
-            _attack == AttackKind.Slam ? _definition.SlamTelegraph : _definition.RangedTelegraph;
+            _attack == AttackKind.Slam ? _definition.SlamTelegraph
+            : _attack == AttackKind.Charge ? _definition.ChargeTelegraph : _definition.RangedTelegraph;
+
+        private bool CanCharge(float distance) =>
+            _definition.ChargeMaxRange > 0f && _attacksSinceCharge >= 1 &&
+            distance >= _definition.ChargeMinRange && distance <= _definition.ChargeMaxRange;
+
+        private Vector3 FlatForward()
+        {
+            Vector3 flat = transform.forward;
+            flat.y = 0f;
+            return flat.sqrMagnitude > 0.0001f ? flat.normalized : Vector3.forward;
+        }
+
+        // The rush: straight along the locked line, stopping at the first hit, wall or full distance. The player is
+        // hurt at most once per charge (one AttackId and a victim set, like the slam).
+        private void TickCharge(float dt)
+        {
+            float step = _definition.ChargeSpeed * dt;
+            Vector3 before = transform.position;
+            Vector3 move = _chargeDirection * step;
+            if (AgentReady()) _agent.Move(move);
+            else transform.position += move;
+            Vector3 moved = transform.position - before;
+            moved.y = 0f;
+            _chargeTravelled += moved.magnitude;
+
+            Vector3 centre = transform.position + _chargeDirection * 1f + Vector3.up;
+            int count = Physics.OverlapSphereNonAlloc(centre, _definition.ChargeHitRadius, _overlapBuffer,
+                Layers.PlayerMask, QueryTriggerInteraction.Ignore);
+            bool hit = false;
+            for (int i = 0; i < count; i++)
+            {
+                IDamageable victim = _overlapBuffer[i].GetComponentInParent<IDamageable>();
+                if (victim == null || !_slamVictims.Add(victim)) continue;
+                hit = true;
+                var info = new DamageInfo(_definition.ChargeDamage, centre, _chargeDirection, Team.Enemy, _chargeAttackId, gameObject);
+                victim.TryApplyDamage(info);
+            }
+
+            bool blocked = step > 0f && moved.magnitude < step * 0.3f;
+            if (hit || blocked || _chargeTravelled >= _definition.ChargeDistance) EnterRecover();
+        }
 
         // ---- Target and movement ----
 
@@ -499,6 +572,7 @@ namespace Echoheart.AI
             _encounterRaised = false;
             _defeatRaised = false;
             _warnedOffNavMesh = false;
+            _attacksSinceCharge = 1;
 
             // In-flight boss shots must not hit the respawned player.
             Projectile.DestroyAllActive();

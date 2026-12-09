@@ -29,4 +29,12 @@ MonoBehaviour:
   _projectileSpeed: 12
   _projectileRange: 40
   _rangedRecover: 1.2
+  _chargeMinRange: 5
+  _chargeMaxRange: 14
+  _chargeTelegraph: 0.8
+  _chargeSpeed: 15
+  _chargeDistance: 14
+  _chargeHitRadius: 1.5
+  _chargeDamage: 2
+  _chargeRecover: 1.6
   _defeatDeactivateDelay: 1.5

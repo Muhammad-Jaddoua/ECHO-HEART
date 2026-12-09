@@ -30,6 +30,16 @@ list (it is the one scene in Build Settings now).
 | M | Map |
 | Esc | Pause |
 
+**Web version.** The same scene also builds for WebGL (59 MB, Gzip with decompression fallback); see the README for
+how to build and serve it. It was loaded and played in a browser on 9 Dec: title, pause, settings and developer mode work.
+No frame-rate measurement was taken in the browser, and the mouse-capture behaviour was only checked in an embedded
+browser pane, so check it in a normal browser before relying on it for a demo.
+
+**Developer mode.** *Settings → Adventure → Developer mode* (off at every start) opens a Developer tab for demos and
+testing: force any mood, take any power, teleport to an area, take no damage, show the frame rate, heal, and defeat the
+guardians and open the lake portal. A play-mode check drives the real settings buttons and confirms each function
+(all moods shown, damage blocked, powers, all 7 teleports standing on ground, portal opened).
+
 **Rules worth knowing.** The player has 3 hearts. Each guardian has a weakness shown in its health bar: the Knight takes
 double from the Sword, the Cinder Colossus from Ice, the Frost Warden from Fire; the Celestial Sentinel has none. Every
 guardian uses the same three attacks (ranged shot, ground slam, and a charge with a ground warning line).

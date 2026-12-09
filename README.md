@@ -52,6 +52,27 @@ Merged5 is the only scene in Build Settings.
 `File → Build Profiles → Windows` → select only `Assets/_Project/merged/Scenes/Echoheart_Merged5.unity` in the scene list → Build into `Builds/` (git-ignored).
 Builds for each milestone are attached to the GitHub Release for that tag.
 
+### Web build (WebGL)
+
+`File → Build Profiles → Web` → same scene (Merged5) → Build into `Builds/Echoheart_Web`. The project has its own
+full-window page template (`Assets/WebGLTemplates/Echoheart`) and uses Gzip with the decompression fallback, so the files
+work on any static host. To try it locally, serve the folder (a page opened from `file://` will not load):
+
+```
+cd Builds/Echoheart_Web
+python -m http.server 8000
+```
+
+then open <http://localhost:8000>. Upload the same folder to itch.io (as an HTML5 game), GitHub Pages or any static host
+to share it. The first load downloads about 60 MB. Click the game once so the browser lets it capture the mouse.
+The Quit button is hidden on the web.
+
+### Developer mode
+
+*Settings → Adventure → Developer mode* (off at every start) adds a *Developer* tab: show any mood, take any power,
+teleport to an area, take no damage, show the frame rate, heal, and defeat the guardians and open the lake portal.
+Turning it off puts everything back.
+
 ## Jehad world, UI and audio checkpoint
 
 The combined review scene is [`Jehad_V1.27.unity`](Assets/_Project/Scenes/Jehad/Jehad_V1.27.unity).

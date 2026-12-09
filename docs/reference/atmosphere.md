@@ -13,6 +13,10 @@ and four independent battle selections with continuous crossfades; the older
 WorldAudioV15 retains sound effects and nature ambience. Prior scenes keep the
 coordinate-based music routing described below.
 
+**Merged4:** mood assets are unchanged from `AnimationPolish_V6`, and every zone fades over the same distance as its
+V6 prefab. Only positions follow the new map: Amber (-70, 6, -54) / 112 x 60 x 144, ending short of the start
+meadow; Ice (133.5, 12, -70) / 71 x 34 x 84, fading in where the snow takes over.
+
 **Read this before changing the map.** A mood is an asset (`Data/Atmosphere/Mood_*`). A zone is a box in the scene
 that applies one mood. Moving terrain does not move zones, so move the zone with its area.
 

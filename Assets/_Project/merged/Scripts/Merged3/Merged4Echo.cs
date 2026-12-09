@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Echoheart.AI;
+using Echoheart.Audio;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -15,6 +16,8 @@ namespace Echoheart.World
     {
         private const float WaitSeconds = 0.7f, RiseSeconds = 1.1f, HoverSeconds = 2.4f, FlySeconds = 0.8f;
         private const float DropScale = 1.5f;
+        // The picked sound reaches its chime this far in, so it starts early enough to land as the echo arrives.
+        private const float ChimeAt = 1.38f;
 
         private static readonly Color[] Glow =
         {
@@ -29,6 +32,7 @@ namespace Echoheart.World
         private Transform _body, _follow;
         private Vector3 _from;
         private float _age, _spin = 35f;
+        private AudioClip _get;
         private bool _dropping, _resting;
 
         /// <summary>Stands an echo at a point, about one unit tall at scale one.</summary>
@@ -45,13 +49,14 @@ namespace Echoheart.World
         }
 
         /// <summary>The reward moment: the echo rises from where the guardian fell, then flies to the player.</summary>
-        public static void Drop(int index, Transform guardian, Transform player)
+        public static void Drop(int index, Transform guardian, Transform player, AudioClip get = null)
         {
             if (guardian == null || player == null) return;
             Merged4Echo echo = Build(index, guardian.position + Vector3.up * 0.6f, true);
             if (echo == null) return;
             echo._dropping = true;
             echo._follow = player;
+            echo._get = get;
             echo._from = echo.transform.position;
             echo.transform.localScale = Vector3.zero;
         }
@@ -92,6 +97,7 @@ namespace Echoheart.World
         {
             _age += Time.deltaTime;
             Vector3 top = _from + Vector3.up * 2.1f;
+            if (_get != null && _age >= WaitSeconds + RiseSeconds + HoverSeconds + FlySeconds - ChimeAt) { Sound(_get); _get = null; }
             if (_age < WaitSeconds) return;
             float t = _age - WaitSeconds;
             if (t < RiseSeconds)
@@ -109,6 +115,18 @@ namespace Echoheart.World
             Vector3 chest = _follow.position + Vector3.up * 0.9f;
             transform.position = Vector3.Lerp(top, chest, fly * fly) + Vector3.up * (Mathf.Sin(fly * Mathf.PI) * 0.9f);
             transform.localScale = Vector3.one * (DropScale * (1f - fly * 0.85f));
+        }
+
+        // On its own object, because the echo disappears into the player while the chime is still ringing.
+        private static void Sound(AudioClip clip)
+        {
+            var audio = FindFirstObjectByType<WorldAudioV15>();
+            var voice = new GameObject("Echo sound").AddComponent<AudioSource>();
+            voice.spatialBlend = 0f;
+            voice.volume = 0.85f * (audio != null ? audio.SfxVolume : 1f);
+            voice.clip = clip;
+            voice.Play();
+            Destroy(voice.gameObject, clip.length + 0.2f);
         }
 
         private void OnDestroy()

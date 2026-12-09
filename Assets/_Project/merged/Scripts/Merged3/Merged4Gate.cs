@@ -33,10 +33,15 @@ namespace Echoheart.World
         [SerializeField] private Material _spark;
         [Tooltip("Objects of the older ending that this gate replaces.")]
         [SerializeField] private Renderer[] _hide;
+        [Header("Sounds")]
+        [SerializeField] private AudioClip _placeSound;
+        [SerializeField] private AudioClip _beatSound, _wakeSound, _sinkSound, _openSound, _humSound;
 
         private const float WaitSeconds = 1.8f, WakeSeconds = 2f, SinkSeconds = 3f, BlindSeconds = 1.3f, RevealSeconds = 1.4f;
         private const float SinkDepth = 0.62f, Front = -0.1f, Recess = 0.24f, FaceRadius = 1.93f, Unit = 0.0036f;
         private const float FlightSeconds = 1f, Reach = 5f;
+        // The opening sound builds for this long before its boom, so it starts that much ahead of the portal.
+        private const float OpenLead = 1.05f;
         // A soft warm lamp so the gold catches a sheen even though the gate faces away from the sun.
         private const float IdleLight = 1.9f;
         private const int UnpaintedLayer = 2; // Unity's built-in Ignore Raycast
@@ -84,6 +89,8 @@ namespace Echoheart.World
         private Collider _block;
         private Light _light;
         private WorldAudioV15 _audio;
+        private AudioSource _voice, _heart, _hum;
+        private readonly bool[] _bumping = new bool[4];
         private Stage _stage;
         private float _age;
         private int _flying = -1;
@@ -109,6 +116,9 @@ namespace Echoheart.World
             if (oldHeart != null) oldHeart.enabled = false;
             if (_hide != null) foreach (var renderer in _hide) if (renderer != null) renderer.enabled = false;
             Build();
+            _voice = Source("Gate voice", 0f, false);
+            _heart = Source("Gate heartbeat", 1f, false);
+            _hum = Source("Portal hum", 1f, true);
             _world.SetPlacedSource(IsPlaced);
             _world.SetGate(() => Open);
         }
@@ -117,7 +127,9 @@ namespace Echoheart.World
 
         private void Update()
         {
-            if (_flow.State != GameState.Playing) { Say(string.Empty); return; }
+            if (_flow.State != GameState.Playing) { Say(string.Empty); _voice.Pause(); _hum.Pause(); return; }
+            _voice.UnPause();
+            Hum();
             Transform player = _flow.Player.Player;
             if (player == null) return;
             if (_flying >= 0) Fly(player);
@@ -180,7 +192,7 @@ namespace Echoheart.World
             model.transform.localScale = SeatScale(echo);
             model.Rest();
             _placed[echo] = true;
-            if (_audio != null) _audio.PlayWorld(WorldCueV15.Restore, model.transform.position);
+            Play(_voice, _placeSound, 0.9f);
             if (PlacedCount < 4) return;
             _stage = Stage.Waking;
             _age = -WaitSeconds;
@@ -194,6 +206,9 @@ namespace Echoheart.World
             {
                 if (!_placed[i]) { Emit(_floor[i], Color.black); continue; }
                 float bump = Merged4Beat.Pulse(i, Time.unscaledTime);
+                bool thumping = bump > 0.05f;
+                if (thumping && !_bumping[i] && _stage < Stage.Blinding) Play(_heart, _beatSound, 0.8f);
+                _bumping[i] = thumping;
                 if (_echoes[i] != null) _echoes[i].transform.localScale = SeatScale(i) * (1f + bump * 0.16f);
                 Emit(_floor[i], Element[i] * (0.35f + bump * 1.9f + surge * surge * 7f));
             }
@@ -213,7 +228,10 @@ namespace Echoheart.World
             float before = _age;
             _age += Time.deltaTime;
             if (_age < 0f) return;
-            if (before < 0f && _audio != null) _audio.PlayWorld(WorldCueV15.Secret, transform.position);
+            if (before < 0f) Play(_voice, _wakeSound, 0.8f);
+            if (before < WakeSeconds && _age >= WakeSeconds) Play(_voice, _sinkSound, 0.9f);
+            float opening = WakeSeconds + SinkSeconds + BlindSeconds - OpenLead;
+            if (before < opening && _age >= opening) Play(_voice, _openSound, 1f);
             float wake = Mathf.Clamp01(_age / WakeSeconds);
             float sink = Mathf.Clamp01((_age - WakeSeconds) / SinkSeconds);
             float blind = Mathf.Clamp01((_age - WakeSeconds - SinkSeconds) / BlindSeconds);
@@ -240,7 +258,6 @@ namespace Echoheart.World
             Emit(_rim, RimRest);
             Emit(_carving, new Color(0.1f, 0.062f, 0.014f)); // the band between the gold beads shares this
             _world.GateOpened();
-            if (_audio != null) _audio.PlayWorld(WorldCueV15.BossDefeat, transform.position);
         }
 
         private void Enter(Transform player)
@@ -260,6 +277,8 @@ namespace Echoheart.World
                 return;
             }
             _flying = -1;
+            _voice.Stop();
+            _hum.Stop();
             for (int i = 0; i < 4; i++)
             {
                 _placed[i] = false;
@@ -279,6 +298,35 @@ namespace Echoheart.World
             _light.color = new Color(1f, 0.76f, 0.38f);
             _light.intensity = IdleLight;
             Flash(0f);
+        }
+
+        private AudioSource Source(string name, float spatial, bool loop)
+        {
+            var source = Child(name, transform).gameObject.AddComponent<AudioSource>();
+            source.playOnAwake = false;
+            source.loop = loop;
+            source.spatialBlend = spatial;
+            source.rolloffMode = AudioRolloffMode.Linear;
+            source.minDistance = 6f;
+            source.maxDistance = 24f;
+            source.dopplerLevel = 0f;
+            return source;
+        }
+
+        private void Play(AudioSource source, AudioClip clip, float volume)
+        {
+            if (clip != null) source.PlayOneShot(clip, volume * (_audio != null ? _audio.SfxVolume : 1f));
+        }
+
+        // The portal hums while it is open, fading in with the flash and out with distance.
+        private void Hum()
+        {
+            if (_stage != Stage.Open || _humSound == null) { if (_hum.isPlaying) _hum.Stop(); return; }
+            _hum.volume = 0.55f * Mathf.Clamp01(_age / RevealSeconds) * (_audio != null ? _audio.SfxVolume : 1f);
+            _hum.UnPause();
+            if (_hum.isPlaying) return;
+            _hum.clip = _humSound;
+            _hum.Play();
         }
 
         private void Say(string text)

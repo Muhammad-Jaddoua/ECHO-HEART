@@ -24518,6 +24518,12 @@ MonoBehaviour:
   - {fileID: 1330630064}
   - {fileID: 977254372}
   - {fileID: 429086693}
+  _placeSound: {fileID: 8300000, guid: ecafcced5367de748857c5468049d12b, type: 3}
+  _beatSound: {fileID: 8300000, guid: c76fe9f008be5a942bc7d60e499ce428, type: 3}
+  _wakeSound: {fileID: 8300000, guid: b1d85e24cd2616e48bc27beb69a60a72, type: 3}
+  _sinkSound: {fileID: 8300000, guid: 939b0476e2a3dff4e9e44764f7fb2d8a, type: 3}
+  _openSound: {fileID: 8300000, guid: 6480d5421c5fdb5479411097e20b391f, type: 3}
+  _humSound: {fileID: 8300000, guid: 23495cb31fd97d74c8397a22a5049d54, type: 3}
 --- !u!4 &124899567
 Transform:
   m_ObjectHideFlags: 0
@@ -38553,7 +38559,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1398486264254086757, guid: 1a755dbddde2775498a5a089834b8eb6, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 140
+      value: 133.5
       objectReference: {fileID: 0}
     - target: {fileID: 1398486264254086757, guid: 1a755dbddde2775498a5a089834b8eb6, type: 3}
       propertyPath: m_LocalPosition.y
@@ -38605,11 +38611,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5534475070311338987, guid: 1a755dbddde2775498a5a089834b8eb6, type: 3}
       propertyPath: _blend
-      value: 34
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 5534475070311338987, guid: 1a755dbddde2775498a5a089834b8eb6, type: 3}
       propertyPath: _size.x
-      value: 58
+      value: 71
       objectReference: {fileID: 0}
     - target: {fileID: 5534475070311338987, guid: 1a755dbddde2775498a5a089834b8eb6, type: 3}
       propertyPath: _size.y
@@ -47923,11 +47929,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2903082444206320086, guid: 2a3a7bb39265aa84a84ddd21bacd63e1, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -56
+      value: -70
       objectReference: {fileID: 0}
     - target: {fileID: 2903082444206320086, guid: 2a3a7bb39265aa84a84ddd21bacd63e1, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -56
+      value: -54
       objectReference: {fileID: 0}
     - target: {fileID: 5580896553094406221, guid: 2a3a7bb39265aa84a84ddd21bacd63e1, type: 3}
       propertyPath: m_LocalPosition.x
@@ -47971,15 +47977,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8666806056699729116, guid: 2a3a7bb39265aa84a84ddd21bacd63e1, type: 3}
       propertyPath: _blend
-      value: 20
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 8666806056699729116, guid: 2a3a7bb39265aa84a84ddd21bacd63e1, type: 3}
       propertyPath: _size.x
-      value: 120
+      value: 112
       objectReference: {fileID: 0}
     - target: {fileID: 8666806056699729116, guid: 2a3a7bb39265aa84a84ddd21bacd63e1, type: 3}
       propertyPath: _size.z
-      value: 120
+      value: 144
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -54498,7 +54504,7 @@ PrefabInstance:
       objectReference: {fileID: 11400000, guid: abc9c1451c02d064db38041db27165f6, type: 2}
     - target: {fileID: 8987573277875304020, guid: ea6cd64b73df2ef4baba5b1125d03b98, type: 3}
       propertyPath: _blend
-      value: 8
+      value: 14
       objectReference: {fileID: 0}
     - target: {fileID: 8987573277875304020, guid: ea6cd64b73df2ef4baba5b1125d03b98, type: 3}
       propertyPath: _size.x
@@ -66364,6 +66370,7 @@ MonoBehaviour:
   _portalAwake: {fileID: 481818649}
   _portalSwirl: {fileID: 808908715}
   _toast: {fileID: 51000013}
+  _echoGet: {fileID: 8300000, guid: 67175f778c1f2fb4a8a9e9c15757a6f5, type: 3}
 --- !u!114 &900000004
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -73161,7 +73168,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7682974855872401271, guid: 3bd576024ade7d84d94be9524854951d, type: 3}
       propertyPath: _blend
-      value: 8
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 7682974855872401271, guid: 3bd576024ade7d84d94be9524854951d, type: 3}
       propertyPath: _size.x

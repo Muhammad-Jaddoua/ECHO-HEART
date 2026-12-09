@@ -26,6 +26,8 @@ namespace Echoheart.World
         [SerializeField] private GameObject _portalAwake;
         [SerializeField] private Transform _portalSwirl;
         [SerializeField] private WorldToastV110 _toast;
+        [Tooltip("Heard as a fallen guardian's echo is drawn into the player. Optional.")]
+        [SerializeField] private AudioClip _echoGet;
 
         private readonly Merged2Progress _progress = new Merged2Progress();
         private readonly BossBrain[] _bosses = new BossBrain[4];
@@ -135,7 +137,7 @@ namespace Echoheart.World
         private void Claim(int index)
         {
             if (!_progress.TryClaim(index)) return;
-            if (_bosses[index] != null) Merged4Echo.Drop(index, _bosses[index].transform, _flow.Player.Player);
+            if (_bosses[index] != null) Merged4Echo.Drop(index, _bosses[index].transform, _flow.Player.Player, _echoGet);
             Health player = _flow.Player.Health;
             if (player != null) { player.SetBonusMax(player.BonusMax + 1); _bonusGiven++; }
             if (_toast != null)

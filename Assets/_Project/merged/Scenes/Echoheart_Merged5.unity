@@ -38560,7 +38560,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1398486264254086757, guid: 1a755dbddde2775498a5a089834b8eb6, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 133.5
+      value: 122.5
       objectReference: {fileID: 0}
     - target: {fileID: 1398486264254086757, guid: 1a755dbddde2775498a5a089834b8eb6, type: 3}
       propertyPath: m_LocalPosition.y
@@ -38616,7 +38616,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5534475070311338987, guid: 1a755dbddde2775498a5a089834b8eb6, type: 3}
       propertyPath: _size.x
-      value: 71
+      value: 93
       objectReference: {fileID: 0}
     - target: {fileID: 5534475070311338987, guid: 1a755dbddde2775498a5a089834b8eb6, type: 3}
       propertyPath: _size.y
@@ -66482,8 +66482,8 @@ MonoBehaviour:
   _amberCentre: {x: -54, y: -54}
   _amberRadius: {x: 70, y: 72}
   _sanctumCentre: {x: -72, y: -72}
-  _snowStart: 70
-  _snowWidth: 36
+  _snowStart: 56
+  _snowWidth: 30
   _frostCore: {x: 130, y: -76, z: 24}
   _icePatches:
   - {x: 90, y: -80, z: 6, w: 3.5}

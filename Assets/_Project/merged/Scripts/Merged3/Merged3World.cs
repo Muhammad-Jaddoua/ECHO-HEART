@@ -143,7 +143,7 @@ namespace Echoheart.World
             if (_toast != null)
                 _toast.Show(new ToastNoticeV110("merged2:boss:" + index, ToastKindV110.Objective,
                     BossNames[index].ToUpperInvariant() + " DEFEATED",
-                    "+1 maximum health. Echo Heart: " + Pieces + " / 4." + (PortalReady ? " Take the echoes to the lake gate." : " Choose any remaining guardian.")));
+                    "+1 maximum health. Echoes " + Pieces + " / 4." + (PortalReady ? " Take them to the lake gate." : string.Empty)));
             if (index == 3 && _fightWall != null) _fightWall.SetActive(false);
             if (PortalReady && !_completed)
             {

@@ -5995,7 +5995,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Echoheart.Combat.Health
   _team: 0
-  _maxHealth: 5
+  _maxHealth: 3
   _invulnerabilitySeconds: 0.6
   _onDamaged:
     m_PersistentCalls:

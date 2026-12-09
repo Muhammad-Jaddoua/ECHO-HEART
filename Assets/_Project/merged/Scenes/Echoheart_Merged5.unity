@@ -20024,6 +20024,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Echoheart.UI.WorldToastV110
   _flow: {fileID: 31000011}
   _settings: {fileID: 61000011}
+  _compact: 1
 --- !u!114 &51000014
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -48133,7 +48134,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Echoheart.World.ZoneToast
   _toast: {fileID: 51000013}
   _heading: THE KNIGHT'S ARENA
-  _message: The Elderwood Knight holds the old arena. The Sword cuts it deepest.
+  _message: The Elderwood Knight. Weak to the Sword.
 --- !u!65 &563983726
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -53633,7 +53634,7 @@ MonoBehaviour:
   _multiplier: 2
   _toast: {fileID: 51000013}
   _heading: WEAK POINT
-  _message: The Sword cuts the knight twice as deep!
+  _message: Weak point. Double damage.
 --- !u!1 &666316763
 GameObject:
   m_ObjectHideFlags: 0
@@ -79064,7 +79065,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Echoheart.World.ZoneToast
   _toast: {fileID: 51000013}
   _heading: FROSTVEIL
-  _message: The Frost Warden guards the frozen lake.
+  _message: Frost Warden. Weak to Fire.
 --- !u!65 &1123763183
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -111199,7 +111200,7 @@ MonoBehaviour:
   _multiplier: 2
   _toast: {fileID: 51000013}
   _heading: WEAK POINT
-  _message: The ICE hits the Fire boss twice as hard!
+  _message: Weak point. Double damage.
 --- !u!4 &1745020448 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2953505682348607852, guid: 2425daa6bc6f56e1930ad077b04cdc88, type: 3}
@@ -113290,7 +113291,7 @@ MonoBehaviour:
   _multiplier: 2
   _toast: {fileID: 51000013}
   _heading: WEAK POINT
-  _message: Fire melts the Frost Warden twice as fast!
+  _message: Weak point. Double damage.
 --- !u!1 &1780877322
 GameObject:
   m_ObjectHideFlags: 0
@@ -123214,8 +123215,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Echoheart.World.ZoneToast
   _toast: {fileID: 51000013}
   _heading: THE STAR CLEARING
-  _message: Sealed. Beat the Knight (old arena), the Fire boss (spring grotto) and
-    the Frost Warden (east cave), and carry a power in.
+  _message: Sealed. Defeat the other three guardians first.
 --- !u!65 &1947719548
 BoxCollider:
   m_ObjectHideFlags: 0

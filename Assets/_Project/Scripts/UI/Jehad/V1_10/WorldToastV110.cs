@@ -10,6 +10,8 @@ namespace Echoheart.UI
     {
         [SerializeField] private SessionFlowV13 _flow;
         [SerializeField] private UiSettingsV17 _settings;
+        [Tooltip("A small label on the left edge instead of the large banner at the bottom.")]
+        [SerializeField] private bool _compact;
         private readonly ToastQueueV110 _queue=new ToastQueueV110();
         private readonly CountTextV125 _pendingCountText=new CountTextV125(""," more",true);
         private RectTransform _safe,_surface,_back,_progress;
@@ -21,6 +23,7 @@ namespace Echoheart.UI
         private Vector2 _lastSize;
         private int _width,_height;
         private float _hudScale=-1;
+        private float _barWidth=792;
         public RectTransform Backdrop=>_back;
         public int Count=>_queue.Count;
         public string CurrentKey=>_queue.HasActive?_queue.Active.Key:string.Empty;
@@ -40,8 +43,21 @@ namespace Echoheart.UI
             _message=ui.Label(_back,"",80,-36,714,56,22,UiFactoryV17.Cream);
             _count=ui.Label(_back,"",704,-10,90,22,14,UiFactoryV17.Muted,false,TextAnchor.UpperRight);
             _progress=ui.Rect("Reading time",_back,14,-97,792,3);ui.Paint(_progress,UiFactoryV17.Mint,1);
+            if(_compact)Compact();
             RefreshLayout();
         }
+        // Same content, but small and out of the middle of the screen so it does not take the player's focus.
+        private void Compact()
+        {
+            _barWidth=300;
+            _back.anchorMin=_back.anchorMax=_back.pivot=new Vector2(0,.5f);_back.sizeDelta=new Vector2(332,76);
+            _icon.gameObject.SetActive(false);
+            Place(_heading.rectTransform,16,-8,230,16);_heading.fontSize=12;
+            Place(_message.rectTransform,16,-26,300,42);_message.fontSize=14;
+            Place(_count.rectTransform,236,-8,80,16);_count.fontSize=11;
+            Place(_progress,16,-70,300,2);
+        }
+        private static void Place(RectTransform rect,float x,float y,float width,float height){rect.anchoredPosition=new Vector2(x,y);rect.sizeDelta=new Vector2(width,height);}
         private void OnEnable(){GameEvents.RetryRequested+=Retrying;GameEvents.StateChanged+=StateChanged;}
         private void OnDisable(){GameEvents.RetryRequested-=Retrying;GameEvents.StateChanged-=StateChanged;Clear();}
         private void Retrying(RetryScope scope)=>Clear();
@@ -61,7 +77,7 @@ namespace Echoheart.UI
             _safe.anchorMin=new Vector2(safe.X/_width,safe.Y/_height);_safe.anchorMax=new Vector2((safe.X+safe.Width)/_width,(safe.Y+safe.Height)/_height);_safe.offsetMin=_safe.offsetMax=Vector2.zero;
             Canvas.ForceUpdateCanvases();_lastSize=_safe.rect.size;
             UiSurfaceV19 surface=UiLayoutV19.Surface(_lastSize.x,_lastSize.y);_surface.sizeDelta=new Vector2(surface.Width,surface.Height);_surface.localScale=Vector3.one*surface.Scale;
-            _hudScale=_settings.Values.HudScale;_back.anchoredPosition=new Vector2(0,UiLayoutV19.ToastBottom(_hudScale));_back.localScale=Vector3.one*_hudScale;
+            _hudScale=_settings.Values.HudScale;_back.anchoredPosition=_compact?new Vector2(14,-70):new Vector2(0,UiLayoutV19.ToastBottom(_hudScale));_back.localScale=Vector3.one*_hudScale;
         }
         private void Update()
         {
@@ -77,7 +93,7 @@ namespace Echoheart.UI
             ToastNoticeV110 notice=_queue.Active;_heading.text=notice.Heading;_message.text=notice.Message;_count.text=_pendingCountText.Format(_queue.PendingCount);
             _icon.Kind=notice.Kind==ToastKindV110.Objective?UiGlyphKindV16.Heart:notice.Kind==ToastKindV110.Secret?UiGlyphKindV16.Check:UiGlyphKindV16.Relic;
             _icon.color=_heading.color=notice.Kind==ToastKindV110.Objective?UiFactoryV17.Mint:UiFactoryV17.Gold;
-            _progress.gameObject.SetActive(!_settings.Values.ReduceMotion);_progress.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,792*Mathf.Clamp01(_queue.Remaining/_queue.Duration));
+            _progress.gameObject.SetActive(!_settings.Values.ReduceMotion);_progress.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,_barWidth*Mathf.Clamp01(_queue.Remaining/_queue.Duration));
             Color color=UiFactoryV17.Forest;if(_settings.Values.HighContrast)color.a=1;_paint.color=color;
         }
     }

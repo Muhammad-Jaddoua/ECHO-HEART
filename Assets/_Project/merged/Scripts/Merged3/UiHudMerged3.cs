@@ -10,6 +10,8 @@ namespace Echoheart.UI
     {
         private readonly RectTransform _root,_vitality,_progress,_mapWindow,_mapRect,_boss,_bossFill,_prompt,_objectivePanel,_hints,_crosshair;
         private readonly RectTransform[] _clusters;
+        private bool _hintsOn=true;
+        private readonly Text _bossWeak;
         private readonly Text _powerText,_powerHint,_relicText,_objective,_promptText,_bossName,_bossText,_mapHint,_mapTitle,_zone;
         private readonly Merged4EchoHeart _echo;
         private readonly Text _north;
@@ -59,11 +61,13 @@ namespace Echoheart.UI
             _objective=ui.Label(_objectivePanel,"Choose your own path.",18,-34,554,31,19,UiFactoryMerged3.Cream,true,TextAnchor.MiddleCenter);
             _hints=ui.Rect("Control hints",_root,0,5,760,18,new Vector2(.5f,0));
             ui.Label(_hints,"RMB  INHALE     LMB  POWER     SHIFT  RUN     CTRL  ROLL     SPACE  JUMP     E  INTERACT     M  MAP     ESC  PAUSE",0,0,760,18,11,UiFactoryMerged3.Muted,false,TextAnchor.MiddleCenter);
-            _boss=ui.Panel("Guardian encounter",_root,0,-24,560,76,UiFactoryMerged3.Forest,new Vector2(.5f,1));
-            _bossName=ui.Label(_boss,"",18,-12,390,25,17,UiFactoryMerged3.Cream,true);
-            _bossText=ui.Label(_boss,"",410,-14,132,24,14,UiFactoryMerged3.Muted,false,TextAnchor.UpperRight);
-            var track=ui.Panel("Guardian track",_boss,18,-53,524,7,new Color(.15f,.16f,.22f));
-            _bossFill=ui.Panel("Guardian health",track,0,0,524,7,UiFactoryMerged3.Coral);
+            // Slim on purpose: just the name, the weakness and the health, so the fight stays in view.
+            _boss=ui.Panel("Guardian encounter",_root,0,-24,560,42,UiFactoryMerged3.Forest,new Vector2(.5f,1));
+            _bossName=ui.Label(_boss,"",18,-6,260,20,15,UiFactoryMerged3.Cream,true);
+            _bossWeak=ui.Label(_boss,"",250,-8,200,18,12,UiFactoryMerged3.Mint,true,TextAnchor.UpperCenter);
+            _bossText=ui.Label(_boss,"",424,-8,118,18,13,UiFactoryMerged3.Muted,false,TextAnchor.UpperRight);
+            var track=ui.Panel("Guardian track",_boss,18,-31,524,5,new Color(.15f,.16f,.22f));
+            _bossFill=ui.Panel("Guardian health",track,0,0,524,5,UiFactoryMerged3.Coral);
             _prompt=ui.Panel("Interaction",_root,0,124,620,52,UiFactoryMerged3.Forest,new Vector2(.5f,0));
             _promptText=ui.Label(_prompt,"",18,-4,584,44,19,UiFactoryMerged3.Cream,true,TextAnchor.MiddleCenter);
             _crosshair=ui.Rect("Aim reticle",_root,0,0,16,16,new Vector2(.5f,.5f));ui.Icon(_crosshair,UiGlyphKindV16.None,0,0,16,UiFactoryMerged3.Cream);
@@ -79,7 +83,7 @@ namespace Echoheart.UI
         public void Fit(float width,float height){var s=UiLayoutV19.Surface(width,height);_root.sizeDelta=new Vector2(s.Width,s.Height);_root.localScale=Vector3.one*s.Scale;}
         public void Apply(UiValuesV16 values)
         {
-            _objectivePanel.gameObject.SetActive(values.Hints);_hints.gameObject.SetActive(values.Hints);_crosshair.gameObject.SetActive(values.Crosshair&&_ranged);
+            _hintsOn=values.Hints;_objectivePanel.gameObject.SetActive(values.Hints&&_world!=null&&_world.PortalReady);_hints.gameObject.SetActive(values.Hints);_crosshair.gameObject.SetActive(values.Crosshair&&_ranged);
             _hudScale=values.HudScale;_mapScale=Merged3Options.Current!=null?Merged3Options.Current.MapScale:1;
             foreach(var rect in _clusters)rect.localScale=Vector3.one*(rect==_mapWindow?(_expanded?1:_hudScale*_mapScale):_hudScale);
             PlaceEchoes();
@@ -125,15 +129,17 @@ namespace Echoheart.UI
             if(!Mathf.Approximately(mapScale,_mapScale))Apply(values);
             if(_world==null||Time.unscaledTime<_nextLabels)return;_nextLabels=Time.unscaledTime+.1f;
             int active=_world.ActiveBoss;_boss.gameObject.SetActive(active>=0);
+            // The journey panel only speaks once the echoes are collected; before that it was just noise.
+            _objectivePanel.gameObject.SetActive(_hintsOn&&_world.PortalReady);
             if(active>=0)
-            {var hp=_world.BossHealth(active);_bossName.text=Merged3World.BossNames[active].ToUpperInvariant();if(hp!=null){_bossText.text=hp.Current+" / "+hp.Max;_bossFill.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,524f*hp.Current/Mathf.Max(1,hp.Max));}}
+            {var hp=_world.BossHealth(active);_bossWeak.text=active==3?"NO WEAKNESS":"WEAK TO "+Merged3World.Weaknesses[active];_bossName.text=Merged3World.BossNames[active].ToUpperInvariant();if(hp!=null){_bossText.text=hp.Current+" / "+hp.Max;_bossFill.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,524f*hp.Current/Mathf.Max(1,hp.Max));}}
             for(int i=0;i<4;i++)_echo.Set(i,_world.Placed(i)?Merged4EchoHeart.Piece.Restored:_world.Defeated(i)?Merged4EchoHeart.Piece.Collected:Merged4EchoHeart.Piece.Empty);
             Vector3 p=_flow.Player.Player.position;int area=Merged3Rules.Region(p.x,p.y,p.z);
             string[] places={"MEADOW CLEARING","AMBER WOODLAND","HEART LAKE","ELDERWOOD","HIGH MEADOWS","FROSTVEIL","CELESTIAL CLEARING","SPRING GROTTO"};
             _zone.text=places[area]+(Merged3Biome.IsSlippery(p)&&area==5?"  ·  SLIPPERY ICE":"");
             _mapTitle.text=_world.InSecret?"GROTTO · LOCAL MAP":"THE ISLAND";
             _mapHint.text=_world.InSecret?"M  CLOSE     LOCAL CHART · SURFACE MAP RETURNS WHEN YOU LEAVE":"M  CLOSE     GREEN WOODLAND · AMBER GROVE · BLUE WATER · WHITE SNOW · ◆ GUARDIANS";
-            _objective.text=_world.HasGate&&_world.PortalOpen?"The portal is open. Step through.":_world.PortalReady?(_world.HasGate?"Set the echoes into the gate on the lake.":"The Heart is whole. Enter the lake portal."):active>=0?"Weakness: "+Merged3World.Weaknesses[active]:"Choose any guardian · "+_world.Pieces+" / 4 echoes";
+            _objective.text=_world.HasGate&&_world.PortalOpen?"The portal is open. Step through.":_world.PortalReady?(_world.HasGate?"Set the echoes into the gate on the lake.":"The Heart is whole. Enter the lake portal."):string.Empty;
         }
         private void Expand(bool expanded)
         {

@@ -21,6 +21,10 @@ Presentation: Wed 9 Dec 2026, 12:30. Order is by importance; **the last two grou
 | A4 | Hints become a small left-side label | Toast text smaller, anchored left, short wording. Original strings saved in `docs/plan/merged5-hints-backup.md`. |
 | A5 | Celestial boss keeps "no weakness" | Already true; label reads "No weakness". |
 
+**Group A done:** health is 3 (the Player prefab is shared, so Merged4 now also starts at 3), boss bar slimmed with the weakness inside
+it, hints are a small left-side label (`WorldToastV110._compact`), the bottom journey panel only shows once all four
+echoes are collected. Original hint texts are in `merged5-hints-backup.md`.
+
 ## Group B: portal (about 30 min)
 
 | # | Change | How |

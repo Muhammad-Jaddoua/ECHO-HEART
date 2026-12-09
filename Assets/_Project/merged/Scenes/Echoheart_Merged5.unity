@@ -24533,7 +24533,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 124899565}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 53.2, y: 6.77, z: 2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -108141,15 +108141,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 10001, guid: ece176c134e654258b10e8cac8d8fac7, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 54.80326
+      value: 50.5
       objectReference: {fileID: 0}
     - target: {fileID: 10001, guid: ece176c134e654258b10e8cac8d8fac7, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 4.5625973
+      value: 3.3
       objectReference: {fileID: 0}
     - target: {fileID: 10001, guid: ece176c134e654258b10e8cac8d8fac7, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 4.5327473
+      value: -45
       objectReference: {fileID: 0}
     - target: {fileID: 10001, guid: ece176c134e654258b10e8cac8d8fac7, type: 3}
       propertyPath: m_LocalRotation.w

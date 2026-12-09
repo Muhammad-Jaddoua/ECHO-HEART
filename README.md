@@ -2,6 +2,10 @@
 
 *Borrow their powers. Restore your world.*
 
+**▶ [Play it in your browser](https://play.unity.com/en/games/64fa2851-1153-43fe-a79e-72d831277c83/echoheart)** (Unity Play) · [Windows and web builds](https://github.com/Muhammad-Jaddoua/ECHO-HEART/releases/tag/v1.0-final)
+
+<p align="center"><a href="https://play.unity.com/en/games/64fa2851-1153-43fe-a79e-72d831277c83/echoheart"><img src="docs/media/echoheart-thumbnail.png" alt="Echoheart: a small spirit on a forest path" width="720"></a></p>
+
 A short third-person 3D ability-copying adventure made in Unity for **SWE 402 Game Programming** (KFUPM, Term 261).
 An adventurer explores an island, inhales enemies to copy **Sword**, **ICE**, or **Fire**, and finds hidden rewards.
 The current merged scene has four independent guardians whose Heart pieces awaken the lake portal.

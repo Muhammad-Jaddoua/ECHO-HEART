@@ -82,9 +82,26 @@ namespace Echoheart.World
         /// <summary>How much each mood currently contributes (adds up to 1).</summary>
         public IReadOnlyDictionary<AtmosphereMood, float> Weights => _weights;
 
+        /// <summary>The director in the scene, so developer tools can reach it without a Find.</summary>
+        public static AtmosphereDirector Current { get; private set; }
+
+        /// <summary>When set, this mood is shown everywhere (blended in), ignoring zones and boss fights. Null = normal.</summary>
+        public AtmosphereMood Forced { get; set; }
+
+        /// <summary>Every mood this scene can show: the base, fight and title moods and each zone's.</summary>
+        public List<AtmosphereMood> AllMoods()
+        {
+            var list = new List<AtmosphereMood>();
+            void Add(AtmosphereMood m) { if (m != null && !list.Contains(m)) list.Add(m); }
+            Add(_baseMood); Add(_bossFightMood); Add(_titleMood);
+            foreach (AtmosphereZone zone in AtmosphereZone.All) { Add(zone.Mood); Add(zone.FightMood); }
+            return list;
+        }
+
         private void OnEnable()
         {
             if (_baseMood == null) { Debug.LogError("Atmosphere needs a base mood.", this); enabled = false; return; }
+            Current = this;
             GameEvents.StateChanged += HandleState;
             GameEvents.RetryRequested += HandleRetry;
             GameEvents.BossEncounterStarted += HandleFight;
@@ -119,6 +136,8 @@ namespace Echoheart.World
 
         private void OnDisable()
         {
+            if (Current == this) Current = null;
+            Forced = null;
             GameEvents.StateChanged -= HandleState;
             GameEvents.RetryRequested -= HandleRetry;
             GameEvents.BossEncounterStarted -= HandleFight;
@@ -239,7 +258,8 @@ namespace Echoheart.World
             float remaining = 1f;
             AtmosphereMood fight = _bossFightMood;
             float strongest = 0f;
-            AtmosphereMood only = _onTitle ? _titleMood : null;
+            AtmosphereMood only = Forced != null ? Forced : _onTitle ? _titleMood : null;
+            if (Forced != null) fight = null;
             if (only != null)
             {
                 _targets[only] = 1f;

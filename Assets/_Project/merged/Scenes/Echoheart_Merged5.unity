@@ -114898,6 +114898,57 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1797424773}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1803546662
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1803546664}
+  - component: {fileID: 1803546663}
+  m_Layer: 0
+  m_Name: Developer tools
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1803546663
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1803546662}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3355b3da403d80246be97199b601a5bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Echoheart.UI.Merged5Dev
+  _world: {fileID: 900000003}
+  _flow: {fileID: 31000011}
+  _gate: {fileID: 124899566}
+  _powers:
+  - {fileID: 11400000, guid: 385b96d92f0c5d0dbf622b35cb52b3a8, type: 2}
+  - {fileID: 11400000, guid: 552d7f87bf8d55a6a2533bd9b85015bd, type: 2}
+  - {fileID: 11400000, guid: d096b29f03365fc98933cd1be5c62ad0, type: 2}
+--- !u!4 &1803546664
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1803546662}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1806243039
 GameObject:
   m_ObjectHideFlags: 0
@@ -136141,3 +136192,4 @@ SceneRoots:
   - {fileID: 1717938506}
   - {fileID: 124899567}
   - {fileID: 1388548932}
+  - {fileID: 1803546664}

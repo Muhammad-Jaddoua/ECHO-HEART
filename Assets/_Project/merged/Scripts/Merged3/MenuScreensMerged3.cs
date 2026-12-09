@@ -25,7 +25,8 @@ namespace Echoheart.UI
         private Text _tabTitle;
         private Slider _atlasScale;
         private Text _atlasScaleValue;
-        private Button _fadeTime,_landmarks,_heartPulse;
+        private Button _fadeTime,_landmarks,_heartPulse,_devToggle,_devGod,_devFps;
+        private Text _devMood,_devPower,_devSpot;
         public Text SettingsStatus;
         public int Tab { get; private set; }
         public Button PreferredSettingsFocus => _tabButtons[Tab];
@@ -33,7 +34,7 @@ namespace Echoheart.UI
         public Button CreditsBack => _creditsBack;
         public Selectable[] SettingsFocusOrder()
         {
-            var order=new System.Collections.Generic.List<Selectable>();order.AddRange(_tabButtons);
+            var order=new System.Collections.Generic.List<Selectable>();foreach(Button tab in _tabButtons)if(tab.gameObject.activeSelf)order.Add(tab);
             order.AddRange(_tabs[Tab].GetComponentsInChildren<Selectable>(true));order.Add(_settingsBack);order.Add(_defaults);return order.ToArray();
         }
         public MenuScreensMerged3(UiFactoryMerged3 ui,RectTransform pages,RectTransform modalParent,FlowMenuMerged3 owner,UiSettingsV17 settings)
@@ -61,7 +62,8 @@ namespace Echoheart.UI
             _ui.Button(Title,"Settings",48,-558,492,()=>_owner.Open(UiPageV17.Settings));
             _ui.Button(Title,"Controls",48,-636,148,()=>_owner.Open(UiPageV17.Controls),false,54);
             _ui.Button(Title,"Credits",220,-636,148,()=>_owner.Open(UiPageV17.Credits),false,54);
-            _ui.Button(Title,"Quit",392,-636,148,()=>_owner.Ask(UiModalV17.Quit),false,54);
+            // A browser tab cannot be closed by the game, so the web build has no Quit button.
+            if(Application.platform!=RuntimePlatform.WebGLPlayer)_ui.Button(Title,"Quit",392,-636,148,()=>_owner.Ask(UiModalV17.Quit),false,54);
             _ui.Label(Title,"THE GUARDIANS",684,-52,588,32,17,UiFactoryMerged3.Gold,true);
             _ui.Label(Title,"Every path is open from the beginning.",684,-91,588,32,20,UiFactoryMerged3.Cream);
             string[] names={"STONE KNIGHT","CINDER COLOSSUS","FROST WARDEN","CELESTIAL SENTINEL"};
@@ -114,8 +116,8 @@ namespace Echoheart.UI
         private void BuildSettings(Transform parent)
         {
             Settings=Card("Settings",parent);Header(Settings,"MAKE YOURSELF AT HOME","Settings");
-            _tabs=new RectTransform[4];_tabButtons=new Button[4];_tabMarks=new RectTransform[4];string[] names={"Audio","Display","Interface","Adventure"};
-            for(int i=0;i<4;i++){int index=i;_tabButtons[i]=_ui.Button(Settings,names[i],36,-194-i*78,220,()=>SwitchTab(index));_tabMarks[i]=_ui.Panel(names[i]+" active marker",Settings,24,-208-i*78,4,34,UiFactoryMerged3.Gold);_tabs[i]=_ui.Stretch(names[i]+" settings",Settings);}
+            _tabs=new RectTransform[5];_tabButtons=new Button[5];_tabMarks=new RectTransform[5];string[] names={"Audio","Display","Interface","Adventure","Developer"};
+            for(int i=0;i<5;i++){int index=i;_tabButtons[i]=_ui.Button(Settings,names[i],36,-194-i*78,220,()=>SwitchTab(index));_tabMarks[i]=_ui.Panel(names[i]+" active marker",Settings,24,-208-i*78,4,34,UiFactoryMerged3.Gold);_tabs[i]=_ui.Stretch(names[i]+" settings",Settings);}
             _tabTitle=_ui.Label(Settings,"AUDIO",304,-166,742,26,16,UiFactoryMerged3.Mint,true);
             _music=_ui.Slider(_tabs[0],"Music",304,-216,742,.65f,0,1,v=>{var p=_settings.Values;p.Music=v;_settings.Set(p);},out _musicValue);
             _sfx=_ui.Slider(_tabs[0],"Sound effects",304,-346,742,.8f,0,1,v=>{var p=_settings.Values;p.Sfx=v;_settings.Set(p);},out _sfxValue);
@@ -136,11 +138,35 @@ namespace Echoheart.UI
             _fadeTime=Toggle(_tabs[3],"Music crossfade",-324,()=>{Merged3Options.Current?.CycleFade();RefreshSettings();});
             _landmarks=Toggle(_tabs[3],"Map woodland details",-394,()=>{Merged3Options.Current?.ToggleLandmarks();RefreshSettings();});
             _heartPulse=Toggle(_tabs[3],"Low-health heart pulse",-464,()=>{Merged3Options.Current?.TogglePulse();RefreshSettings();});
-            _ui.Label(_tabs[3],"Heart containers grow with maximum health.\nThe atlas switches to a local chart inside hidden areas.",304,-550,742,64,19,UiFactoryMerged3.Muted);
+            _devToggle=Toggle(_tabs[3],"Developer mode",-534,()=>{var d=Merged5Dev.Current;if(d==null)return;d.SetOn(!d.On);RefreshSettings();_owner.RefreshNavigation();});
+            _ui.Label(_tabs[3],"Heart containers grow with maximum health.",304,-598,742,28,19,UiFactoryMerged3.Muted);
+            BuildDeveloper();
             _settingsBack=_ui.Button(Settings,"Back",36,-664,220,()=>_owner.Back(),false,58);
             _defaults=_ui.Button(Settings,"Restore defaults",304,-664,300,()=>_owner.Ask(UiModalV17.Defaults),false,58);
             SettingsStatus=_ui.Label(Settings,_owner.PreferenceStatus,304,-624,742,24,17,UiFactoryMerged3.Muted);
             SwitchTab(0,false);
+        }
+        // Shortcuts for demos and testing; the tab only shows while Developer mode (Adventure tab) is on.
+        private void BuildDeveloper()
+        {
+            Transform t=_tabs[4];
+            _devMood=DisplayRow(t,"Mood",-196,()=>{Merged5Dev.Current?.CycleMood(1);RefreshSettings();},()=>{Merged5Dev.Current?.CycleMood(-1);RefreshSettings();});
+            _devPower=DisplayRow(t,"Power",-258,()=>{Merged5Dev.Current?.CyclePower(1);RefreshSettings();},()=>{Merged5Dev.Current?.CyclePower(-1);RefreshSettings();});
+            _devSpot=DisplayRow(t,"Teleport to",-320,()=>{Merged5Dev.Current?.CycleSpot(1);RefreshSettings();},()=>{Merged5Dev.Current?.CycleSpot(-1);RefreshSettings();});
+            _devGod=Toggle(t,"Take no damage",-384,()=>{Merged5Dev.Current?.ToggleGod();RefreshSettings();});
+            _devFps=Toggle(t,"Show frame rate",-444,()=>{Merged5Dev.Current?.ToggleFps();RefreshSettings();});
+            _ui.Button(t,"Teleport now",304,-508,360,()=>{var d=Merged5Dev.Current;if(d==null)return;bool ok=d.TeleportNow();RefreshSettings();SettingsStatus.text=ok?"Teleported to "+d.SpotName+". Resume to play there.":"Start the game first.";},false,52);
+            _ui.Button(t,"Heal to full",686,-508,360,()=>{Merged5Dev.Current?.HealFull();RefreshSettings();SettingsStatus.text="Health restored.";},false,52);
+            _ui.Button(t,"Defeat guardians, open portal",304,-568,742,()=>{var d=Merged5Dev.Current;if(d==null)return;d.OpenPortal();RefreshSettings();SettingsStatus.text="Guardians defeated. Resume the game to watch the echoes reach the gate.";},false,52);
+            _tabButtons[4].gameObject.SetActive(false);_tabs[4].gameObject.SetActive(false);_tabMarks[4].gameObject.SetActive(false);
+        }
+        private void RefreshDeveloper()
+        {
+            var dev=Merged5Dev.Current;bool on=dev!=null&&dev.On;
+            if(_devToggle!=null){_devToggle.gameObject.SetActive(dev!=null);if(dev!=null)SetToggle(_devToggle,"Developer mode",on);}
+            if(_tabButtons[4].gameObject.activeSelf!=on){_tabButtons[4].gameObject.SetActive(on);if(!on&&Tab==4)SwitchTab(3,false);}
+            if(!on)return;
+            _devMood.text=dev.MoodName;_devPower.text=dev.PowerName;_devSpot.text=dev.SpotName;SetToggle(_devGod,"Take no damage",dev.God);SetToggle(_devFps,"Show frame rate",dev.ShowFps);
         }
         // Rows with a list of values are one button: the left half steps back, the right half (and Enter/gamepad) steps forward.
         private Text DisplayRow(Transform parent,string label,float y,Action action,Action previous=null)
@@ -162,7 +188,7 @@ namespace Echoheart.UI
         public void SwitchTab(int index,bool notify=true)
         {
             Tab=index;for(int i=0;i<_tabs.Length;i++){_tabs[i].gameObject.SetActive(i==index);_tabMarks[i].gameObject.SetActive(i==index);var c=_tabButtons[i].colors;c.normalColor=i==index?new Color(.17f,.35f,.27f):new Color(.09f,.24f,.21f);_tabButtons[i].colors=c;}
-            if(_tabTitle!=null)_tabTitle.text=index==0?"AUDIO":index==1?"DISPLAY":index==2?"INTERFACE":"ADVENTURE";
+            if(_tabTitle!=null)_tabTitle.text=index==0?"AUDIO":index==1?"DISPLAY":index==2?"INTERFACE":index==3?"ADVENTURE":"DEVELOPER";
             if(notify)_owner.RefreshNavigation();
         }
         public void RefreshSettings()
@@ -180,6 +206,7 @@ namespace Echoheart.UI
             _apply.interactable=_settings.HasDisplayChanges&&!_settings.Previewing;
             SettingsStatus.text=_settings.HasDisplayChanges?"Unapplied display changes. Choose Apply to preview.":_owner.PreferenceStatus;SettingsStatus.color=_settings.HasDisplayChanges?UiFactoryMerged3.Gold:UiFactoryMerged3.Muted;
             SetToggle(_contrast,"High contrast",p.HighContrast);SetToggle(_motion,"Reduce UI motion",p.ReduceMotion);SetToggle(_hints,"Objective and control hints",p.Hints);SetToggle(_crosshair,"Ranged aim guide",p.Crosshair);
+            RefreshDeveloper();
         }
         private static void SetToggle(Button button,string label,bool value) => button.GetComponentInChildren<Text>().text=label+"    ·    "+(value?"On":"Off");
         private void BuildControls(Transform parent)

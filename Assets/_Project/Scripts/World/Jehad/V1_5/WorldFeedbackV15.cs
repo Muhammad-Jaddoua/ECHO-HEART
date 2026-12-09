@@ -128,7 +128,7 @@ namespace Echoheart.World
                 _rolling = rolling;
                 if (Playing && !_refresh && Time.time >= _movementAfter && distance < 8f)
                 {
-                    if (!ExternalAirborneCues)
+                    if (!ExternalAirborneCues && (_motor == null || !_motor.IsSwimming))
                     {
                         if (!grounded && _grounded) _audio.PlayWorld(WorldCueV15.Jump, position);
                         if (grounded && !_grounded) { _audio.PlayWorld(WorldCueV15.Land, position); _particles.Burst(WorldBurstV15.Dust, position - Vector3.up * 0.7f); }

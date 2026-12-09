@@ -17791,6 +17791,9 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 725603245}
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 10060, guid: ec10e3953c325630b46e5deccaee6330, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1512702141}
     - targetCorrespondingSourceObject: {fileID: 20550, guid: ec10e3953c325630b46e5deccaee6330, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1381574256}
@@ -84503,6 +84506,17 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1250276213}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1250530335 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6361705395921128822, guid: 2c5c494ebabd5c10948826700597ccdd, type: 3}
+  m_PrefabInstance: {fileID: 1485685517}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 20bcacb910ed03742a7b153794dd145d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Echoheart.Player.PlayerVisual
 --- !u!1 &1251477870
 GameObject:
   m_ObjectHideFlags: 0
@@ -96973,6 +96987,10 @@ PrefabInstance:
       propertyPath: _onSwing.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: Echoheart.World.WorldFeedbackV15, Assembly-CSharp
       objectReference: {fileID: 0}
+    - target: {fileID: 4082560693353558238, guid: 2c5c494ebabd5c10948826700597ccdd, type: 3}
+      propertyPath: _floatDepth
+      value: 0.48
+      objectReference: {fileID: 0}
     - target: {fileID: 5455551581835694429, guid: 2c5c494ebabd5c10948826700597ccdd, type: 3}
       propertyPath: m_LocalPosition.y
       value: 3.0521207
@@ -96996,6 +97014,14 @@ PrefabInstance:
     - target: {fileID: 5455551581835694429, guid: 2c5c494ebabd5c10948826700597ccdd, type: 3}
       propertyPath: m_LocalRotation.z
       value: -0.0000000024899498
+      objectReference: {fileID: 0}
+    - target: {fileID: 6361705395921128822, guid: 2c5c494ebabd5c10948826700597ccdd, type: 3}
+      propertyPath: _swimLift.y
+      value: 0.34
+      objectReference: {fileID: 0}
+    - target: {fileID: 6361705395921128822, guid: 2c5c494ebabd5c10948826700597ccdd, type: 3}
+      propertyPath: _swimTiltDegrees
+      value: 68
       objectReference: {fileID: 0}
     - target: {fileID: 7684720791407114672, guid: 2c5c494ebabd5c10948826700597ccdd, type: 3}
       propertyPath: m_Name
@@ -98027,6 +98053,23 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1503582763}
   m_Mesh: {fileID: 4300000, guid: 6ae68f0517687fd48aba4822638c2186, type: 2}
+--- !u!1 &1512702137 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 10060, guid: ec10e3953c325630b46e5deccaee6330, type: 3}
+  m_PrefabInstance: {fileID: 20000000}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1512702141
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1512702137}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e27006b915198e547a7fdd6bb9e83745, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Echoheart.World.Merged4Water
 --- !u!1 &1513513110
 GameObject:
   m_ObjectHideFlags: 0
@@ -109769,6 +109812,72 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1717168400}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1717938503
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1717938506}
+  - component: {fileID: 1717938505}
+  - component: {fileID: 1717938504}
+  m_Layer: 0
+  m_Name: Merged4 Swimming
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1717938504
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1717938503}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad9b6258f0710ec47bdc20470b67ad29, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Echoheart.World.Merged4SwimPose
+  _motor: {fileID: 1485685521}
+  _visual: {fileID: 1250530335}
+--- !u!114 &1717938505
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1717938503}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14fe7fa9202aa544daba718768eb0cca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Echoheart.World.Merged4Swim
+  _water: {fileID: 1512702141}
+  _motor: {fileID: 1485685521}
+  _audio: {fileID: 51000011}
+  _splashMaterial: {fileID: 2100000, guid: 3e64da44b30d3f14494868b23017dd1f, type: 2}
+  _enterDepth: 0.8
+  _exitDepth: 0.68
+  _strokeSeconds: 0.8
+--- !u!4 &1717938506
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1717938503}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1718926488 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 20850, guid: ec10e3953c325630b46e5deccaee6330, type: 3}
@@ -135540,3 +135649,4 @@ SceneRoots:
   - {fileID: 981994669}
   - {fileID: 666316764}
   - {fileID: 180296128}
+  - {fileID: 1717938506}

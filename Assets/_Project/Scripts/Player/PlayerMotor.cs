@@ -41,7 +41,14 @@ namespace Echoheart.Player
         [Tooltip("Seconds after a roll before the next one can start.")]
         [SerializeField, Min(0f)] private float _rollCooldown = 0.25f;
 
+        [Header("Swimming")]
+        [SerializeField, Min(0f)] private float _swimSpeed = 3.8f;
+        [SerializeField, Min(1f)] private float _swimSprintMultiplier = 1.7f;
+        [Tooltip("How far below the water surface the feet float.")]
+        [SerializeField, Min(0f)] private float _floatDepth = 0.48f;
+
         private CharacterController _controller;
+        private float _waterSurface, _leavingWaterUntil;
         private Vector3 _rollDirection;
         private float _rollUntil, _nextRollAt, _rollExitSpeed;
         private Vector3 _horizontalVelocity;
@@ -55,6 +62,18 @@ namespace Echoheart.Player
         /// <summary>A roll owns the body: no jumping, attacking or inhaling until it ends.</summary>
         public bool IsRolling => Time.time < _rollUntil;
         public float RollSeconds => _rollSeconds;
+        public bool IsSwimming { get; private set; }
+        public bool IsSwimSprinting => IsSwimming && !_movementLocked && _input.SprintHeld
+            && _horizontalVelocity.magnitude > _swimSpeed * 1.1f;
+
+        /// <summary>Called by whatever knows where the water is. Swimming floats the body at the surface.</summary>
+        public void SetSwimming(bool swimming, float surfaceHeight)
+        {
+            if (swimming && Time.time < _leavingWaterUntil) swimming = false;
+            if (swimming && !IsSwimming) { _rollUntil = 0f; _verticalVelocity *= 0.35f; }
+            IsSwimming = swimming;
+            _waterSurface = surfaceHeight;
+        }
         public Vector3 Velocity => _horizontalVelocity + Vector3.up * _verticalVelocity;
         /// <summary>Optional ground surface grip. One preserves the original movement response.</summary>
         public float GroundTraction { get; set; } = 1f;
@@ -117,12 +136,14 @@ namespace Echoheart.Player
             _jumpedSinceGrounded = false;
             _facingHeldUntil = 0f;
             _rollUntil = 0f;
+            IsSwimming = false;
+            _leavingWaterUntil = 0f;
         }
 
         // Rolls toward the held direction, or straight ahead when standing still.
         private void TryStartRoll()
         {
-            if (_movementLocked || !IsGrounded || IsRolling || Time.time < _nextRollAt || !_input.RollPressed) return;
+            if (_movementLocked || IsSwimming || !IsGrounded || IsRolling || Time.time < _nextRollAt || !_input.RollPressed) return;
             Vector3 wanted = CameraRelative(_input.Move);
             _rollDirection = wanted.sqrMagnitude > 0.01f ? wanted.normalized : transform.forward;
             _rollExitSpeed = wanted.sqrMagnitude > 0.01f ? _moveSpeed * (_input.SprintHeld ? _sprintMultiplier : 1f) : 0f;
@@ -135,7 +156,7 @@ namespace Echoheart.Player
         private void UpdateGrounded()
         {
             // isGrounded reflects the previous Move; only treat it as grounded when not rising from a jump.
-            IsGrounded = _controller.isGrounded && _verticalVelocity <= 0f;
+            IsGrounded = !IsSwimming && _controller.isGrounded && _verticalVelocity <= 0f;
             if (IsGrounded)
             {
                 _lastGroundedAt = Time.time;
@@ -154,11 +175,12 @@ namespace Echoheart.Player
                 return;
             }
             float speed = _input.SprintHeld ? _moveSpeed * _sprintMultiplier : _moveSpeed;
+            if (IsSwimming) speed = _input.SprintHeld ? _swimSpeed * _swimSprintMultiplier : _swimSpeed;
             Vector3 desired = _movementLocked ? Vector3.zero : CameraRelative(_input.Move) * speed;
 
             float rate = desired.sqrMagnitude > 0.0001f ? _acceleration : _deceleration;
             if (IsGrounded) rate *= Mathf.Clamp(GroundTraction, .08f, 1f);
-            if (!IsGrounded) rate *= _airControl;
+            if (!IsGrounded) rate *= IsSwimming ? 0.4f : _airControl;
             _horizontalVelocity = Vector3.MoveTowards(_horizontalVelocity, desired, rate * dt);
 
             if (desired.sqrMagnitude > 0.0001f && Time.time >= _facingHeldUntil)
@@ -170,6 +192,22 @@ namespace Echoheart.Player
 
         private void UpdateVertical(float dt)
         {
+            if (IsSwimming)
+            {
+                if (!_movementLocked && _input.ConsumeJump())
+                {
+                    // A kick out of the water, enough to get up onto a bank.
+                    _verticalVelocity = Mathf.Sqrt(2f * _jumpHeight * -_gravity);
+                    _leavingWaterUntil = Time.time + 0.35f;
+                    IsSwimming = false;
+                    _jumpedSinceGrounded = true;
+                    return;
+                }
+                float lift = Mathf.Clamp((_waterSurface - _floatDepth - transform.position.y) * 5f, -2.5f, 3f);
+                _verticalVelocity = Mathf.MoveTowards(_verticalVelocity, lift, 30f * dt);
+                return;
+            }
+
             bool canJump = !_movementLocked && !IsRolling && !_jumpedSinceGrounded && Time.time - _lastGroundedAt <= _coyoteSeconds;
             if (canJump && _input.ConsumeJump())
             {

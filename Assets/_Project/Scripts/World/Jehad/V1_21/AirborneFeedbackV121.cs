@@ -66,6 +66,8 @@ namespace Echoheart.World
             _hasPosition = true;
             if (_controller == null || !_controller.enabled || !_controller.gameObject.activeInHierarchy || Time.time < _movementAfter)
             { _policy.Reset(); return; }
+            var motor = _controller.GetComponent<Echoheart.Player.PlayerMotor>();
+            if (motor != null && motor.IsSwimming) { _policy.Reset(); return; } // water has its own sounds
             MovementCueV121 cue = _policy.Step(_controller.isGrounded, _controller.velocity.y, Time.deltaTime,
                 _flow.State == GameState.Playing, discontinuity);
             if (cue == MovementCueV121.Jump)

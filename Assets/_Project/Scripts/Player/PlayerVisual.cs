@@ -6,7 +6,7 @@ namespace Echoheart.Player
 {
     /// <summary>
     /// Picks the hero's animation from gameplay state. Reads only: gameplay timing never depends on it.
-    /// Roll follows the motor; swimming is set through <see cref="SetSwimming"/>.
+    /// Roll and swimming follow the motor.
     /// </summary>
     public class PlayerVisual : MonoBehaviour
     {
@@ -25,16 +25,25 @@ namespace Echoheart.Player
         [SerializeField] private TrailRenderer _swingTrail;
         [SerializeField, Min(0.1f)] private float _attackSeconds = 0.45f;
         [SerializeField, Min(0.1f)] private float _hitSeconds = 0.3f;
-        [SerializeField] private float _swimTiltDegrees = 65f;
+        [SerializeField] private float _swimTiltDegrees = 70f;
+        [Tooltip("Upright-ish lean while treading water.")]
+        [SerializeField] private float _treadTiltDegrees = 12f;
+        [Tooltip("Lifts and re-centres the model when it lies flat, so the head stays above water.")]
+        [SerializeField] private Vector3 _swimLift = new Vector3(0f, 0.34f, -0.4f);
 
         private string _state;
         private string _arms, _oneShot;
         private float _armsWeight;
         private float _lockedUntil, _oneShotUntil;
         private bool _swimming, _rolling;
+        private Vector3 _modelHome;
         private Quaternion _modelRest;
 
-        private void Awake() => _modelRest = _model.localRotation;
+        private void Awake()
+        {
+            _modelRest = _model.localRotation;
+            _modelHome = _model.localPosition;
+        }
 
         private void OnEnable()
         {
@@ -61,9 +70,13 @@ namespace Echoheart.Player
 
             if (_swingTrail != null) _swingTrail.emitting = _oneShot == "Sword" && Time.time < _oneShotUntil;
 
-            // Swimming has no clip in the pack, so the walk cycle is tipped forward.
-            Quaternion tilt = _swimming ? Quaternion.Euler(_swimTiltDegrees, 0f, 0f) : Quaternion.identity;
-            _model.localRotation = Quaternion.Slerp(_model.localRotation, tilt * _modelRest, 8f * Time.deltaTime);
+            // The pack has no swim clip: the body leans flat when moving and PlayerSwimPose adds the strokes.
+            _swimming = _motor.IsSwimming;
+            bool stroking = _swimming && _motor.NormalizedSpeed > 0.15f;
+            float lean = stroking ? _swimTiltDegrees : _swimming ? _treadTiltDegrees : 0f;
+            Vector3 home = _modelHome + (stroking ? _swimLift : Vector3.zero);
+            _model.localRotation = Quaternion.Slerp(_model.localRotation, Quaternion.Euler(lean, 0f, 0f) * _modelRest, 7f * Time.deltaTime);
+            _model.localPosition = Vector3.Lerp(_model.localPosition, home, 7f * Time.deltaTime);
 
             if (_health.IsDead)
             {
@@ -129,7 +142,8 @@ namespace Echoheart.Player
 
         public void PlayRoll(float duration) => OneShot("Roll", duration);
 
-        public void SetSwimming(bool swimming) => _swimming = swimming;
+        /// <summary>True while an attack or the inhale is using the arms.</summary>
+        public bool ArmsBusy => _armsWeight > 0.05f;
 
         private void HandleDamaged(DamageInfo info)
         {

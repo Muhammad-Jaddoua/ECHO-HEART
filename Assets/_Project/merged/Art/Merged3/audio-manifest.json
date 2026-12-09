@@ -1,0 +1,54 @@
+{
+  "files": [
+    {
+      "path": "Assets/_Project/Audio/Music/Polish/Exploration.ogg",
+      "sha256": "b7396414b0e4c3a964d73d48a662904f066e753df23aed426d34564c2a5059e3",
+      "size": 4397071
+    },
+    {
+      "path": "Assets/_Project/Audio/Music/Jehad/V1_5/Amber.ogg",
+      "sha256": "394ed53e9cff05744082b19e7af62627bd1cb2778202293957e930bc61e149f1",
+      "size": 108247
+    },
+    {
+      "path": "Assets/_Project/Audio/Music/Polish/SafeSpace.ogg",
+      "sha256": "bbfb7b6510a91ddb06b78454cd46e653c6f2153a1f168a6f830b729d7113e784",
+      "size": 2374285
+    },
+    {
+      "path": "Assets/_Project/Audio/Music/Polish/MagicForest.ogg",
+      "sha256": "fca1740e45f07d09041213beabf3c89b90957530a564403a9572443c2aeacde7",
+      "size": 4614971
+    },
+    {
+      "path": "Assets/_Project/Audio/Music/Jehad/V1_5/Alpine.ogg",
+      "sha256": "0ecc87ee569b1c6465df9496f97d5a677d93304467c92b7dbc3febedc2e23084",
+      "size": 123227
+    },
+    {
+      "path": "Assets/_Project/Audio/Music/Jehad/V1_5/Pine.ogg",
+      "sha256": "4c47717d27ead3d98e4a9172604f976b7bf363720287ad689a98228b571ff484",
+      "size": 111634
+    },
+    {
+      "path": "Assets/_Project/Audio/Music/Jehad/V1_5/Lake.ogg",
+      "sha256": "65020c9d0b1653fcdddf8c93d5db9f58c1b81c98bff5b12c027480052ffee9e6",
+      "size": 134974
+    },
+    {
+      "path": "Assets/_Project/Audio/Music/Polish/Journey.ogg",
+      "sha256": "a22eefc2c37ffbfe1b446c42312a688d4e8fc5a2bbb57a94f9db11c172d64cbb",
+      "size": 5581153
+    },
+    {
+      "path": "Assets/_Project/Audio/Music/Polish/Battle.ogg",
+      "sha256": "17ebd6a6eb5e5958edaa14fddd3ff7ecd0dceeedb4c35e1638b21c21c06a1f39",
+      "size": 3060496
+    },
+    {
+      "path": "Assets/_Project/Audio/Music/Jehad/V1_5/Guardian.ogg",
+      "sha256": "da9131e454208cfe07fbb130119c7e522931a7d0b014f6f8c1558d701acacae5",
+      "size": 108570
+    }
+  ]
+}

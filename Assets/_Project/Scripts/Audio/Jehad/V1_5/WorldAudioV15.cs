@@ -25,6 +25,8 @@ namespace Echoheart.Audio
         private int _nextVoice;
         private float _areaMusic = 1f, _areaAmbience = 1f;
         public MusicRegionV15 Region => _mix.Region;
+        /// <summary>Optional scene soundtrack owner; SFX and nature ambience remain active.</summary>
+        public bool ExternalMusic { get; set; }
         public int VoiceCapacity => _voices.Length;
         public float SfxVolume => _volumes != null ? _volumes.SfxVolume : 0.8f;
         public float MusicVolume => _volumes != null ? _volumes.MusicVolume : 0.65f;
@@ -128,6 +130,7 @@ namespace Echoheart.Audio
             {
                 AudioSource source = _music[i]; float weight = _mix.Weight(i);
                 if (source == null || source.clip == null) continue;
+                if (ExternalMusic) { source.volume = 0f; if (source.isPlaying) source.Stop(); continue; }
                 source.volume = MusicVolume * MusicLevel * _areaMusic * Mathf.Sqrt(weight) * duck;
                 if (weight > 0.001f && !source.isPlaying)
                 {

@@ -2,12 +2,50 @@
 
 The combined island scenes and their supporting assets live here.
 
-- Current scene: Scenes/Echoheart_Merged2.unity
+- Current scene: Scenes/Echoheart_Merged3.unity
+- Previous complete version: Scenes/Echoheart_Merged2.unity
 - Previous merged scene: Scenes/Echoheart_Merged.unity
-- Editor shortcut: **Echoheart → Merged → Open Merged2**
+- Editor shortcut: **Echoheart → Merged → Open Merged3**
 - Unity version: **6000.3.27f1**, URP.
 
-## Merged2
+## Merged3
+
+Merged3 adds a scene-owned biome, soundtrack and interface pass. Both previous
+merged scenes are preserved. The latest main-branch ground/foliage correction
+is carried into this scene.
+
+- Frostveil's complete cave, boss, encounter trigger and local mood move 48 m
+  west. Its terrain starts inside the meadow and is stitched to the existing
+  ground on a runtime copy. There is no causeway or Ice waygate in Merged3.
+- A green-to-white cedar belt, blue ice patches and a meltwater stream connect
+  grassland and snow. Ice reduces the player's acceleration/braking on the
+  marked patches, while retaining normal jump and air control.
+- Amber woodland receives a feathered ground-color transition, mixed edge
+  trees and foothill blending; the Celestial arena remains clear.
+- Eight area soundtrack slots and four battle slots use existing project music.
+  Region changes have a short settling delay and continuous equal-power fades;
+  independent boss encounters take priority. Leaving a battle, defeat, retry,
+  pause and returning to title all route back through the same mix.
+  Missing music payloads are restored automatically after character restoration,
+  including ZIP checkouts. Retry with **Echoheart → Merged → Restore Merged3 music**.
+- The hero explicitly uses the original Rogue color atlas before hit feedback
+  caches its materials. Damage flashes restore that textured material.
+- One heart container represents one health point. Empty hearts and gold-edged
+  bonus containers grow with maximum health, wrapping after ten per row.
+- The colored, north-up atlas includes relief contours, woodland, water and
+  biome colors. The secret area and its guardian are absent from the island
+  chart. Entry selects a separate local chart; exit, retry and title teleports
+  restore the island chart. No extra rendering camera is used.
+- Settings → Adventure adds minimap size, woodland details, music fade duration
+  and low-health pulse. These options persist locally. Reduce UI Motion also
+  disables the heart pulse. Existing audio, display preview, contrast, scale,
+  hints and crosshair options remain available.
+
+Use **Echoheart → Merged → Check Merged3 live systems** during Play to check
+the four encounters, relocated navigation and hero texture bindings.
+See Tools/validation_merged3.md for automated evidence and the native play route.
+
+## Merged2 foundation
 
 The Stone Knight, Cinder Colossus, Frost Warden and Celestial Sentinel can be
 visited and fought independently, in any order. Each gives one Echo Heart piece

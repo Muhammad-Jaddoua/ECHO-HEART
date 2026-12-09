@@ -44,6 +44,7 @@ internal static class Program
         var legacy = new SessionPolicyV13();
         Check(legacy.StartNewGame()&&!legacy.Complete(), "Legacy completion accepted an undefeated Guardian.");
         Check(legacy.EnterArena()&&legacy.DefeatBoss()&&legacy.Complete(), "Legacy Guardian completion changed.");
+        Merged3Tests.Run();
         Console.WriteLine("PASS: "+_checks+" assertions across all "+orders+" guardian orders, duplicate events, retry and new-game completion.");
     }
 }

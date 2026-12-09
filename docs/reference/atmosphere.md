@@ -5,6 +5,14 @@ The look only shows in **Play mode**. Try it in `Scenes/AnimationPolish/Animatio
 
 ## Which mood goes where
 
+**Merged3:** Frostveil's complete cave and mood zone move 48 m west with its
+boss and encounter trigger. The new meadow-to-snow seam spans x 72–118 around
+z -76. Its navigation volume is centered at (140, 25, -76), with a matching
+exclusion in the main-world build. Merged3Music supplies eight area selections
+and four independent battle selections with continuous crossfades; the older
+WorldAudioV15 retains sound effects and nature ambience. Prior scenes keep the
+coordinate-based music routing described below.
+
 **Read this before changing the map.** A mood is an asset (`Data/Atmosphere/Mood_*`). A zone is a box in the scene
 that applies one mood. Moving terrain does not move zones, so move the zone with its area.
 

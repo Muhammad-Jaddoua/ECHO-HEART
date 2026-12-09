@@ -30,7 +30,7 @@ internal static class Program
                     if(!types.ContainsKey(name))types[name]=new HashSet<string>();
                     types[name].Add(ns);
                 }
-            foreach(var src in parsed.Where(p=>p.Path.Contains("/merged/")||p.Path.EndsWith("/SessionPolicyV13.cs")||p.Path.EndsWith("/SessionFlowV13.cs")))
+            foreach(var src in parsed.Where(p=>p.Path.Contains("/merged/")||p.Path.EndsWith("/SessionPolicyV13.cs")||p.Path.EndsWith("/SessionFlowV13.cs")||p.Path.EndsWith("/PlayerMotor.cs")||p.Path.EndsWith("/WorldAudioV15.cs")||p.Path.EndsWith("/MainNavigationV14.cs")))
             {
                 files++;
                 errors.AddRange(src.Root.GetDiagnostics().Where(d=>d.Severity==DiagnosticSeverity.Error).Select(d=>d.ToString()));

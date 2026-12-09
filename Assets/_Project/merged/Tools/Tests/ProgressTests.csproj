@@ -10,5 +10,7 @@
     <Compile Include="../../../Scripts/Core/CoreTypes.cs"/>
     <Compile Include="../../../Scripts/World/Jehad/V1_3/SessionPolicyV13.cs"/>
     <Compile Include="Program.cs"/>
+    <Compile Include="../../Scripts/Merged3/Merged3Rules.cs"/>
+    <Compile Include="Merged3Tests.cs"/>
   </ItemGroup>
 </Project>

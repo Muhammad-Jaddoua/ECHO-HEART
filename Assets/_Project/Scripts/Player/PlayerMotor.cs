@@ -45,6 +45,8 @@ namespace Echoheart.Player
 
         public bool IsGrounded { get; private set; }
         public Vector3 Velocity => _horizontalVelocity + Vector3.up * _verticalVelocity;
+        /// <summary>Optional ground surface grip. One preserves the original movement response.</summary>
+        public float GroundTraction { get; set; } = 1f;
         /// <summary>0..1 of max walk speed; drives walk animation.</summary>
         public float NormalizedSpeed => _moveSpeed > 0f ? _horizontalVelocity.magnitude / _moveSpeed : 0f;
 
@@ -121,6 +123,7 @@ namespace Echoheart.Player
             Vector3 desired = _movementLocked ? Vector3.zero : CameraRelative(_input.Move) * speed;
 
             float rate = desired.sqrMagnitude > 0.0001f ? _acceleration : _deceleration;
+            if (IsGrounded) rate *= Mathf.Clamp(GroundTraction, .08f, 1f);
             if (!IsGrounded) rate *= _airControl;
             _horizontalVelocity = Vector3.MoveTowards(_horizontalVelocity, desired, rate * dt);
 

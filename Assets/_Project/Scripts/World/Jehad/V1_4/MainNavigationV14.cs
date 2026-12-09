@@ -15,6 +15,7 @@ namespace Echoheart.World
         [SerializeField] private Transform[] _sourcePoints;
         [SerializeField] private Bounds _bounds = new Bounds(new Vector3(0f, 30f, 0f), new Vector3(240f, 100f, 240f));
         [SerializeField] private Bounds _arenaExclusion = new Bounds(new Vector3(42f, 30f, 102f), new Vector3(34f, 100f, 34f));
+        [SerializeField] private Bounds[] _additionalExclusions;
         private NavMeshData _data;
         private NavMeshDataInstance _instance;
 
@@ -73,6 +74,10 @@ namespace Echoheart.World
                 size = _arenaExclusion.size,
                 area = notWalkable
             });
+            if (_additionalExclusions != null) foreach (Bounds exclusion in _additionalExclusions)
+                sources.Add(new NavMeshBuildSource { shape = NavMeshBuildSourceShape.ModifierBox,
+                    transform = Matrix4x4.TRS(exclusion.center, Quaternion.identity, Vector3.one),
+                    size = exclusion.size, area = notWalkable });
             _data = NavMeshBuilder.BuildNavMeshData(settings, sources, _bounds, Vector3.zero, Quaternion.identity);
             if (_data == null) { Fail("Main-world navigation did not build."); return; }
             _instance = NavMesh.AddNavMeshData(_data);

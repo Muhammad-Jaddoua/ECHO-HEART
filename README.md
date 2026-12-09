@@ -8,13 +8,13 @@ The current merged scene has four independent guardians whose Heart pieces awake
 
 ## Current scene (final build)
 
-Open [Echoheart_Merged6x.unity](Assets/_Project/merged/Scenes/Echoheart_Merged6x.unity). Four guardians (Stone Knight, Cinder Colossus,
+Open [Echoheart_Merged7.unity](Assets/_Project/merged/Scenes/Echoheart_Merged7.unity). Four guardians (Stone Knight, Cinder Colossus,
 Frost Warden, Celestial Sentinel) can be fought in any order; each has a weakness shown in its health bar and uses the
 same three attacks (shot, slam, charge). Their four Echoes open the lake portal, and walking into it ends the game.
 Earlier steps (Merged2 to Merged4) stay in the repo for comparison. Scene work is grouped in
 [Assets/_Project/merged](Assets/_Project/merged/README.md). Final-build details: [docs/phase3/final_report.md](docs/phase3/final_report.md).
 
-Merged6x is the only scene in Build Settings.
+Merged7 is the only scene in Build Settings.
 
 ## Team
 
@@ -45,16 +45,16 @@ Merged6x is the only scene in Build Settings.
 
 1. Install **Unity 6000.3.27f1** via Unity Hub (with Windows Build Support) and **Git LFS** (`git lfs install`).
 2. `git clone https://github.com/Muhammad-Jaddoua/ECHO-HEART`
-3. Open the folder in Unity Hub, then open `Assets/_Project/merged/Scenes/Echoheart_Merged6x.unity`. Wait for any character restoration/import to finish, then press Play.
+3. Open the folder in Unity Hub, then open `Assets/_Project/merged/Scenes/Echoheart_Merged7.unity`. Wait for any character restoration/import to finish, then press Play.
 
 ## Build
 
-`File → Build Profiles → Windows` → select only `Assets/_Project/merged/Scenes/Echoheart_Merged6x.unity` in the scene list → Build into `Builds/` (git-ignored).
+`File → Build Profiles → Windows` → select only `Assets/_Project/merged/Scenes/Echoheart_Merged7.unity` in the scene list → Build into `Builds/` (git-ignored).
 Builds for each milestone are attached to the GitHub Release for that tag.
 
 ### Web build (WebGL)
 
-`File → Build Profiles → Web` → same scene (Merged6x) → Build into `Builds/Echoheart_Web`. The project has its own
+`File → Build Profiles → Web` → same scene (Merged7) → Build into `Builds/Echoheart_Web`. The project has its own
 full-window page template (`Assets/WebGLTemplates/Echoheart`) and uses Gzip with the decompression fallback, so the files
 work on any static host. To try it locally, serve the folder (a page opened from `file://` will not load):
 

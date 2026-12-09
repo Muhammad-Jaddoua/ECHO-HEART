@@ -12,8 +12,10 @@ namespace Echoheart.AI
         private const string MaterialPath = "Merged5/ChargeLine";
         private const float Lift = 0.14f;
 
-        private static readonly Color Aiming = new Color(0.55f, 0.08f, 0.04f);
-        private static readonly Color Locked = new Color(1f, 0.38f, 0.08f);
+        // Low alpha on purpose: the strip is as wide as the charge, so a solid colour covers a lot of the arena floor. The
+        // slam warning is a thin translucent line; this keeps the same faint, see-the-ground-through-it look.
+        private static readonly Color Aiming = new Color(0.8f, 0.14f, 0.08f, 0.16f);
+        private static readonly Color Locked = new Color(1f, 0.4f, 0.12f, 0.34f);
 
         private BossBrain _brain;
         private LineRenderer _line;

@@ -89,6 +89,9 @@ namespace Echoheart.World
         public AtmosphereMood Forced { get; set; }
 
         /// <summary>Every mood this scene can show: the base, fight and title moods and each zone's.</summary>
+        /// <summary>Jumps to the mood of the current position at once instead of blending, for a hidden teleport.</summary>
+        public void Snap() => _snap = true;
+
         public List<AtmosphereMood> AllMoods()
         {
             var list = new List<AtmosphereMood>();

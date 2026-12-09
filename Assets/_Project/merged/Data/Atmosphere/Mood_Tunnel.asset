@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfcf40564157e234c8dc294d84695a33, type: 3}
+  m_Name: Mood_Tunnel
+  m_EditorClassIdentifier: Assembly-CSharp::Echoheart.World.AtmosphereMood
+  SunColor: {r: 1, g: 0.76, b: 0.58, a: 1}
+  SunIntensity: 0.15
+  SunPitch: 32
+  SunYaw: 255
+  SkyLight: {r: 0.16, g: 0.12, b: 0.09, a: 1}
+  HorizonLight: {r: 0.14, g: 0.1, b: 0.07, a: 1}
+  GroundLight: {r: 0.08, g: 0.06, b: 0.04, a: 1}
+  FogColor: {r: 0, g: 0, b: 0, a: 1}
+  FogStart: 6
+  FogEnd: 22
+  SkyTop: {r: 0, g: 0, b: 0, a: 1}
+  SkyHorizon: {r: 0, g: 0, b: 0, a: 1}
+  SkyBottom: {r: 0, g: 0, b: 0, a: 1}
+  CloudColor: {r: 1, g: 0.74, b: 0.68, a: 1}
+  CloudAmount: 0
+  Exposure: 0
+  Contrast: 12
+  Saturation: 8
+  ColorFilter: {r: 0.98, g: 0.96, b: 1, a: 1}
+  Warmth: 0
+  ShadowTint: {r: 0.48, g: 0.45, b: 0.66, a: 1}
+  HighlightTint: {r: 0.66, g: 0.52, b: 0.44, a: 1}
+  Vignette: 0.38
+  Bloom: 1.4
+  BloomThreshold: 0.95
+  Heat: 0
+  RayStrength: 0
+  RayColor: {r: 1, g: 0.76, b: 0.72, a: 1}
+  Wind: 0.7
+  CloudShadow: 0.25
+  Ambience: {fileID: 8300000, guid: 689e0d10ead26374d8b0e65af8bcdd63, type: 3}
+  AmbienceVolume: 0.14
+  Detail: {fileID: 8300000, guid: 9470f53e29aa85f48a87242c3d7971ad, type: 3}
+  DetailVolume: 0.18
+  MusicLevel: 0.95
+  WorldAmbienceLevel: 0.5
+  Variation: 0.8
+  ShadowFill: {r: 0.02, g: 0.05, b: 0.1, a: 1}
+  RimLight: {r: 0.3, g: 0.26, b: 0.16, a: 1}
+  SurfaceTint: {r: 0.5, g: 0.5, b: 0.5, a: 0}
+  Snow: 0
+  Scorch: 0
+  LavaCracks: 0
+  Glints: {r: 1, g: 1, b: 1, a: 0}
+  MistColor: {r: 0.66, g: 0.76, b: 0.78, a: 1}
+  MistTop: 7
+  MistDepth: 7
+  MistDistance: 60
+  MistStrength: 0
+  SunScatter: 0.12
+  GrassTips: {r: 0.8, g: 0.9, b: 0.3, a: 0}
+  GrassGlow: {r: 0, g: 0, b: 0, a: 1}
+  GrassHeight: 1
+  Flowers: 1
+  WaterShallow: {r: 0.1, g: 0.66, b: 0.68, a: 1}
+  WaterDeep: {r: 0.02, g: 0.24, b: 0.42, a: 1}
+  Frozen: 0
+  Molten: 0
+  SunSize: 1
+  Ridges: {r: 0.26, g: 0.4, b: 0.52, a: 0.85}
+  Stars: 0
+  Aurora: {r: 0.2, g: 1, b: 0.6, a: 0}
+  Nebula: {r: 0.5, g: 0.2, b: 0.9, a: 0}
+  Particles: []

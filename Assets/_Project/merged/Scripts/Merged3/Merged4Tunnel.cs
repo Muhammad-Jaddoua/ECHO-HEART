@@ -20,9 +20,11 @@ namespace Echoheart.World
         [SerializeField] private Material _wall;
         [SerializeField] private Material _glow;
 
-        private const float Radius = 4.4f, Length = 150f, RibSpacing = 7f;
+        // Short on purpose: ~17 m of walking. The tunnel's own mood (Mood_Tunnel) fades everything to pure black with
+        // distance, so the gold is bright near the mouth and gone well before the capped far end.
+        private const float Radius = 4.4f, Length = 48f, RibSpacing = 5f;
         private const int Sides = 28;
-        private const float DipSeconds = 0.35f, ClearSeconds = 0.6f, FadeSeconds = 1.6f, Depth = 34f, GiveUpSeconds = 24f;
+        private const float DipSeconds = 0.35f, ClearSeconds = 0.6f, FadeSeconds = 1.6f, Depth = 20f, GiveUpSeconds = 14f;
 
         private readonly List<Object> _made = new List<Object>();
         private Image _cover;
@@ -114,6 +116,8 @@ namespace Echoheart.World
         {
             // Same heading as the walk through the disc (north), so the camera keeps looking down the tunnel.
             _flow.Player.Teleport(transform.position + new Vector3(0f, 0.15f, 3f), Quaternion.identity);
+            // The screen is black right now: jump straight to the tunnel's mood so no island fog or sky blends in.
+            if (AtmosphereDirector.Current != null) AtmosphereDirector.Current.Snap();
             _stage = Stage.Walking;
             _age = 0f;
             Inside = true;
@@ -156,11 +160,32 @@ namespace Echoheart.World
             for (int arm = 0; arm < 3; arm++) Helix(gold, goldTriangles, arm / 3f * Mathf.PI * 2f);
             Part("Tunnel gold", Keep(MakeMesh("Tunnel gold", gold, goldTriangles)), _glow, 0);
 
+            // Both ends are closed with pitch-black lids, so nothing of the world (or its edge) can ever show through.
+            var black = new Material(_wall) { name = "Tunnel lid" };
+            black.SetColor("_BaseColor", Color.black);
+            _made.Add(black);
+            Part("Tunnel lid far", Keep(Lid(Length, false)), black, 0);
+            Part("Tunnel lid near", Keep(Lid(0f, true)), black, 0);
+
             var back = new GameObject("Tunnel back") { layer = Layers.Environment };
             back.transform.SetParent(transform, false);
             var box = back.AddComponent<BoxCollider>();
             box.size = new Vector3(10f, 10f, 1f);
             box.center = new Vector3(0f, 4f, -0.5f);
+        }
+
+        // A flat disc that closes the tube, drawn both ways round so it is black from either side.
+        private Mesh Lid(float z, bool nearEnd)
+        {
+            var vertices = new List<Vector3> { new Vector3(0f, Radius, nearEnd ? z - 0.05f : z) };
+            var triangles = new List<int>();
+            for (int j = 0; j < Sides; j++) vertices.Add(Wall(j / (float)Sides * Mathf.PI * 2f, nearEnd ? z - 0.05f : z, -0.1f));
+            for (int j = 0; j < Sides; j++)
+            {
+                int a = 1 + j, b = 1 + (j + 1) % Sides;
+                triangles.AddRange(new[] { 0, a, b, 0, b, a });
+            }
+            return MakeMesh("Tunnel lid", vertices, triangles);
         }
 
         // A thin band round the tunnel, drawn both ways round so it never disappears.

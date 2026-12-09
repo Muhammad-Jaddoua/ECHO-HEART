@@ -112,12 +112,14 @@ namespace Echoheart.World
             for(int z=0;z<n;z++)for(int x=0;x<n;x++)
             {
                 float wx=bounds.xMin+x/(float)cells*bounds.width,wz=bounds.yMin+z/(float)cells*bounds.height;
+                if(frost&&_outline.Length>1){wz=Mathf.Max(wz,-120.5f);wx=Mathf.Min(wx,EdgeX(wz)+.8f);}
                 float h=Height(wx,wz);int i=z*n+x;vertices[i]=new Vector3(wx,h+.035f,wz);
                 float grain=Mathf.PerlinNoise(wx*.22f,wz*.22f)*.08f;
                 if(frost)
                 {
                     float snow=Merged3Rules.Snow(wx,wz);
-                    if(_bakedGround)snow=Mathf.Max(snow,Merged3Rules.Smooth((wx-112f)/14f)*.85f);
+                    // Snow lies thicker on raised ground and toward the far rim.
+                    if(_bakedGround)snow=Mathf.Max(Mathf.Min(1f,snow*(1f+1.4f*Merged3Rules.Smooth((h-5f)/6f))),Merged3Rules.Smooth((wx-112f)/14f)*.85f);
                     colors[i]=Color.Lerp(new Color(.28f+grain,.46f+grain,.20f+grain),new Color(.83f+grain,.91f+grain,.95f+grain),snow);
                     if(_bakedGround)colors[i]=FrostColor(colors[i],wx,wz,h,snow);
                 }
@@ -133,8 +135,7 @@ namespace Echoheart.World
             }
             int t=0;for(int z=0;z<cells;z++)for(int x=0;x<cells;x++)
             {int i=z*n+x;
-            if(frost&&Outside((vertices[i]+vertices[i+n+1])*.5f)){t+=6;continue;}
-            indices[t++]=i;indices[t++]=i+n;indices[t++]=i+1;indices[t++]=i+1;indices[t++]=i+n;indices[t++]=i+n+1;}
+indices[t++]=i;indices[t++]=i+n;indices[t++]=i+1;indices[t++]=i+1;indices[t++]=i+n;indices[t++]=i+n+1;}
             Mesh(label,vertices,colors,indices);
         }
         // Merged4 ice area: icier toward the cave, blue-grey on steep faces, fading into the meadow.
@@ -149,16 +150,15 @@ namespace Echoheart.World
             colour.a=x>=119f?1f:Mathf.Clamp01(Merged3Rules.Smooth(snow*1.35f));
             return colour;
         }
-        private bool Outside(Vector3 p)
+        // East edge of the ice area at this depth; the ground mesh is pulled in to it so the rim reads smooth.
+        private float EdgeX(float z)
         {
-            if(_outline.Length<2)return false;
-            if(p.z<-120.5f)return true;
             for(int i=0;i+1<_outline.Length;i++)
             {
                 Vector2 a=_outline[i],b=_outline[i+1];
-                if(p.z<=a.y&&p.z>b.y)return p.x>Mathf.Lerp(a.x,b.x,(a.y-p.z)/(a.y-b.y))+.8f;
+                if(z<=a.y&&z>=b.y)return Mathf.Lerp(a.x,b.x,(a.y-z)/(a.y-b.y));
             }
-            return false;
+            return float.MaxValue;
         }
         private void Mesh(string label,Vector3[] vertices,Color[] colors,int[] triangles)
         {

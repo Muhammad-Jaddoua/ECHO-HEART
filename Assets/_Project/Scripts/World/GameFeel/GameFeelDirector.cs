@@ -30,7 +30,8 @@ namespace Echoheart.World
         [SerializeField, Min(1f)] private float _slamReach = 24f;
 
         [Header("Low health")]
-        [SerializeField, Min(0)] private int _lowHealth = 2;
+        [Tooltip("The red edge shows at this many hearts or fewer. 1 = only on the last heart.")]
+        [SerializeField, Min(0)] private int _lowHealth = 1;
         [SerializeField] private LowHealthEdge _edge;
 
         [Header("Squash and stretch")]

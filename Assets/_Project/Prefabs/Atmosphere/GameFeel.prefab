@@ -60,7 +60,7 @@ MonoBehaviour:
     Seconds: 2.2
     Frequency: 14
   _slamReach: 24
-  _lowHealth: 2
+  _lowHealth: 1
   _edge: {fileID: 2766166140973419126}
   _squash: {fileID: 3432232684390360381}
 --- !u!114 &2766166140973419126

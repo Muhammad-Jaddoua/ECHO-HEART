@@ -22,6 +22,8 @@ namespace Echoheart.World
         [SerializeField] private BossBrain _celestialPrefab;
         [SerializeField] private Transform _sanctumRoot;
         [SerializeField] private GameObject _fightWall;
+        [Tooltip("How far each boss may go from its arena centre (Knight, Fire, Ice, Celestial). Inside the walls.")]
+        [SerializeField] private float[] _arenaRadii = { 10f, 19f, 17f, 15f };
         [SerializeField] private GameObject _portalDormant;
         [SerializeField] private GameObject _portalAwake;
         [SerializeField] private Transform _portalSwirl;
@@ -102,6 +104,13 @@ namespace Echoheart.World
             for (int i = 0; i < 3; i++) _bosses[i] = _sideBosses[i];
             _bosses[3] = Instantiate(_celestialPrefab, new Vector3(Merged3Rules.SanctumX - 7f, 3.2f, Merged3Rules.SanctumZ), Quaternion.Euler(0, 90, 0));
             _bosses[3].name = "Celestial Sentinel";
+            // Side bosses fight around where they stand; the Celestial clearing is centred on the sanctum (the purple wall).
+            for (int i = 0; i < 4; i++)
+            {
+                if (_bosses[i] == null || _arenaRadii == null || i >= _arenaRadii.Length) continue;
+                Vector3 centre = i == 3 ? new Vector3(Merged3Rules.SanctumX, 3.2f, Merged3Rules.SanctumZ) : _bosses[i].transform.position;
+                _bosses[i].ConfineTo(centre, _arenaRadii[i]);
+            }
             for (int i = 0; i < _bosses.Length; i++)
             {
                 if (_bosses[i] == null) continue;

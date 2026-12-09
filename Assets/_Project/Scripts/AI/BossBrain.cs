@@ -45,6 +45,8 @@ namespace Echoheart.AI
         [Tooltip("On for the Corrupted Guardian. Off for an optional side boss: it raises no boss GameEvents (those drive " +
                  "the Guardian HUD, music and the Heart unlock) and a main-area retry restores it unless already defeated.")]
         [SerializeField] private bool _isMainBoss = true;
+        [Tooltip("The boss never leaves this distance from where it starts. 0 = no limit. Scenes can also call ConfineTo.")]
+        [SerializeField, Min(0f)] private float _arenaRadius;
 
         [Header("Inspector hooks (telegraph visuals, audio, camera shake). Read TelegraphProgress for a warning bar.")]
         [SerializeField] private UnityEvent _onTelegraph;
@@ -83,6 +85,7 @@ namespace Echoheart.AI
         private int _attacksSinceCharge = 1; // the first mid-range decision may already be a charge
 
         private Vector3 _homePosition;
+        private Vector3 _arenaCentre;
         private Quaternion _homeRotation;
 
         public State Current => _state;
@@ -112,6 +115,7 @@ namespace Echoheart.AI
             TryGetComponent(out _agent);
             _homePosition = transform.position;
             _homeRotation = transform.rotation;
+            _arenaCentre = _homePosition;
 
             WarnAboutSetup();
 
@@ -182,11 +186,22 @@ namespace Echoheart.AI
             GameEvents.RaiseBossHealthChanged(_health.Current, _health.Max);
         }
 
+        /// <summary>
+        /// Keeps the boss inside a flat circle (its arena): chasing stops at the edge, a charge ends there, and a
+        /// boss that is somehow outside walks back in. The player can leave; the boss cannot follow.
+        /// </summary>
+        public void ConfineTo(Vector3 centre, float radius)
+        {
+            _arenaCentre = centre;
+            _arenaRadius = Mathf.Max(0f, radius);
+        }
+
         private void Update() => Tick(Time.deltaTime);
 
         /// <summary>One simulation step. Separate from Update only so BossSelfTest can drive it with fixed deltas.</summary>
         internal void Tick(float deltaTime)
         {
+            if (_state != State.Defeated && _state != State.Attack) ReturnIntoArena(deltaTime);
             switch (_state)
             {
                 case State.Idle: TickIdle(deltaTime); break;
@@ -409,6 +424,7 @@ namespace Echoheart.AI
             float step = _definition.ChargeSpeed * dt;
             Vector3 before = transform.position;
             Vector3 move = _chargeDirection * step;
+            if (OutsideArena(before + move, 0f)) { EnterRecover(); return; }
             if (AgentReady()) _agent.Move(move);
             else transform.position += move;
             Vector3 moved = transform.position - before;
@@ -482,7 +498,37 @@ namespace Echoheart.AI
             if (_repathTimer > 0f) return;
             _repathTimer = RepathInterval;
             _agent.isStopped = false;
-            _agent.SetDestination(_target.position);
+            _agent.SetDestination(ClampToArena(_target.position));
+        }
+
+        private bool OutsideArena(Vector3 position, float slack)
+        {
+            if (_arenaRadius <= 0f) return false;
+            Vector3 d = position - _arenaCentre;
+            d.y = 0f;
+            return d.sqrMagnitude > (_arenaRadius + slack) * (_arenaRadius + slack);
+        }
+
+        // The nearest point inside the arena, so chasing a player who left ends at the edge instead of outside.
+        private Vector3 ClampToArena(Vector3 position)
+        {
+            if (_arenaRadius <= 0f) return position;
+            Vector3 d = position - _arenaCentre;
+            d.y = 0f;
+            if (d.sqrMagnitude <= _arenaRadius * _arenaRadius) return position;
+            Vector3 edge = _arenaCentre + d.normalized * _arenaRadius;
+            edge.y = position.y;
+            return edge;
+        }
+
+        private void ReturnIntoArena(float dt)
+        {
+            if (!OutsideArena(transform.position, 0.5f)) return;
+            Vector3 back = _arenaCentre - transform.position;
+            back.y = 0f;
+            Vector3 move = back.normalized * Mathf.Max(_definition.MoveSpeed, 2f) * dt;
+            if (AgentReady()) _agent.Move(move);
+            else transform.position += move;
         }
 
         private bool AgentReady()

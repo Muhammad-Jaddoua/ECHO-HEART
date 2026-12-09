@@ -13,7 +13,8 @@ namespace Echoheart.World
         public static float[] MapRim; // x, z pairs of the ice area's curved east edge, north to south
         static Merged3Rules() => ResetLayout();
         public static void ResetLayout(){AmberX=-70f;AmberZ=-59f;AmberRX=53f;AmberRZ=65f;SanctumX=-72f;SanctumZ=-84f;
-            SnowStart=74f;SnowWidth=44f;FrostCoreX=130f;FrostCoreZ=-76f;FrostCoreR=0f;
+            SnowStart=62f;SnowWidth=40f; // snowy already on the hill crest seen from the meadow
+            FrostCoreX=130f;FrostCoreZ=-76f;FrostCoreR=0f;
             IcePatches=new[]{90f,-83f,6f,3f,103f,-68f,7f,3.5f,113f,-91f,6f,4f};
             MapRim=null;
             MapRiver=new[]{108f,-55f,98f,-49f,89f,-43f,80f,-35f,74f,-25f,67f,-17f};}

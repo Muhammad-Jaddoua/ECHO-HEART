@@ -178,13 +178,23 @@ indices[t++]=i;indices[t++]=i+n;indices[t++]=i+1;indices[t++]=i+1;indices[t++]=i
         }
         private void Patch(string label,float x,float z,float rx,float rz)
         {
-            const int sides=40;var vertices=new Vector3[sides+1];var colors=new Color[sides+1];var tri=new int[sides*3];
+            // Solid centre, an inner ring, then an outer ring that fades to clear so the ice feathers into the snow.
+            const int sides=40;var vertices=new Vector3[sides*2+1];var colors=new Color[sides*2+1];var tri=new int[sides*9];
             vertices[0]=new Vector3(x,Height(x,z)+.09f,z);colors[0]=new Color(.18f,.66f,.86f,.95f);
             for(int i=0;i<sides;i++)
             {
-                float angle=i*Mathf.PI*2/sides,px=x+Mathf.Cos(angle)*rx,pz=z+Mathf.Sin(angle)*rz;
-                vertices[i+1]=new Vector3(px,Height(px,pz)+.09f,pz);colors[i+1]=new Color(.62f,.89f,.98f,.72f);
-                tri[i*3]=0;tri[i*3+1]=(i+1)%sides+1;tri[i*3+2]=i+1;
+                float angle=i*Mathf.PI*2/sides,cx=Mathf.Cos(angle),cz=Mathf.Sin(angle);
+                float ix=x+cx*rx*.65f,iz=z+cz*rz*.65f,ox=x+cx*rx*1.25f,oz=z+cz*rz*1.25f;
+                vertices[1+i]=new Vector3(ix,Height(ix,iz)+.09f,iz);colors[1+i]=new Color(.40f,.80f,.94f,.85f);
+                vertices[1+sides+i]=new Vector3(ox,Height(ox,oz)+.09f,oz);colors[1+sides+i]=new Color(.78f,.93f,1f,0f);
+            }
+            int t=0;
+            for(int i=0;i<sides;i++)
+            {
+                int a=1+i,b=1+(i+1)%sides,oa=a+sides,ob=b+sides;
+                tri[t++]=0;tri[t++]=b;tri[t++]=a;
+                tri[t++]=a;tri[t++]=b;tri[t++]=ob;
+                tri[t++]=a;tri[t++]=ob;tri[t++]=oa;
             }
             Mesh(label,vertices,colors,tri);
         }

@@ -63,7 +63,8 @@ Shader "Echoheart/PaintedWater"
             half4 Frag(Varyings input) : SV_Target
             {
                 float2 p = input.positionWS.xz;
-                float time = _Time.y * (1.0 - _EchoFrozen);
+                float frozen = max(_EchoFrozen, _EchoRegionCover.y * EchoRegionMask(input.positionWS));
+                float time = _Time.y * (1.0 - frozen);
                 float h = Ripple(p, time);
                 float3 normal = normalize(float3((h - Ripple(p + float2(0.35, 0), time)) * 0.55, 1.0,
                                                  (h - Ripple(p + float2(0, 0.35), time)) * 0.55));
@@ -89,14 +90,14 @@ Shader "Echoheart/PaintedWater"
                 float rings = smoothstep(0.93, 0.99, sin((shore + wobble) * 34.0 + time * 1.7)) * smoothstep(0.55, 0.88, shore);
                 color = lerp(color, _Foam.rgb * shadow, saturate(lip * 0.85 + rings * 0.40) * (1.0 - _EchoMolten));
 
-                if (_EchoFrozen > 0.001)
+                if (frozen > 0.001)
                 {
                     float crack = abs(EchoNoise(float3(p * 0.28 + EchoNoise(float3(p, 2)) * 0.5, 1)) - 0.5);
                     half3 ice = lerp(half3(0.34, 0.58, 0.74), half3(0.78, 0.89, 0.97), saturate(shore + EchoNoise(float3(p * 0.16, 5)) - 0.35));
                     ice *= sun.color * 0.55 * shadow + 0.45;
                     ice = lerp(ice, half3(0.93, 0.97, 1.0), smoothstep(0.020, 0.0, crack) * 0.8);
                     ice += sky * fresnel * 0.5 + sun.color * pow(spec, 60.0) * 0.8;
-                    color = lerp(color, ice, _EchoFrozen);
+                    color = lerp(color, ice, frozen);
                 }
                 if (_EchoMolten > 0.001)
                 {

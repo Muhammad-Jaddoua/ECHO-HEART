@@ -18,6 +18,12 @@ float _EchoSnow;
 float _EchoScorch;
 float _EchoLava;
 half4 _EchoGlintColor;   // rgb: colour, a: how many surfaces sparkle
+// A world-space region with its own ground cover (SnowRegion sets these). Unlike the globals above, which follow the
+// camera's mood, the region cover stays on the region's ground whether the camera is inside it or not.
+float4 _EchoRegionBox;   // xy: min x/z, zw: max x/z
+float4 _EchoRegionCover; // x: snow, y: frozen water, z: sparkles, w: fade distance past the box (0 = no region)
+half4 _EchoRegionTint;   // like _EchoSurfaceTint, inside the region
+half4 _EchoRegionGrass;  // like _EchoGrass, inside the region
 
 float EchoHash(float3 p)
 {
@@ -35,6 +41,15 @@ float EchoNoise(float3 p)
                      lerp(EchoHash(i + float3(0, 1, 0)), EchoHash(i + float3(1, 1, 0)), f.x), f.y),
                 lerp(lerp(EchoHash(i + float3(0, 0, 1)), EchoHash(i + float3(1, 0, 1)), f.x),
                      lerp(EchoHash(i + float3(0, 1, 1)), EchoHash(i + float3(1, 1, 1)), f.x), f.y), f.z);
+}
+
+// 1 inside the region, fading to 0 over the fade distance with a ragged edge; 0 when no region is set.
+float EchoRegionMask(float3 positionWS)
+{
+    if (_EchoRegionCover.w <= 0.0) return 0.0;
+    float2 outside = max(max(_EchoRegionBox.xy - positionWS.xz, positionWS.xz - _EchoRegionBox.zw), 0.0);
+    float d = length(outside) + (EchoNoise(float3(positionWS.xz * 0.06, 2.0)) - 0.5) * _EchoRegionCover.w * 0.7;
+    return 1.0 - smoothstep(0.0, _EchoRegionCover.w, d);
 }
 
 // Breaks one flat colour into brush-like patches, then applies the theme's ground cover.
@@ -58,9 +73,11 @@ half3 EchoSurface(half3 albedo, float3 positionWS, float3 normalWS)
 
     float lum = dot(color, half3(0.3, 0.55, 0.15));
     color = lerp(color, lum * _EchoSurfaceTint.rgb * 2.2, _EchoSurfaceTint.a);
+    float region = EchoRegionMask(positionWS);
+    color = lerp(color, lum * _EchoRegionTint.rgb * 2.2, _EchoRegionTint.a * region);
     color = lerp(color, half3(0.085, 0.068, 0.065) * (0.55 + middle * 0.9), _EchoScorch);
 
-    float snow = smoothstep(0.30, 0.80, normalWS.y + (middle - 0.5) * 0.55) * _EchoSnow;
+    float snow = smoothstep(0.30, 0.80, normalWS.y + (middle - 0.5) * 0.55) * max(_EchoSnow, _EchoRegionCover.x * region);
     color = lerp(color, half3(0.74, 0.81, 0.92) * (0.88 + broad * 0.22), snow);
     return color;
 }
@@ -80,16 +97,18 @@ half3 EchoEmission(float3 positionWS, float3 normalWS)
         emission += half3(3.4, 0.85, 0.10) * (crack * patches * pulse * _EchoLava);
         emission += half3(0.20, 0.035, 0.0) * (smoothstep(0.09, 0.02, ridge) * patches * _EchoLava);
     }
-    if (_EchoGlintColor.a > 0.001)
+    float regionGlints = _EchoRegionCover.z * EchoRegionMask(positionWS);
+    half4 glint = regionGlints > _EchoGlintColor.a ? half4(0.85, 0.95, 1.0, regionGlints) : _EchoGlintColor;
+    if (glint.a > 0.001)
     {
         float3 cell = floor(positionWS * 7.0);
         float seed = EchoHash(cell);
-        if (seed > 1.0 - 0.016 * _EchoGlintColor.a)
+        if (seed > 1.0 - 0.016 * glint.a)
         {
             float3 inside = frac(positionWS * 7.0) - 0.5;
             float twinkle = pow(saturate(sin(_Time.y * (1.0 + seed * 3.0) + seed * 91.0)), 6.0);
             float near = saturate(1.0 - distance(positionWS, GetCameraPositionWS()) / 40.0);
-            emission += _EchoGlintColor.rgb * (twinkle * near * saturate(1.0 - dot(inside, inside) * 5.0) * 3.0);
+            emission += glint.rgb * (twinkle * near * saturate(1.0 - dot(inside, inside) * 5.0) * 3.0);
         }
     }
     return emission;

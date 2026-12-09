@@ -110,6 +110,7 @@ Shader "Echoheart/Grass"
                 half3 albedo = EchoSurface(ground, input.root, up);
                 half3 tip = albedo * half3(2.35, 2.10, 1.05) + half3(0.045, 0.060, 0.0);
                 tip = lerp(tip, _EchoGrass.rgb, _EchoGrass.a);
+                tip = lerp(tip, _EchoRegionGrass.rgb, _EchoRegionGrass.a * EchoRegionMask(input.root));
                 albedo = lerp(albedo * 0.92, tip, height * height);
                 albedo *= 1.0 + input.data.z * height * 0.28; // the pale wave a gust sends across a field
                 half3 glow = _EchoGrassGlow.rgb * pow(height, 4.0) * (0.5 + 0.5 * input.data.z);

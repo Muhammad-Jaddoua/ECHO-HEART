@@ -26,7 +26,11 @@ Shader "Echoheart/Merged3 Biome"
             {
                 Light light=GetMainLight(TransformWorldToShadowCoord(i.positionWS));
                 half diffuse=saturate(dot(normalize(i.normalWS),light.direction))*.55h+.45h;
-                half3 illumination=SampleSH(normalize(i.normalWS))*.5h+light.color*lerp(.55h,1.h,light.shadowAttenuation)*diffuse;
+                // Snow is near white in every channel (grass and ice patches are not). The warm island sun turned it beige,
+                // so snowy pixels get the same brightness as neutral, slightly cool light.
+                half snowy=saturate((min(i.color.r,min(i.color.g,i.color.b))-.40h)/.35h);
+                half3 sun=lerp(light.color,dot(light.color,half3(.30h,.59h,.11h))*half3(.94h,.98h,1.06h),snowy);
+                half3 illumination=SampleSH(normalize(i.normalWS))*.5h+sun*lerp(.55h,1.h,light.shadowAttenuation)*diffuse;
                 half ripple=i.color.b>i.color.r+.25h?sin(i.positionWS.x*3+i.positionWS.z*2+_Time.y*1.5h)*.035h:0;
                 return half4((i.color.rgb+ripple)*illumination,i.color.a);
             }

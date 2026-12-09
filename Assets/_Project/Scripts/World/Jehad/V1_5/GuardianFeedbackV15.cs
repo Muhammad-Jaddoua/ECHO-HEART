@@ -15,6 +15,7 @@ namespace Echoheart.World
         public void Bind(BossBrain boss, WorldFeedbackV15 feedback, Material material)
         {
             _boss = boss; _feedback = feedback;
+            if (material == null) return;
             var go = new GameObject("Guardian attack warning"); go.transform.SetParent(transform, false);
             _line = go.AddComponent<LineRenderer>(); _line.sharedMaterial = material; _line.useWorldSpace = true;
             _line.shadowCastingMode = ShadowCastingMode.Off; _line.receiveShadows = false; _line.enabled = false;
@@ -22,11 +23,11 @@ namespace Echoheart.World
         }
         private void LateUpdate()
         {
-            if (_boss == null || _feedback == null || _line == null) return;
+            if (_boss == null || _feedback == null) return;
             bool active = _feedback.Playing && _boss.enabled && _boss.gameObject.activeInHierarchy;
             bool warning = active && _boss.Current == BossBrain.State.Telegraph;
-            _line.enabled = warning;
-            if (warning)
+            if (_line != null) _line.enabled = warning;
+            if (warning && _line != null)
             {
                 bool slam = _boss.CurrentAttack == BossBrain.AttackKind.Slam;
                 _line.loop = slam; _line.positionCount = slam ? 64 : 2;

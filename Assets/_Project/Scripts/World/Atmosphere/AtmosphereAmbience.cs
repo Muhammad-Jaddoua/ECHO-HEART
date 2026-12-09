@@ -9,6 +9,9 @@ namespace Echoheart.World
         private readonly Dictionary<AudioClip, AudioSource> _sources = new Dictionary<AudioClip, AudioSource>();
         private readonly Dictionary<AudioClip, float> _targets = new Dictionary<AudioClip, float>();
 
+        /// <summary>Lets a soundtrack turn the loops down, for example during a boss fight.</summary>
+        public float Duck { get; set; } = 1f;
+
         public void Set(IReadOnlyDictionary<AtmosphereMood, float> weights, float volume)
         {
             _targets.Clear();
@@ -24,7 +27,7 @@ namespace Echoheart.World
             {
                 _targets.TryGetValue(pair.Key, out float target);
                 AudioSource source = pair.Value;
-                source.volume = Mathf.MoveTowards(source.volume, target * volume, Time.unscaledDeltaTime * 0.4f);
+                source.volume = Mathf.MoveTowards(source.volume, target * volume * Duck, Time.unscaledDeltaTime * 0.4f);
                 if (source.volume > 0.001f && !source.isPlaying) source.Play();
                 else if (source.volume <= 0.001f && target <= 0f && source.isPlaying) source.Stop();
             }

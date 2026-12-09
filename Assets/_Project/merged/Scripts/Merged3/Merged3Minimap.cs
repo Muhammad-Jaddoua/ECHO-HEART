@@ -7,6 +7,7 @@ using UnityEngine.UI;
 namespace Echoheart.UI
 {
     /// <summary>Colored topographic atlas with a separate, undisclosed-until-entered grotto chart.</summary>
+    [RequireComponent(typeof(CanvasRenderer))]
     public sealed class Merged3Minimap : MaskableGraphic
     {
         private const int Resolution=128;

@@ -68,6 +68,15 @@ namespace Echoheart.World
             if (health == null || !_bound.Add(health)) return;
             ActorFeedbackV15 presenter = health.gameObject.AddComponent<ActorFeedbackV15>(); presenter.Bind(this, health, enemy);
         }
+        /// <summary>Gives a boss that is not the arena boss its attack, hurt and defeat sounds.
+        /// Pass no warning material when the boss already draws its own warnings.</summary>
+        public void PresentBoss(BossBrain boss)
+        {
+            if (boss == null || (_arena != null && _arena.Boss == boss) || boss.GetComponent<GuardianFeedbackV15>() != null) return;
+            Bind(boss.GetComponent<Health>(), null);
+            boss.gameObject.AddComponent<GuardianFeedbackV15>().Bind(boss, this, null);
+            boss.Defeated += () => { if (boss != null) _audio.PlayWorld(WorldCueV15.BossDefeat, boss.transform.position); };
+        }
         private void HandleRetry(RetryScope scope) { _refresh = true; _walked = 0f; _movementAfter = Time.time + 0.3f; }
         private void HandlePower(AbilityDefinition ability)
         {

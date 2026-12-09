@@ -8,6 +8,11 @@
 *.meta      text eol=lf
 *.cs        text diff=csharp
 
+# Terrain and NavMesh data are binary even though they end in .asset. Converting their
+# line endings corrupts them, so these lines must stay below the *.asset rule.
+*Terrain.asset  binary
+*NavMesh*.asset binary
+
 # Large binaries -> Git LFS (run `git lfs install` once per machine)
 *.fbx  filter=lfs diff=lfs merge=lfs -text
 *.blend filter=lfs diff=lfs merge=lfs -text

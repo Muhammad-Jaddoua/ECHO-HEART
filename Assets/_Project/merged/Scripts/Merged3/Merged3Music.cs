@@ -15,7 +15,8 @@ namespace Echoheart.Audio
         private readonly AudioSource[] _sources=new AudioSource[12];
         private readonly Merged3MusicMix _mix=new Merged3MusicMix();
         private int _previousBoss=-1;
-        private float _duck=1f;
+        private float _duck=1f,_battle;
+        private AtmosphereAmbience _ambience;
         private void Awake()
         {
             if(_legacy!=null)_legacy.ExternalMusic=true;
@@ -41,7 +42,11 @@ namespace Echoheart.Audio
             _previousBoss=boss;
             float duck=state==GameState.Paused?.25f:state==GameState.Dead?.18f:state==GameState.Complete?.6f:1f;
             _duck=Mathf.MoveTowards(_duck,duck,Time.unscaledDeltaTime*2f);
-            float volume=(_volumes!=null?_volumes.MusicVolume:.65f)*.48f*_duck;
+            // During a fight the battle track has to stay in front of the area loops.
+            _battle=Mathf.MoveTowards(_battle,boss>=0?1f:0f,Time.unscaledDeltaTime);
+            if(_ambience==null)_ambience=FindFirstObjectByType<AtmosphereAmbience>();
+            if(_ambience!=null)_ambience.Duck=Mathf.Lerp(1f,.3f,_battle);
+            float volume=(_volumes!=null?_volumes.MusicVolume:.65f)*Mathf.Lerp(.48f,.9f,_battle)*_duck;
             for(int i=0;i<_sources.Length;i++)
             {
                 var source=_sources[i];if(source.clip==null)continue;

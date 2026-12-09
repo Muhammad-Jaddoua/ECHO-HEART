@@ -5,6 +5,7 @@ using UnityEngine.UI;
 namespace Echoheart.UI
 {
     /// <summary>Original heart containers: one container per health point, ten per row.</summary>
+    [RequireComponent(typeof(CanvasRenderer))]
     public sealed class Merged3Hearts : MaskableGraphic
     {
         private int _current,_maximum,_baseMaximum;

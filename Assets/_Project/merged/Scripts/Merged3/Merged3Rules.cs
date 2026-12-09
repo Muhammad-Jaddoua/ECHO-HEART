@@ -1,4 +1,5 @@
 using System;
+using Vector2 = UnityEngine.Vector2;
 
 namespace Echoheart.World
 {
@@ -9,10 +10,24 @@ namespace Echoheart.World
         public static float AmberX,AmberZ,AmberRX,AmberRZ,SanctumX,SanctumZ;
         public static float SnowStart,SnowWidth,FrostCoreX,FrostCoreZ,FrostCoreR;
         public static float[] IcePatches; // x, z, half width, half depth per patch
+        public static float[] MapRiver; // x, z pairs of the ice stream drawn on the minimap
+        public static Vector2[] MapRim; // curved east edge of the ice area, north to south
         static Merged3Rules() => ResetLayout();
         public static void ResetLayout(){AmberX=-70f;AmberZ=-59f;AmberRX=53f;AmberRZ=65f;SanctumX=-72f;SanctumZ=-84f;
             SnowStart=74f;SnowWidth=44f;FrostCoreX=130f;FrostCoreZ=-76f;FrostCoreR=0f;
-            IcePatches=new[]{90f,-83f,6f,3f,103f,-68f,7f,3.5f,113f,-91f,6f,4f};}
+            IcePatches=new[]{90f,-83f,6f,3f,103f,-68f,7f,3.5f,113f,-91f,6f,4f};
+            MapRim=null;
+            MapRiver=new[]{108f,-55f,98f,-49f,89f,-43f,80f,-35f,74f,-25f,67f,-17f};}
+        public static bool OutsideRim(float x,float z)
+        {
+            if(MapRim==null||MapRim.Length<2||x<=MapRim[0].x)return false;
+            for(int i=0;i+1<MapRim.Length;i++)
+            {
+                Vector2 a=MapRim[i],b=MapRim[i+1];
+                if(z<=a.y&&z>=b.y)return x>UnityEngine.Mathf.Lerp(a.x,b.x,(a.y-z)/(a.y-b.y));
+            }
+            return true;
+        }
         public static bool InSecret(float x,float z) => x>280f && x<365f && z>-30f && z<100f;
         public static float Snow(float x,float z)
         {

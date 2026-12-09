@@ -5845,7 +5845,7 @@ PrefabInstance:
     - target: {fileID: 10012, guid: ec10e3953c325630b46e5deccaee6330, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 4300000, guid: 8d27a150e7d92c54194fcb8d56516696, type: 2}
+      objectReference: {fileID: 4300000, guid: 03ba8f6cc5570384681c944a7ee4b9b2, type: 2}
     - target: {fileID: 10014, guid: ec10e3953c325630b46e5deccaee6330, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -5853,7 +5853,7 @@ PrefabInstance:
     - target: {fileID: 10022, guid: ec10e3953c325630b46e5deccaee6330, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 4300000, guid: b132a32928ebfe241a1c3d9bc3864d5f, type: 2}
+      objectReference: {fileID: 4300000, guid: 9c5eee165a551c34c943235e0c30c116, type: 2}
     - target: {fileID: 10024, guid: ec10e3953c325630b46e5deccaee6330, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -5861,11 +5861,15 @@ PrefabInstance:
     - target: {fileID: 10032, guid: ec10e3953c325630b46e5deccaee6330, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 4300000, guid: 055846014680e8b49bc76024246bacdb, type: 2}
+      objectReference: {fileID: 4300000, guid: ca670665aca520d4995ff1cc9c6760ff, type: 2}
     - target: {fileID: 10034, guid: ec10e3953c325630b46e5deccaee6330, type: 3}
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 4300000, guid: 2acb53741e6d9aa4dadc185172f13d3c, type: 2}
+    - target: {fileID: 10042, guid: ec10e3953c325630b46e5deccaee6330, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4300000, guid: fd1660505a7c491438d9432ec63c559a, type: 2}
     - target: {fileID: 10052, guid: ec10e3953c325630b46e5deccaee6330, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -38215,6 +38219,7 @@ GameObject:
   m_Component:
   - component: {fileID: 392992872}
   - component: {fileID: 392992871}
+  - component: {fileID: 392992873}
   m_Layer: 0
   m_Name: Far firelight
   m_TagString: Untagged
@@ -38302,6 +38307,35 @@ Transform:
   m_Children: []
   m_Father: {fileID: 180296128}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &392992873
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 392992870}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1 &393094446
 GameObject:
   m_ObjectHideFlags: 0
@@ -56344,15 +56378,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 10001, guid: 76286c1a40ee509aa99bbc48eb46ed97, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 110.78223
+      value: 110.8
       objectReference: {fileID: 0}
     - target: {fileID: 10001, guid: 76286c1a40ee509aa99bbc48eb46ed97, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 8.233772
+      value: 4.4
       objectReference: {fileID: 0}
     - target: {fileID: 10001, guid: 76286c1a40ee509aa99bbc48eb46ed97, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -32.128418
+      value: -32.1
       objectReference: {fileID: 0}
     - target: {fileID: 10001, guid: 76286c1a40ee509aa99bbc48eb46ed97, type: 3}
       propertyPath: m_LocalRotation.w
@@ -58745,15 +58779,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 10001, guid: ece176c134e654258b10e8cac8d8fac7, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 131.81412
+      value: 131.8
       objectReference: {fileID: 0}
     - target: {fileID: 10001, guid: ece176c134e654258b10e8cac8d8fac7, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 8.989134
+      value: 4.1
       objectReference: {fileID: 0}
     - target: {fileID: 10001, guid: ece176c134e654258b10e8cac8d8fac7, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -66.450066
+      value: -66.5
       objectReference: {fileID: 0}
     - target: {fileID: 10001, guid: ece176c134e654258b10e8cac8d8fac7, type: 3}
       propertyPath: m_LocalRotation.w
@@ -64866,6 +64900,7 @@ GameObject:
   m_Component:
   - component: {fileID: 873369005}
   - component: {fileID: 873369004}
+  - component: {fileID: 873369006}
   m_Layer: 0
   m_Name: Deep firelight
   m_TagString: Untagged
@@ -64953,6 +64988,35 @@ Transform:
   m_Children: []
   m_Father: {fileID: 180296128}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &873369006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 873369003}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1 &877741935
 GameObject:
   m_ObjectHideFlags: 0
@@ -76892,6 +76956,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1096385562}
   - component: {fileID: 1096385561}
+  - component: {fileID: 1096385563}
   m_Layer: 0
   m_Name: Mouth firelight
   m_TagString: Untagged
@@ -76979,6 +77044,35 @@ Transform:
   m_Children: []
   m_Father: {fileID: 180296128}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1096385563
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1096385560}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1 &1102188722
 GameObject:
   m_ObjectHideFlags: 0
@@ -81242,15 +81336,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 10001, guid: 76286c1a40ee509aa99bbc48eb46ed97, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 183.10779
+      value: 121.8
       objectReference: {fileID: 0}
     - target: {fileID: 10001, guid: 76286c1a40ee509aa99bbc48eb46ed97, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 10.486865
+      value: 14.8
       objectReference: {fileID: 0}
     - target: {fileID: 10001, guid: 76286c1a40ee509aa99bbc48eb46ed97, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -22.333332
+      value: -42.5
       objectReference: {fileID: 0}
     - target: {fileID: 10001, guid: 76286c1a40ee509aa99bbc48eb46ed97, type: 3}
       propertyPath: m_LocalRotation.w
@@ -97520,15 +97614,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 10001, guid: 76286c1a40ee509aa99bbc48eb46ed97, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 166.57535
+      value: 116
       objectReference: {fileID: 0}
     - target: {fileID: 10001, guid: 76286c1a40ee509aa99bbc48eb46ed97, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 8.419298
+      value: 17.7
       objectReference: {fileID: 0}
     - target: {fileID: 10001, guid: 76286c1a40ee509aa99bbc48eb46ed97, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -125.66228
+      value: -104
       objectReference: {fileID: 0}
     - target: {fileID: 10001, guid: 76286c1a40ee509aa99bbc48eb46ed97, type: 3}
       propertyPath: m_LocalRotation.w
@@ -103222,15 +103316,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 10001, guid: 21bc61a50d105a559060fe6e8d42b0dd, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 141.24805
+      value: 138.2
       objectReference: {fileID: 0}
     - target: {fileID: 10001, guid: 21bc61a50d105a559060fe6e8d42b0dd, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 7.208645
+      value: 7.5
       objectReference: {fileID: 0}
     - target: {fileID: 10001, guid: 21bc61a50d105a559060fe6e8d42b0dd, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -24.5
+      value: -27.5
       objectReference: {fileID: 0}
     - target: {fileID: 10001, guid: 21bc61a50d105a559060fe6e8d42b0dd, type: 3}
       propertyPath: m_LocalRotation.w
@@ -133050,15 +133144,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 10001, guid: 76286c1a40ee509aa99bbc48eb46ed97, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 92.45172
+      value: 92.5
       objectReference: {fileID: 0}
     - target: {fileID: 10001, guid: 76286c1a40ee509aa99bbc48eb46ed97, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 8.415962
+      value: 3.55
       objectReference: {fileID: 0}
     - target: {fileID: 10001, guid: 76286c1a40ee509aa99bbc48eb46ed97, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 15.091721
+      value: 15.1
       objectReference: {fileID: 0}
     - target: {fileID: 10001, guid: 76286c1a40ee509aa99bbc48eb46ed97, type: 3}
       propertyPath: m_LocalRotation.w

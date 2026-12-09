@@ -42,6 +42,7 @@ namespace Echoheart.World
         {
             if(_terrain==null||_blend==null||_solidTemplate==null){Debug.LogError("Merged3 biome references are missing.",this);enabled=false;return;}
             OpenMeadowBoundary();
+            if(_outline.Length>1)Merged3Rules.MapRim=_outline;
             _motor=_player!=null?_player.GetComponent<PlayerMotor>():null;
             _original=_terrain.terrainData;_collider=_terrain.GetComponent<TerrainCollider>();
             _drawOriginal=_terrain.drawHeightmap;

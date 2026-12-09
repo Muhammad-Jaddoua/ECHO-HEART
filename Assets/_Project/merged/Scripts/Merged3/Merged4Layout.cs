@@ -36,6 +36,7 @@ namespace Echoheart.World
             for (int i = 0; i < _icePatches.Length; i++)
                 for (int k = 0; k < 4; k++) patches[i * 4 + k] = _icePatches[i][k];
             Merged3Rules.IcePatches = patches;
+            Merged3Rules.MapRiver = new[] { 100f, -45f, 92f, -41f, 84f, -36f, 76f, -28f, 67f, -17f };
             GrassField.Bare = UnderSnow;
         }
 

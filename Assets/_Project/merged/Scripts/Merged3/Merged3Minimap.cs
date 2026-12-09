@@ -64,7 +64,7 @@ namespace Echoheart.UI
         }
         private Color Sample(float x,float z)
         {
-            if(!Physics.Raycast(new Vector3(x,100,z),Vector3.down,out RaycastHit hit,150,Layers.EnvironmentMask,QueryTriggerInteraction.Ignore))return new Color(.055f,.18f,.25f);
+            if((_context==0&&Merged3Rules.OutsideRim(x,z))||!Physics.Raycast(new Vector3(x,100,z),Vector3.down,out RaycastHit hit,150,Layers.EnvironmentMask,QueryTriggerInteraction.Ignore))return new Color(.055f,.18f,.25f);
             if(_context==1)
             {
                 float warm=Mathf.Clamp01((z-20)/50f);
@@ -92,8 +92,8 @@ namespace Echoheart.UI
             bool marks=Merged3Options.Current==null||Merged3Options.Current.Landmarks;
             if(_context==0)
             {
-                Vector3[] river={new Vector3(108,0,-55),new Vector3(98,0,-49),new Vector3(89,0,-43),new Vector3(80,0,-35),new Vector3(74,0,-25),new Vector3(67,0,-17)};
-                for(int i=1;i<river.Length;i++)Line(vh,Map(river[i-1]),Map(river[i]),.005f,new Color(.27f,.77f,.88f));
+                float[] river=Merged3Rules.MapRiver;
+                for(int i=2;i+1<river.Length;i+=2)Line(vh,Map(new Vector3(river[i-2],0,river[i-1])),Map(new Vector3(river[i],0,river[i+1])),.005f,new Color(.27f,.77f,.88f));
                 if(marks)foreach(Vector3 tree in _trees)
                 {
                     Vector2 p=Map(tree);Color c=Color.Lerp(new Color(.12f,.30f,.22f),new Color(.66f,.81f,.86f),Merged3Rules.Snow(tree.x,tree.z));

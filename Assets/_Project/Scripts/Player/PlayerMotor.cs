@@ -34,6 +34,8 @@ namespace Echoheart.Player
         [SerializeField] private float _maxFallSpeed = -40f;
         [Tooltip("Seconds after walking off a ledge during which a jump is still allowed.")]
         [SerializeField, Min(0f)] private float _coyoteSeconds = 0.12f;
+        [Tooltip("Running downhill, ground this far below the feet pulls the player back down instead of a short fall.")]
+        [SerializeField, Min(0f)] private float _groundSnapDistance = 0.9f;
 
         [Header("Rolling")]
         [SerializeField, Min(0f)] private float _rollSpeed = 13f;
@@ -94,10 +96,34 @@ namespace Echoheart.Player
             UpdateHorizontal(dt);
             UpdateVertical(dt);
 
+            bool wasGrounded = IsGrounded;
             CollisionFlags flags = _controller.Move((_horizontalVelocity + Vector3.up * _verticalVelocity) * dt);
+            if (wasGrounded && !_controller.isGrounded && _verticalVelocity <= 0f && !IsSwimming) SnapToGround();
 
             // Hitting a ceiling ends the jump instead of hovering against it.
             if ((flags & CollisionFlags.Above) != 0 && _verticalVelocity > 0f) _verticalVelocity = 0f;
+        }
+
+        // Running down a slope steeper than the small grounded push lets the controller lift off for a frame,
+        // which flickers the run into the air pose and back. Pull it onto walkable ground just below instead.
+        private void SnapToGround()
+        {
+            float radius = _controller.radius * 0.9f;
+            Vector3 origin = transform.position + _controller.center + Vector3.down * (_controller.height * 0.5f - radius - 0.05f);
+            if (!Physics.SphereCast(origin, radius, Vector3.down, out RaycastHit hit, _groundSnapDistance + 0.05f,
+                    GroundMask(), QueryTriggerInteraction.Ignore)) return;
+            if (Vector3.Angle(hit.normal, Vector3.up) > _controller.slopeLimit + 1f) return;
+            // The cast sphere is slightly smaller and higher than the feet; the controller stops on contact anyway.
+            _controller.Move(Vector3.down * (hit.distance + 0.05f + _controller.radius * 0.1f + _controller.skinWidth));
+        }
+
+        // Everything the player's layer collides with, except the player's own layer.
+        private int GroundMask()
+        {
+            int mask = 0, own = gameObject.layer;
+            for (int layer = 0; layer < 32; layer++)
+                if (layer != own && !Physics.GetIgnoreLayerCollision(own, layer)) mask |= 1 << layer;
+            return mask;
         }
 
         /// <summary>Stops walking/jumping input (death, menus). Gravity still applies.</summary>

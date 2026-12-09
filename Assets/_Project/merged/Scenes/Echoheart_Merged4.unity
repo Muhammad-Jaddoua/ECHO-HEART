@@ -17742,6 +17742,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: 2.9999955
       objectReference: {fileID: 0}
+    - target: {fileID: 22404, guid: ec10e3953c325630b46e5deccaee6330, type: 3}
+      propertyPath: m_Convex
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 22510, guid: ec10e3953c325630b46e5deccaee6330, type: 3}
       propertyPath: m_IsActive
       value: 1
@@ -17753,6 +17757,10 @@ PrefabInstance:
     - target: {fileID: 22511, guid: ec10e3953c325630b46e5deccaee6330, type: 3}
       propertyPath: m_LocalPosition.z
       value: -47.85
+      objectReference: {fileID: 0}
+    - target: {fileID: 22651, guid: ec10e3953c325630b46e5deccaee6330, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.758
       objectReference: {fileID: 0}
     - target: {fileID: 22880, guid: ec10e3953c325630b46e5deccaee6330, type: 3}
       propertyPath: m_Name
@@ -24532,13 +24540,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 124899565}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
+  m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 53.2, y: 6.77, z: 2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 180, y: 90, z: 180}
 --- !u!1 &126759759 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 21630, guid: ec10e3953c325630b46e5deccaee6330, type: 3}
@@ -38610,8 +38618,12 @@ PrefabInstance:
       value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 5534475070311338987, guid: 1a755dbddde2775498a5a089834b8eb6, type: 3}
+      propertyPath: _mood
+      value: 
+      objectReference: {fileID: 11400000, guid: fa1edd9908b4e504ba80fe0aadd4af46, type: 2}
+    - target: {fileID: 5534475070311338987, guid: 1a755dbddde2775498a5a089834b8eb6, type: 3}
       propertyPath: _blend
-      value: 12
+      value: 24
       objectReference: {fileID: 0}
     - target: {fileID: 5534475070311338987, guid: 1a755dbddde2775498a5a089834b8eb6, type: 3}
       propertyPath: _size.x
@@ -38625,6 +38637,10 @@ PrefabInstance:
       propertyPath: _size.z
       value: 84
       objectReference: {fileID: 0}
+    - target: {fileID: 5534475070311338987, guid: 1a755dbddde2775498a5a089834b8eb6, type: 3}
+      propertyPath: _fightMood
+      value: 
+      objectReference: {fileID: 11400000, guid: fa1edd9908b4e504ba80fe0aadd4af46, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -40299,7 +40315,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 424718489}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
   m_LocalPosition: {x: 53.2, y: 4.018752, z: 2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -40307,7 +40323,7 @@ Transform:
   - {fileID: 1290808519}
   - {fileID: 1183215716}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
 --- !u!1 &426864432
 GameObject:
   m_ObjectHideFlags: 0
@@ -52592,6 +52608,64 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 641022755}
   m_Mesh: {fileID: 4300000, guid: b36dc8cac634c044c9ca93928e67754b, type: 2}
+--- !u!1 &642725298
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 642725300}
+  - component: {fileID: 642725299}
+  m_Layer: 0
+  m_Name: Frostveil snow region
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &642725299
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 642725298}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d102983d721239945b8c11c316c23898, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Echoheart.World.SnowRegion
+  _min: {x: 96, y: -146}
+  _max: {x: 182, y: -30}
+  _fade: 26
+  _snow: 0.95
+  _frozenWater: 1
+  _sparkles: 0.7
+  _surfaceTint: {r: 0.4, g: 0.52, b: 0.66, a: 0.55}
+  _grassTips: {r: 0.76, g: 0.88, b: 1, a: 0.85}
+  _flakeMaterial: {fileID: 2100000, guid: 61f0fbd1f25409346bbe41b9514d5da3, type: 2}
+  _flakesPerSecond: 1800
+  _fallBottom: 2
+  _fallTop: 40
+  _hazePerSecond: 45
+  _hazeOpacity: 0.13
+--- !u!4 &642725300
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 642725298}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &643707556
 GameObject:
   m_ObjectHideFlags: 0
@@ -58880,7 +58954,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 10001, guid: ece176c134e654258b10e8cac8d8fac7, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 131.8
+      value: 86
       objectReference: {fileID: 0}
     - target: {fileID: 10001, guid: ece176c134e654258b10e8cac8d8fac7, type: 3}
       propertyPath: m_LocalPosition.y
@@ -135757,3 +135831,4 @@ SceneRoots:
   - {fileID: 180296128}
   - {fileID: 1717938506}
   - {fileID: 124899567}
+  - {fileID: 642725300}

@@ -6,17 +6,15 @@ A short third-person 3D ability-copying adventure made in Unity for **SWE 402 Ga
 An adventurer explores an island, inhales enemies to copy **Sword**, **ICE**, or **Fire**, and finds hidden rewards.
 The current merged scene has four independent guardians whose Heart pieces awaken the lake portal.
 
-## Current merged scene
+## Current scene (final build)
 
-Open [Echoheart_Merged3.unity](Assets/_Project/merged/Scenes/Echoheart_Merged3.unity),
-or use **Echoheart → Merged → Open Merged3** in Unity. Four independent guardians,
-Sword / ICE / Fire, region and battle music with crossfades, a connected snow biome,
-heart containers and a colored atlas are included. Merged2 remains available.
-Combined scene work is grouped in
-[Assets/_Project/merged](Assets/_Project/merged/README.md).
+Open [Echoheart_Merged5.unity](Assets/_Project/merged/Scenes/Echoheart_Merged5.unity). Four guardians (Stone Knight, Cinder Colossus,
+Frost Warden, Celestial Sentinel) can be fought in any order; each has a weakness shown in its health bar and uses the
+same three attacks (shot, slam, charge). Their four Echoes open the lake portal, and walking into it ends the game.
+Earlier steps (Merged2 to Merged4) stay in the repo for comparison. Scene work is grouped in
+[Assets/_Project/merged](Assets/_Project/merged/README.md). Final-build details: [docs/phase3/final_report.md](docs/phase3/final_report.md).
 
-The published v0.2 milestone release and the default Build Settings still use
-the earlier Echoheart.unity scene. Select Merged3 explicitly when making a build.
+Merged5 is the only scene in Build Settings.
 
 ## Team
 
@@ -28,27 +26,30 @@ the earlier Echoheart.unity scene. Select Merged3 explicitly when making a build
 
 *(Roles per the Milestone 2 plan; final split confirmed at the 14 Nov team meeting.)*
 
-## Controls (planned)
+## Controls
 
 | Input | Action |
 |---|---|
-| WASD | Move |
-| Mouse | Camera |
+| WASD / left stick | Move |
+| Mouse / right stick | Camera |
+| Shift | Run |
 | Space | Jump |
-| Left click | Attack with current power |
+| Left Ctrl / gamepad B | Roll |
 | Hold right click | Inhale (copy an enemy's power) |
+| Left click | Use the held power |
 | E | Interact |
+| M | Map |
 | Esc | Pause |
 
 ## Setup
 
 1. Install **Unity 6000.3.27f1** via Unity Hub (with Windows Build Support) and **Git LFS** (`git lfs install`).
 2. `git clone https://github.com/Muhammad-Jaddoua/ECHO-HEART`
-3. Open the folder in Unity Hub → **Echoheart → Merged → Open Merged3**. Wait for any character restoration/import to finish, then press Play.
+3. Open the folder in Unity Hub, then open `Assets/_Project/merged/Scenes/Echoheart_Merged5.unity`. Wait for any character restoration/import to finish, then press Play.
 
 ## Build
 
-`File → Build Profiles → Windows` → select only `Assets/_Project/merged/Scenes/Echoheart_Merged3.unity` in the scene list → Build into `Builds/` (git-ignored).
+`File → Build Profiles → Windows` → select only `Assets/_Project/merged/Scenes/Echoheart_Merged5.unity` in the scene list → Build into `Builds/` (git-ignored).
 Builds for each milestone are attached to the GitHub Release for that tag.
 
 ## Jehad world, UI and audio checkpoint

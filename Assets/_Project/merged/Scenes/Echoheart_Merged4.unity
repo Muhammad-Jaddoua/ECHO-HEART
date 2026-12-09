@@ -109860,6 +109860,13 @@ MonoBehaviour:
   _motor: {fileID: 1485685521}
   _audio: {fileID: 51000011}
   _splashMaterial: {fileID: 2100000, guid: 3e64da44b30d3f14494868b23017dd1f, type: 2}
+  _strokes:
+  - {fileID: 8300000, guid: 742a1a00565c4044f99c4a6fca5d85af, type: 3}
+  - {fileID: 8300000, guid: 677b9664a13fc44448896efa564ae3c4, type: 3}
+  - {fileID: 8300000, guid: 70eb5050acee3f44383eadaa4efb57b2, type: 3}
+  _splash: {fileID: 8300000, guid: fe8f971da67cf8349992d23f6c302462, type: 3}
+  _strokeVolume: 0.45
+  _splashVolume: 0.65
   _enterDepth: 0.8
   _exitDepth: 0.68
   _strokeSeconds: 0.8

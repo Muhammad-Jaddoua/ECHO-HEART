@@ -57,9 +57,9 @@ namespace Echoheart.World
                 Vector3 reach, bend, thigh, shin;
                 if (stroking)
                 {
-                    // Crawl: over the top reaching forward, then pulling back underneath.
-                    reach = new Vector3(out_ * 1.1f, Mathf.Sin(arm) + 0.2f, Mathf.Cos(arm));
-                    bend = new Vector3(out_ * 0.75f, Mathf.Sin(arm - 0.5f) + 0.25f, Mathf.Cos(arm - 0.5f));
+                    // Front crawl: reach forward, pull back underwater, bring the arm over the top.
+                    reach = new Vector3(out_ * 1.1f, 0.2f - Mathf.Sin(arm), Mathf.Cos(arm));
+                    bend = new Vector3(out_ * 0.75f, 0.25f - Mathf.Sin(arm - 0.5f), Mathf.Cos(arm - 0.5f));
                     float kick = Mathf.Sin(_phase * 3f + side * Mathf.PI);
                     thigh = new Vector3(out_ * 0.12f, -0.35f + kick * 0.4f, -1f);
                     shin = new Vector3(out_ * 0.12f, -0.35f - kick * 0.15f, -1f);

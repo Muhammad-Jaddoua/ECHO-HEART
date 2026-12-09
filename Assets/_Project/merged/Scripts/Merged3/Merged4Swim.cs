@@ -16,12 +16,19 @@ namespace Echoheart.World
         [SerializeField] private PlayerMotor _motor;
         [SerializeField] private WorldAudioV15 _audio;
         [SerializeField] private Material _splashMaterial;
+        [Tooltip("Soft stroke sounds, picked in turn.")]
+        [SerializeField] private AudioClip[] _strokes;
+        [SerializeField] private AudioClip _splash;
+        [SerializeField, Range(0f, 1f)] private float _strokeVolume = 0.35f;
+        [SerializeField, Range(0f, 1f)] private float _splashVolume = 0.55f;
         [Tooltip("Swimming starts at this water depth and stops below the exit depth.")]
         [SerializeField] private float _enterDepth = 0.8f;
         [SerializeField] private float _exitDepth = 0.68f;
         [SerializeField] private float _strokeSeconds = 0.8f;
 
         private ParticleSystem _drops, _rings;
+        private AudioSource _voice;
+        private int _stroke;
         private bool _swimming, _wading;
         private float _nextStroke, _nextWake, _surface;
 
@@ -32,6 +39,9 @@ namespace Echoheart.World
             var grow = _rings.sizeOverLifetime;
             grow.enabled = true;
             grow.size = new ParticleSystem.MinMaxCurve(1f, AnimationCurve.EaseInOut(0f, 0.25f, 1f, 1f));
+            _voice = gameObject.AddComponent<AudioSource>();
+            _voice.playOnAwake = false;
+            _voice.spatialBlend = 0f;
         }
 
         private void Update()
@@ -71,7 +81,7 @@ namespace Echoheart.World
             }
             if (swim && Time.time >= _nextStroke)
             {
-                if (speed > 0.8f && _audio != null) _audio.PlayWorld(WorldCueV15.Swim, position);
+                if (speed > 0.8f && _strokes != null && _strokes.Length > 0) Play(_strokes[_stroke++ % _strokes.Length], _strokeVolume);
                 else Emit(_rings, top, 1, 1.6f, 0f, 1.1f);
                 _nextStroke = Time.time + (_motor.IsSwimSprinting ? _strokeSeconds * 0.65f : _strokeSeconds);
             }
@@ -82,7 +92,15 @@ namespace Echoheart.World
             Emit(_drops, at, Mathf.RoundToInt(45f * force), 0.16f, 5.5f * force, 0.7f);
             Emit(_rings, at, 1, 2.8f * force, 0f, 0.8f);
             Emit(_rings, at, 1, 1.6f * force, 0f, 0.55f);
-            if (_audio != null) _audio.PlayWorld(WorldCueV15.Swim, at);
+            Play(_splash, _splashVolume * force);
+        }
+
+        // One voice at a time at the player's effects volume, with a little pitch change so it never repeats exactly.
+        private void Play(AudioClip clip, float volume)
+        {
+            if (clip == null || _voice == null) return;
+            _voice.pitch = Random.Range(0.92f, 1.08f);
+            _voice.PlayOneShot(clip, volume * (_audio != null ? _audio.SfxVolume : 0.8f));
         }
 
         private void Emit(ParticleSystem system, Vector3 at, int count, float size, float speed, float seconds)

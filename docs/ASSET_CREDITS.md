@@ -2,6 +2,10 @@
 
 Every third-party asset in the build. Add a row in the same commit that imports it.
 
+Echo Heart HUD (`Assets/_Project/merged/Resources/Merged4/Echo`): the four chamber pieces, normal and
+activated, were generated with ChatGPT image generation from the team's own description of the game (9 Dec 2026),
+then cut out and fitted into an anatomical heart outline drawn by the project's own script.
+
 Merged2 reuses the approved character and animation subset listed below in
 Assets/_Project/merged/Art/Models. These reuse the existing Git LFS payloads;
 the Editor can restore missing payloads from pinned, checksum-verified originals.

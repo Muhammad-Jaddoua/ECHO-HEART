@@ -52,6 +52,10 @@ namespace Echoheart.World
         public bool PortalReady => _progress.Complete;
         public bool Defeated(int index) => _progress.Claimed(index);
         public BossBrain Boss(int index) => index >= 0 && index < _bosses.Length ? _bosses[index] : null;
+        /// <summary>True once this guardian's echo has been set into the lake gate.</summary>
+        public bool Placed(int index) => _placed != null && _placed(index);
+        private Func<int, bool> _placed;
+        public void SetPlacedSource(Func<int, bool> placed) => _placed = placed;
         public Health BossHealth(int index) => index >= 0 && index < _health.Length ? _health[index] : null;
         public Vector3 MapPosition(int index) => _bosses[index] != null ? _bosses[index].transform.position : Vector3.zero;
         public Vector3 PlayerMapPosition => _flow.Player.Player.position;

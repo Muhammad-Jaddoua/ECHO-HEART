@@ -71,9 +71,11 @@ namespace Echoheart.World
                     enabled = false;
                     return;
                 }
-                _matrices[b] = new Matrix4x4[batch.Positions.Length];
+                var kept = new List<Matrix4x4>(batch.Positions.Length);
                 for (int i = 0; i < batch.Positions.Length; i++)
-                    _matrices[b][i] = Matrix4x4.TRS(batch.Positions[i], batch.Rotations[i], Vector3.one * batch.Scales[i]);
+                    if (GrassField.Bare == null || !GrassField.Bare(transform.TransformPoint(batch.Positions[i])))
+                        kept.Add(Matrix4x4.TRS(batch.Positions[i], batch.Rotations[i], Vector3.one * batch.Scales[i]));
+                _matrices[b] = kept.ToArray();
             }
         }
 
@@ -97,7 +99,7 @@ namespace Echoheart.World
                     Mathf.Abs(x.x) + Mathf.Abs(y.x) + Mathf.Abs(z.x),
                     Mathf.Abs(x.y) + Mathf.Abs(y.y) + Mathf.Abs(z.y),
                     Mathf.Abs(x.z) + Mathf.Abs(y.z) + Mathf.Abs(z.z)) * 2f);
-                if (!GeometryUtility.TestPlanesAABB(_planes, bounds)) continue;
+                if (_matrices[b].Length == 0 || !GeometryUtility.TestPlanesAABB(_planes, bounds)) continue;
                 var parameters = new RenderParams(MaterialOverride != null ? MaterialOverride : _material)
                 {
                     worldBounds = bounds,

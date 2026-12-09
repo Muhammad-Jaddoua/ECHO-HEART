@@ -13,6 +13,9 @@ namespace Echoheart.World
         private const float ChunkSize = 12f;
         private const float ExcludeCell = 4f;
 
+        /// <summary>A scene may keep grass off parts of the map (set before Start). Null grows everywhere.</summary>
+        public static System.Func<Vector3, bool> Bare;
+
         [SerializeField] private Material _material;
         [Header("Ground material names that grow grass / that must stay clear")]
         [SerializeField] private string[] _grassy = { "Meadow", "MeadowLight", "Pine", "Amber" };
@@ -133,7 +136,7 @@ namespace Echoheart.World
                     {
                         float r1 = Mathf.Sqrt(Next()), r2 = Next();
                         Vector3 p = a * (1f - r1) + b * (r1 * (1f - r2)) + c * (r1 * r2);
-                        if (Covered(p)) continue;
+                        if (Covered(p) || (Bare != null && Bare(p))) continue;
                         // Taller drifts and short clearings, so it reads as meadow rather than carpet.
                         float drift = Mathf.PerlinNoise(p.x * 0.11f + 31f, p.z * 0.11f + 17f);
                         bool flower = Next() < _flowerShare && Mathf.PerlinNoise(p.x * 0.07f + 5f, p.z * 0.07f + 9f) > 0.55f;

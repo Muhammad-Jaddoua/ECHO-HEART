@@ -17,6 +17,14 @@ namespace Echoheart.World
         [SerializeField] private Transform _player;
         [SerializeField] private Material _blend;
         [SerializeField] private Material _solidTemplate;
+        [Tooltip("Simple round trees around the amber edge. Off where the scene places real trees there.")]
+        [SerializeField] private bool _amberEdgeTrees=true;
+        [Tooltip("The terrain asset is already the finished ground; do not stitch it to the meadow at runtime.")]
+        [SerializeField] private bool _bakedGround;
+        [Tooltip("East rim of the ice area, north to south. Empty keeps the old rectangular edge.")]
+        [SerializeField] private Vector2[] _outline=new Vector2[0];
+        [SerializeField] private Vector2[] _river=new Vector2[0];
+        [SerializeField] private bool _simpleCedars=true;
         private readonly List<Object> _owned=new List<Object>();
         private TerrainData _original,_data;
         private PlayerMotor _motor;
@@ -24,7 +32,9 @@ namespace Echoheart.World
         private bool _drawOriginal;
         public static bool IsSlippery(Vector3 p)
         {
-            return Ellipse(p,90,-83,6,3)||Ellipse(p,103,-68,7,3.5f)||Ellipse(p,113,-91,6,4);
+            float[] q=Merged3Rules.IcePatches;
+            for(int i=0;i+3<q.Length;i+=4)if(Ellipse(p,q[i],q[i+1],q[i+2],q[i+3]))return true;
+            return false;
         }
         private static bool Ellipse(Vector3 p,float x,float z,float rx,float rz)
         {float a=(p.x-x)/rx,b=(p.z-z)/rz;return a*a+b*b<1;}
@@ -35,9 +45,12 @@ namespace Echoheart.World
             _motor=_player!=null?_player.GetComponent<PlayerMotor>():null;
             _original=_terrain.terrainData;_collider=_terrain.GetComponent<TerrainCollider>();
             _drawOriginal=_terrain.drawHeightmap;
+            Vector3 size=_original.size,origin=_terrain.transform.position;
+            if(!_bakedGround)
+            {
             if(_collider!=null)_collider.enabled=false;
             Physics.SyncTransforms();
-            const int n=129;var heights=new float[n,n];Vector3 size=_original.size,origin=_terrain.transform.position;
+            const int n=129;var heights=new float[n,n];
             for(int z=0;z<n;z++)for(int x=0;x<n;x++)
             {
                 float u=x/(n-1f),v=z/(n-1f),wx=origin.x+u*size.x,wz=origin.z+v*size.z;
@@ -48,18 +61,23 @@ namespace Echoheart.World
                 heights[z,x]=Mathf.Clamp01((h-origin.y)/size.y);
             }
             _data=Instantiate(_original);_data.name="Merged3 stitched Frostveil (runtime copy)";
-            _data.heightmapResolution=n;_data.SetHeights(0,0,heights);_terrain.terrainData=_data;
+            // Changing the resolution also rescales the terrain, so the size has to be put back
+            // or the ground only covers a quarter of Frostveil and the player falls through the rest.
+            _data.heightmapResolution=n;_data.size=size;_data.SetHeights(0,0,heights);_terrain.terrainData=_data;
             if(_collider!=null){_collider.terrainData=_data;_collider.enabled=true;}
+            }
+            else _data=null;
+            Physics.SyncTransforms();
             // The color mesh uses exactly the same samples as the collision terrain.
             _terrain.drawHeightmap=false;
-            Surface("Meadow to Frostveil",new Rect(origin.x,origin.z,size.x,size.z),128,true);
-            Surface("Amber woodland feathered edge",new Rect(-119,-123,103,140),62,false);
+            Surface("Meadow to Frostveil",new Rect(origin.x,origin.z,size.x,size.z),_bakedGround?200:128,true);
+            float left=Mathf.Max(-119f,Merged3Rules.AmberX-Merged3Rules.AmberRX),bottom=Mathf.Max(-123f,Merged3Rules.AmberZ-Merged3Rules.AmberRZ);
+            Surface("Amber woodland feathered edge",new Rect(left,bottom,Merged3Rules.AmberX+Merged3Rules.AmberRX-left,Merged3Rules.AmberZ+Merged3Rules.AmberRZ-bottom),90,false);
             Physics.SyncTransforms();
             BuildRiver();
             BuildWoodland();
-            Patch("Blue ice - west",90,-83,6,3);
-            Patch("Blue ice - north",103,-68,7,3.5f);
-            Patch("Blue ice - south",113,-91,6,4);
+            float[] ice=Merged3Rules.IcePatches;
+            for(int i=0;i+3<ice.Length;i+=4)Patch("Blue ice "+(i/4+1),ice[i],ice[i+1],ice[i+2],ice[i+3]);
             Physics.SyncTransforms();
         }
         private void Start()
@@ -80,9 +98,10 @@ namespace Echoheart.World
         }
         private float Height(float x,float z)
         {
-            if(_data!=null)
+            TerrainData ground=_data!=null?_data:_bakedGround&&_terrain!=null?_terrain.terrainData:null;
+            if(ground!=null)
             {
-                Vector3 p=_terrain.transform.position,s=_data.size;
+                Vector3 p=_terrain.transform.position,s=ground.size;
                 if(x>=p.x&&x<=p.x+s.x&&z>=p.z&&z<=p.z+s.z)return _terrain.SampleHeight(new Vector3(x,0,z))+p.y;
             }
             return TryMainGround(x,z,out RaycastHit hit)?hit.point.y:0;
@@ -98,7 +117,9 @@ namespace Echoheart.World
                 if(frost)
                 {
                     float snow=Merged3Rules.Snow(wx,wz);
+                    if(_bakedGround)snow=Mathf.Max(snow,Merged3Rules.Smooth((wx-112f)/14f)*.85f);
                     colors[i]=Color.Lerp(new Color(.28f+grain,.46f+grain,.20f+grain),new Color(.83f+grain,.91f+grain,.95f+grain),snow);
+                    if(_bakedGround)colors[i]=FrostColor(colors[i],wx,wz,h,snow);
                 }
                 else
                 {
@@ -106,13 +127,38 @@ namespace Echoheart.World
                     var c=Color.Lerp(new Color(.27f+grain,.43f+grain,.19f),new Color(.51f+grain,.33f+grain,.12f),autumn);
                     float edge=Mathf.Clamp01(Mathf.Min(Mathf.Min(x,cells-x),Mathf.Min(z,cells-z))/5f);
                     c.a=autumn*.82f*edge*Mathf.Clamp01((27-h)/7f);
-                    if(new Vector2(wx+72,wz+84).sqrMagnitude<21*21)c.a=0;
+                    if(new Vector2(wx-Merged3Rules.SanctumX,wz-Merged3Rules.SanctumZ).sqrMagnitude<21*21)c.a=0;
                     colors[i]=c;
                 }
             }
             int t=0;for(int z=0;z<cells;z++)for(int x=0;x<cells;x++)
-            {int i=z*n+x;indices[t++]=i;indices[t++]=i+n;indices[t++]=i+1;indices[t++]=i+1;indices[t++]=i+n;indices[t++]=i+n+1;}
+            {int i=z*n+x;
+            if(frost&&Outside((vertices[i]+vertices[i+n+1])*.5f)){t+=6;continue;}
+            indices[t++]=i;indices[t++]=i+n;indices[t++]=i+1;indices[t++]=i+1;indices[t++]=i+n;indices[t++]=i+n+1;}
             Mesh(label,vertices,colors,indices);
+        }
+        // Merged4 ice area: icier toward the cave, blue-grey on steep faces, fading into the meadow.
+        private Color FrostColor(Color colour,float x,float z,float h,float snow)
+        {
+            float dx=x-Merged3Rules.FrostCoreX,dz=z-Merged3Rules.FrostCoreZ;
+            float core=1f-Merged3Rules.Smooth(((float)System.Math.Sqrt(dx*dx+dz*dz)-Merged3Rules.FrostCoreR)/30f);
+            float drift=Mathf.PerlinNoise(x*.09f+7f,z*.09f+3f);
+            colour=Color.Lerp(colour,new Color(.66f,.83f,.95f),core*Mathf.Clamp01(drift*1.5f-.15f)*snow);
+            float slope=Mathf.Max(Mathf.Abs(Height(x+.8f,z)-Height(x-.8f,z)),Mathf.Abs(Height(x,z+.8f)-Height(x,z-.8f)))/1.6f;
+            colour=Color.Lerp(colour,new Color(.52f,.65f,.78f),Mathf.Clamp01((slope-.55f)/.9f)*snow);
+            colour.a=x>=119f?1f:Mathf.Clamp01(Merged3Rules.Smooth(snow*1.35f));
+            return colour;
+        }
+        private bool Outside(Vector3 p)
+        {
+            if(_outline.Length<2)return false;
+            if(p.z<-120.5f)return true;
+            for(int i=0;i+1<_outline.Length;i++)
+            {
+                Vector2 a=_outline[i],b=_outline[i+1];
+                if(p.z<=a.y&&p.z>b.y)return p.x>Mathf.Lerp(a.x,b.x,(a.y-p.z)/(a.y-b.y))+.8f;
+            }
+            return false;
         }
         private void Mesh(string label,Vector3[] vertices,Color[] colors,int[] triangles)
         {
@@ -138,7 +184,7 @@ namespace Echoheart.World
         }
         private void BuildRiver()
         {
-            Vector2[] route={new Vector2(108,-55),new Vector2(98,-49),new Vector2(89,-43),new Vector2(80,-35),new Vector2(74,-25),new Vector2(67,-17)};
+            Vector2[] route=_river.Length>1?_river:new[]{new Vector2(108,-55),new Vector2(98,-49),new Vector2(89,-43),new Vector2(80,-35),new Vector2(74,-25),new Vector2(67,-17)};
             var vertices=new List<Vector3>();var colors=new List<Color>();var tri=new List<int>();
             for(int s=0;s<route.Length-1;s++)for(int k=0;k<8;k++)
             {
@@ -163,12 +209,20 @@ namespace Echoheart.World
                 if(!(col is BoxCollider)||col.bounds.size.y<50||col.bounds.size.x>8)continue;
                 Bounds b=col.bounds;col.enabled=false;
                 // Keep the old edge outside the new meadow/frost overlap.
-                Boundary(b,b.min.z,Mathf.Min(b.max.z,-137f));
-                Boundary(b,Mathf.Max(b.min.z,-15f),b.max.z);
+                Boundary(b,b.min.z,Mathf.Min(b.max.z,_outline.Length>1?-110f:-137f));
+                Boundary(b,Mathf.Max(b.min.z,_outline.Length>1?-9f:-15f),b.max.z);
             }
+            if(_outline.Length>1){for(int i=0;i+1<_outline.Length;i++)Rim(_outline[i],_outline[i+1]);return;}
             Boundary(new Bounds(new Vector3(183,30,-76),new Vector3(2,70,140)),-146,-6);
             Boundary(new Bounds(new Vector3(151,30,-6),new Vector3(64,70,2)),-7,-5);
             Boundary(new Bounds(new Vector3(127,30,-146),new Vector3(112,70,2)),-147,-145);
+        }
+        private void Rim(Vector2 a,Vector2 b)
+        {
+            var go=new GameObject("Merged4 ice rim boundary");go.layer=Layers.Environment;go.transform.SetParent(transform,false);
+            go.transform.position=new Vector3((a.x+b.x)*.5f,30f,(a.y+b.y)*.5f);
+            go.transform.rotation=Quaternion.LookRotation(new Vector3(b.x-a.x,0f,b.y-a.y));
+            go.AddComponent<BoxCollider>().size=new Vector3(2f,70f,Vector2.Distance(a,b)+1f);
         }
         private void Boundary(Bounds b,float from,float to)
         {
@@ -184,7 +238,7 @@ namespace Echoheart.World
         private void BuildWoodland()
         {
             Material bark=Solid("Warm cedar bark",new Color(.25f,.15f,.10f));
-            for(int i=0;i<32;i++)
+            for(int i=0;i<(_simpleCedars?32:0);i++)
             {
                 float x=62+i%8*7.6f,z=-51-(i/8)*17.5f+Mathf.Sin(i*2.3f)*4f;
                 // A broad central trail remains completely clear of tree colliders.
@@ -194,7 +248,7 @@ namespace Echoheart.World
                 Tree(new Vector3(x,Height(x,z),z),bark,Solid("Cedar canopy "+i,leaves),3.6f+(i%3)*.7f,true);
             }
             // Warm, mixed edge trees soften the grove's boundary with meadow and foothills.
-            for(int i=0;i<20;i++)
+            for(int i=0;i<(_amberEdgeTrees?20:0);i++)
             {
                 float a=i*Mathf.PI*2/20f,x=-70+Mathf.Cos(a)*43,z=-59+Mathf.Sin(a)*53;
                 if(new Vector2(x+72,z+84).sqrMagnitude<24*24||Height(x,z)>23)continue;
@@ -235,7 +289,7 @@ namespace Echoheart.World
         private void Update()
         {
             if(_motor==null||_player==null)return;
-            bool nearGround=_data!=null&&Mathf.Abs(_player.position.y-Height(_player.position.x,_player.position.z))<1.2f;
+            bool nearGround=Mathf.Abs(_player.position.y-Height(_player.position.x,_player.position.z))<1.2f;
             _motor.GroundTraction=Merged3Rules.Traction(nearGround&&IsSlippery(_player.position),_motor.IsGrounded);
         }
         private void OnDestroy()

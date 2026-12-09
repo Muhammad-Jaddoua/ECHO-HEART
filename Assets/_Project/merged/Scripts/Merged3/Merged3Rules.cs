@@ -5,23 +5,31 @@ namespace Echoheart.World
     /// <summary>Shared spatial rules for the biome, map, music and traction.</summary>
     public static class Merged3Rules
     {
+        // Layout a scene may move (Merged4Layout). These defaults are the Merged3 layout.
+        public static float AmberX,AmberZ,AmberRX,AmberRZ,SanctumX,SanctumZ;
+        public static float SnowStart,SnowWidth,FrostCoreX,FrostCoreZ,FrostCoreR;
+        public static float[] IcePatches; // x, z, half width, half depth per patch
+        static Merged3Rules() => ResetLayout();
+        public static void ResetLayout(){AmberX=-70f;AmberZ=-59f;AmberRX=53f;AmberRZ=65f;SanctumX=-72f;SanctumZ=-84f;
+            SnowStart=74f;SnowWidth=44f;FrostCoreX=130f;FrostCoreZ=-76f;FrostCoreR=0f;
+            IcePatches=new[]{90f,-83f,6f,3f,103f,-68f,7f,3.5f,113f,-91f,6f,4f};}
         public static bool InSecret(float x,float z) => x>280f && x<365f && z>-30f && z<100f;
         public static float Snow(float x,float z)
         {
-            float east=Smooth((x-74f)/44f);
+            float east=Smooth((x-SnowStart)/SnowWidth);
             float south=Smooth((-z-5f)/25f)*Smooth((z+146f)/18f);
             return east*south;
         }
         public static float Autumn(float x,float z)
         {
-            float dx=(x+70f)/53f,dz=(z+59f)/65f;
+            float dx=(x-AmberX)/AmberRX,dz=(z-AmberZ)/AmberRZ;
             return 1f-Smooth((float)Math.Sqrt(dx*dx+dz*dz));
         }
         public static int Region(float x,float y,float z)
         {
             if(InSecret(x,z))return 7;
             if(Snow(x,z)>.35f)return 5;
-            float cx=x+72f,cz=z+84f;
+            float cx=x-SanctumX,cz=z-SanctumZ;
             if(cx*cx+cz*cz<24f*24f)return 6;
             if(y>26f)return 4;
             float dx=(x-52f)/40f,dz=(z+3f)/43f;

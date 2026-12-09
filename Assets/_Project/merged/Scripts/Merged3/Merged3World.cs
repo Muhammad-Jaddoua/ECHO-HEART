@@ -35,6 +35,13 @@ namespace Echoheart.World
         private NavMeshDataInstance _navigationInstance;
         private bool _completed, _portalEntered;
         private int _bonusGiven;
+        // Boss retry (game-design.md): restart where the fight began, holding the power chosen for it.
+        private readonly Vector3[] _entry = new Vector3[4];
+        private readonly Quaternion[] _entryFacing = new Quaternion[4];
+        private readonly AbilityDefinition[] _entryPower = new AbilityDefinition[4];
+        private readonly bool[] _entered = new bool[4];
+        private int _stoppedAt = -1, _fighting = -1;
+        private bool _retried;
 
         public static readonly string[] BossNames = { "Stone Knight", "Cinder Colossus", "Frost Warden", "Celestial Sentinel" };
         public static readonly string[] AreaNames = { "Elderwood Arena", "Spring Grotto", "Frostveil Cave", "Celestial Clearing" };
@@ -76,7 +83,7 @@ namespace Echoheart.World
             _flow.SetCompletionGate(() => _progress.Complete);
             BuildCelestialNavigation();
             for (int i = 0; i < 3; i++) _bosses[i] = _sideBosses[i];
-            _bosses[3] = Instantiate(_celestialPrefab, new Vector3(-79f, 3.2f, -84f), Quaternion.Euler(0, 90, 0));
+            _bosses[3] = Instantiate(_celestialPrefab, new Vector3(Merged3Rules.SanctumX - 7f, 3.2f, Merged3Rules.SanctumZ), Quaternion.Euler(0, 90, 0));
             _bosses[3].name = "Celestial Sentinel";
             for (int i = 0; i < _bosses.Length; i++)
             {
@@ -87,6 +94,8 @@ namespace Echoheart.World
                 _bosses[i].Defeated += _defeated[i];
                 if (_bosses[i].IsMainBoss) Debug.LogError("Merged3 bosses must use the scene-local side-boss contract.", _bosses[i]);
             }
+            var feedback = FindFirstObjectByType<WorldFeedbackV15>();
+            if (feedback != null) foreach (var boss in _bosses) feedback.PresentBoss(boss);
             Physics.SyncTransforms();
             RefreshPortal();
         }
@@ -103,7 +112,7 @@ namespace Echoheart.World
             NavMeshBuilder.CollectSources(_sanctumRoot, Layers.EnvironmentMask, NavMeshCollectGeometry.PhysicsColliders,
                 0, new List<NavMeshBuildMarkup>(), sources);
             _navigation = NavMeshBuilder.BuildNavMeshData(settings, sources,
-                new Bounds(new Vector3(-72, 6, -84), new Vector3(36, 14, 36)), Vector3.zero, Quaternion.identity);
+                new Bounds(new Vector3(Merged3Rules.SanctumX, 6, Merged3Rules.SanctumZ), new Vector3(36, 14, 36)), Vector3.zero, Quaternion.identity);
             if (_navigation != null) _navigationInstance = NavMesh.AddNavMeshData(_navigation);
             if (!_navigationInstance.valid) Debug.LogError("Merged3: Celestial navigation could not be built.", this);
         }
@@ -132,7 +141,17 @@ namespace Echoheart.World
             if (_flow == null || _flow.State != GameState.Playing || _flow.Player.Player == null) return;
             if (PortalReady && _portalSwirl != null) _portalSwirl.Rotate(0, 0, 90f * Time.deltaTime, Space.Self);
             Vector3 player = _flow.Player.Player.position;
-            Vector2 centre = new Vector2(player.x + 72f, player.z + 84f);
+            int fighting = ActiveBoss;
+            if (fighting >= 0 && !_entered[fighting])
+            {
+                _entered[fighting] = true;
+                _entry[fighting] = player;
+                _entryFacing[fighting] = _flow.Player.Player.rotation;
+            }
+            // Walking away and coming back with another power makes that the one to restore.
+            if (fighting >= 0 && fighting != _fighting) _entryPower[fighting] = _flow.Player.CurrentAbility;
+            _fighting = fighting;
+            Vector2 centre = new Vector2(player.x - Merged3Rules.SanctumX, player.z - Merged3Rules.SanctumZ);
             if (!_progress.Claimed(3) && centre.sqrMagnitude < 11f * 11f && Mathf.Abs(player.y - 3f) < 6f && _bosses[3] != null)
             {
                 _bosses[3].BeginEncounter();
@@ -148,12 +167,27 @@ namespace Echoheart.World
         {
             if (state == GameState.Dead || state == GameState.Title || state == GameState.Complete)
                 if (_fightWall != null) _fightWall.SetActive(false);
+            if (state == GameState.Dead || state == GameState.Paused) _stoppedAt = ActiveBoss;
+            if (state != GameState.Playing) return;
+            // The flow has already moved the player to the island start, so this runs after it.
+            if (_retried && _stoppedAt >= 0 && _entered[_stoppedAt])
+            {
+                _flow.Player.ApplyAbility(_entryPower[_stoppedAt]);
+                _flow.Player.Teleport(_entry[_stoppedAt], _entryFacing[_stoppedAt]);
+            }
+            if (_retried) _fighting = _stoppedAt;
+            _retried = false;
+            _stoppedAt = -1;
         }
 
         public void ResetFor(RetryScope scope)
         {
             if (_fightWall != null) _fightWall.SetActive(false);
-            if (scope != RetryScope.NewGame) return;
+            if (scope != RetryScope.NewGame) { _retried = true; return; }
+            _retried = false;
+            _stoppedAt = -1;
+            Array.Clear(_entered, 0, _entered.Length);
+            _fighting = -1;
             if (_flow != null && _flow.Player.Health != null && _bonusGiven > 0)
                 _flow.Player.Health.SetBonusMax(Mathf.Max(0, _flow.Player.Health.BonusMax - _bonusGiven));
             _bonusGiven = 0;

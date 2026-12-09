@@ -133,7 +133,7 @@ namespace Echoheart.UI
             _zone.text=places[area]+(Merged3Biome.IsSlippery(p)&&area==5?"  ·  SLIPPERY ICE":"");
             _mapTitle.text=_world.InSecret?"GROTTO · LOCAL MAP":"THE ISLAND";
             _mapHint.text=_world.InSecret?"M  CLOSE     LOCAL CHART · SURFACE MAP RETURNS WHEN YOU LEAVE":"M  CLOSE     GREEN WOODLAND · AMBER GROVE · BLUE WATER · WHITE SNOW · ◆ GUARDIANS";
-            _objective.text=_world.PortalReady?"The Heart is whole. Enter the lake portal.":active>=0?"Weakness: "+Merged3World.Weaknesses[active]:"Choose any guardian · "+_world.Pieces+" / 4 echoes";
+            _objective.text=_world.HasGate&&_world.PortalOpen?"The portal is open. Step through.":_world.PortalReady?(_world.HasGate?"Set the echoes into the gate on the lake.":"The Heart is whole. Enter the lake portal."):active>=0?"Weakness: "+Merged3World.Weaknesses[active]:"Choose any guardian · "+_world.Pieces+" / 4 echoes";
         }
         private void Expand(bool expanded)
         {

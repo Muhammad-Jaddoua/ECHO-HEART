@@ -29,7 +29,7 @@ namespace Echoheart.World
         private Transform _body, _follow;
         private Vector3 _from;
         private float _age, _spin = 35f;
-        private bool _dropping;
+        private bool _dropping, _resting;
 
         /// <summary>Stands an echo at a point, about one unit tall at scale one.</summary>
         public static Merged4Echo Build(int index, Vector3 position, bool alive, Transform parent = null)
@@ -56,6 +56,17 @@ namespace Echoheart.World
             echo.transform.localScale = Vector3.zero;
         }
 
+        /// <summary>Holds the echo still, facing out, as when it is seated in the lake gate.</summary>
+        public void Rest()
+        {
+            _resting = true;
+            _spin = 0f;
+            _body.localRotation = Quaternion.identity;
+            _body.localPosition = Vector3.zero;
+            var light = GetComponentInChildren<Light>();
+            if (light != null) { light.intensity = 0.9f; light.range = 4f; }
+        }
+
         private static BossElementEffects Materials()
         {
             foreach (var look in FindObjectsByType<BossElementEffects>(FindObjectsInactive.Include, FindObjectsSortMode.None))
@@ -66,7 +77,7 @@ namespace Echoheart.World
         private void Update()
         {
             _body.Rotate(0f, _spin * Time.deltaTime, 0f, Space.Self);
-            _body.localPosition = Vector3.up * (Mathf.Sin(Time.time * 1.7f) * 0.05f);
+            if (!_resting) _body.localPosition = Vector3.up * (Mathf.Sin(Time.time * 1.7f) * 0.05f);
             for (int i = 0; i < _rings.Count; i++) _rings[i].Rotate(0f, (i % 2 == 0 ? 70f : -52f) * Time.deltaTime, 0f, Space.Self);
             for (int i = 0; i < _orbiters.Count; i++)
             {

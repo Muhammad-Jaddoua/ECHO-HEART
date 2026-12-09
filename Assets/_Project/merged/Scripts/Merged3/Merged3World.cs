@@ -56,6 +56,17 @@ namespace Echoheart.World
         public bool Placed(int index) => _placed != null && _placed(index);
         private Func<int, bool> _placed;
         public void SetPlacedSource(Func<int, bool> placed) => _placed = placed;
+        private Func<bool> _gateOpen;
+        /// <summary>A scene with a lake gate ends only through it, once it has opened.</summary>
+        public void SetGate(Func<bool> open) { _gateOpen = open; RefreshPortal(); }
+        public bool HasGate => _gateOpen != null;
+        public bool PortalOpen => PortalReady && (_gateOpen == null || _gateOpen());
+        public void GateOpened() => RefreshPortal();
+        public bool EnterPortal()
+        {
+            if (!_portalEntered && PortalOpen) _portalEntered = _flow.CompleteFromHeart();
+            return _portalEntered;
+        }
         public Health BossHealth(int index) => index >= 0 && index < _health.Length ? _health[index] : null;
         public Vector3 MapPosition(int index) => _bosses[index] != null ? _bosses[index].transform.position : Vector3.zero;
         public Vector3 PlayerMapPosition => _flow.Player.Player.position;
@@ -84,7 +95,7 @@ namespace Echoheart.World
                 return;
             }
             if (_fightWall != null) _fightWall.SetActive(false);
-            _flow.SetCompletionGate(() => _progress.Complete);
+            _flow.SetCompletionGate(() => PortalOpen);
             BuildCelestialNavigation();
             for (int i = 0; i < 3; i++) _bosses[i] = _sideBosses[i];
             _bosses[3] = Instantiate(_celestialPrefab, new Vector3(Merged3Rules.SanctumX - 7f, 3.2f, Merged3Rules.SanctumZ), Quaternion.Euler(0, 90, 0));
@@ -130,13 +141,15 @@ namespace Echoheart.World
             if (_toast != null)
                 _toast.Show(new ToastNoticeV110("merged2:boss:" + index, ToastKindV110.Objective,
                     BossNames[index].ToUpperInvariant() + " DEFEATED",
-                    "+1 maximum health. Echo Heart: " + Pieces + " / 4." + (PortalReady ? " Return to the lake portal." : " Choose any remaining guardian.")));
+                    "+1 maximum health. Echo Heart: " + Pieces + " / 4." + (PortalReady ? " Take the echoes to the lake gate." : " Choose any remaining guardian.")));
             if (index == 3 && _fightWall != null) _fightWall.SetActive(false);
             if (PortalReady && !_completed)
             {
                 _completed = true;
                 // The original flow remains the only owner of the completion transaction.
                 GameEvents.RaiseBossDefeated();
+                // That raises the single-boss notice about the old floating heart; the gate has its own prompts.
+                if (HasGate && _toast != null) _toast.Dismiss("boss:defeated");
             }
             RefreshPortal();
         }
@@ -164,7 +177,7 @@ namespace Echoheart.World
             }
             // Three-dimensional arrival check avoids completing from above/below the island.
             Vector3 toLake = player - Lake;
-            if (!_portalEntered && PortalReady && new Vector2(toLake.x, toLake.z).sqrMagnitude < 1.8f * 1.8f && Mathf.Abs(toLake.y) < 3f)
+            if (!HasGate && !_portalEntered && PortalReady && new Vector2(toLake.x, toLake.z).sqrMagnitude < 1.8f * 1.8f && Mathf.Abs(toLake.y) < 3f)
                 _portalEntered = _flow.CompleteFromHeart();
         }
 
@@ -203,8 +216,8 @@ namespace Echoheart.World
 
         private void RefreshPortal()
         {
-            if (_portalDormant != null) _portalDormant.SetActive(!PortalReady);
-            if (_portalAwake != null) _portalAwake.SetActive(PortalReady);
+            if (_portalDormant != null) _portalDormant.SetActive(!PortalOpen);
+            if (_portalAwake != null) _portalAwake.SetActive(PortalOpen);
         }
 
         private void OnDestroy()

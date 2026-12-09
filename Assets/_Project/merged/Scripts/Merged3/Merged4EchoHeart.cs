@@ -60,14 +60,25 @@ namespace Echoheart.UI
                 float since = Time.unscaledTime - _changed[i];
                 float pop = !reduceMotion && since < 0.6f ? Mathf.Sin(since / 0.6f * Mathf.PI) * 0.22f : 0f;
                 bool alive = _state[i] == Piece.Restored;
-                float beat = alive && !reduceMotion ? Mathf.Sin(Time.unscaledTime * 3.2f + i) * 0.5f + 0.5f : 0.5f;
-                _art[i].rectTransform.localScale = Vector3.one * (1f + pop + (alive ? beat * 0.035f : 0f));
+                float beat = alive && !reduceMotion ? Beat(i < 2, Time.unscaledTime) : 0f;
+                _art[i].rectTransform.localScale = Vector3.one * (1f + pop + beat * (i < 2 ? 0.09f : 0.12f));
                 if (!alive) continue;
                 Color tint = Merged3Minimap.BossColor(i);
-                tint.a = 0.55f + beat * 0.45f;
+                tint.a = 0.4f + beat * 0.6f;
                 _glow[i].color = tint;
-                _glow[i].rectTransform.localScale = Vector3.one * (1.02f + beat * 0.08f);
+                _glow[i].rectTransform.localScale = Vector3.one * (1.02f + beat * 0.16f);
             }
+        }
+
+        // A real heartbeat: both upper chambers (atria) squeeze together, a moment later both lower ones
+        // (ventricles) squeeze together and harder, then everything rests. "lub-dub ... lub-dub".
+        private const float CycleSeconds = 1.15f;
+
+        private static float Beat(bool atrium, float time)
+        {
+            float into = Mathf.Repeat(time, CycleSeconds) - (atrium ? 0f : 0.24f);
+            float length = atrium ? 0.18f : 0.28f;
+            return into >= 0f && into < length ? Mathf.Sin(into / length * Mathf.PI) : 0f;
         }
 
         private void Paint(int i)

@@ -124,6 +124,7 @@ namespace Echoheart.World
         private void Claim(int index)
         {
             if (!_progress.TryClaim(index)) return;
+            if (_bosses[index] != null) Merged4Echo.Drop(index, _bosses[index].transform, _flow.Player.Player);
             Health player = _flow.Player.Health;
             if (player != null) { player.SetBonusMax(player.BonusMax + 1); _bonusGiven++; }
             if (_toast != null)

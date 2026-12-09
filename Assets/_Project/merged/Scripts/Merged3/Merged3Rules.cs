@@ -1,5 +1,4 @@
 using System;
-using Vector2 = UnityEngine.Vector2;
 
 namespace Echoheart.World
 {
@@ -11,7 +10,7 @@ namespace Echoheart.World
         public static float SnowStart,SnowWidth,FrostCoreX,FrostCoreZ,FrostCoreR;
         public static float[] IcePatches; // x, z, half width, half depth per patch
         public static float[] MapRiver; // x, z pairs of the ice stream drawn on the minimap
-        public static Vector2[] MapRim; // curved east edge of the ice area, north to south
+        public static float[] MapRim; // x, z pairs of the ice area's curved east edge, north to south
         static Merged3Rules() => ResetLayout();
         public static void ResetLayout(){AmberX=-70f;AmberZ=-59f;AmberRX=53f;AmberRZ=65f;SanctumX=-72f;SanctumZ=-84f;
             SnowStart=74f;SnowWidth=44f;FrostCoreX=130f;FrostCoreZ=-76f;FrostCoreR=0f;
@@ -20,11 +19,11 @@ namespace Echoheart.World
             MapRiver=new[]{108f,-55f,98f,-49f,89f,-43f,80f,-35f,74f,-25f,67f,-17f};}
         public static bool OutsideRim(float x,float z)
         {
-            if(MapRim==null||MapRim.Length<2||x<=MapRim[0].x)return false;
-            for(int i=0;i+1<MapRim.Length;i++)
+            if(MapRim==null||MapRim.Length<4||x<=MapRim[0])return false;
+            for(int i=0;i+3<MapRim.Length;i+=2)
             {
-                Vector2 a=MapRim[i],b=MapRim[i+1];
-                if(z<=a.y&&z>=b.y)return x>UnityEngine.Mathf.Lerp(a.x,b.x,(a.y-z)/(a.y-b.y));
+                float ax=MapRim[i],az=MapRim[i+1],bx=MapRim[i+2],bz=MapRim[i+3];
+                if(z<=az&&z>=bz)return x>ax+(bx-ax)*((az-z)/(az-bz));
             }
             return true;
         }
@@ -53,6 +52,27 @@ namespace Echoheart.World
             if(z>32f)return 3;
             return 0;
         }
+        /// <summary>
+        /// How much of each area's music (0..7, same order as Region) belongs at a point. It follows the same
+        /// gradients as the scenery, so the sound changes as gradually as the look. The weights add up to one.
+        /// </summary>
+        public static void RegionWeights(float x,float y,float z,float[] into)
+        {
+            Array.Clear(into,0,into.Length);
+            float rest=1f;
+            Take(into,ref rest,7,InSecret(x,z)?1f:0f);
+            float cx=x-SanctumX,cz=z-SanctumZ;
+            Take(into,ref rest,6,1f-Smooth(((float)Math.Sqrt(cx*cx+cz*cz)-16f)/22f));
+            Take(into,ref rest,5,Smooth(Snow(x,z)/.75f));
+            Take(into,ref rest,4,Smooth((y-18f)/16f));
+            Take(into,ref rest,1,Smooth(Autumn(x,z)*1.8f));
+            float dx=(x-52f)/40f,dz=(z+3f)/43f;
+            Take(into,ref rest,2,1f-Smooth(((float)Math.Sqrt(dx*dx+dz*dz)-.65f)/.7f));
+            Take(into,ref rest,3,Smooth((z-14f)/36f));
+            into[0]+=rest;
+        }
+        private static void Take(float[] into,ref float rest,int track,float share)
+        {float taken=rest*share;into[track]+=taken;rest-=taken;}
         public static float Smooth(float t) {t=Math.Max(0f,Math.Min(1f,t));return t*t*(3f-2f*t);}
         public static int HeartRows(int maximum) => Math.Max(1,(Math.Max(0,maximum)+9)/10);
         public static float Traction(bool onIce,bool grounded) => onIce&&grounded?.12f:1f;
@@ -67,6 +87,19 @@ namespace Echoheart.World
         public int Track { get; private set; }
         public Merged3MusicMix() {_weights[0]=1f;}
         public float Weight(int i)=>_weights[i];
+        /// <summary>Eases toward a blend of several tracks (weights add up to one), for walking between areas.</summary>
+        public void StepBlend(float[] wanted,float dt,float fadeSeconds)
+        {
+            if(wanted==null||dt<=0||float.IsNaN(dt)||float.IsInfinity(dt))return;
+            float keep=(float)Math.Exp(-dt/Math.Max(.1f,fadeSeconds/3f));
+            int loudest=0;
+            for(int i=0;i<12;i++)
+            {
+                _weights[i]=_weights[i]*keep+(i<wanted.Length?wanted[i]:0f)*(1f-keep);
+                if(_weights[i]>_weights[loudest])loudest=i;
+            }
+            Track=_candidate=loudest;_held=0;
+        }
         public void Step(int requested,float dt,float fadeSeconds,bool urgent)
         {
             if(requested<0||requested>=12||dt<=0||float.IsNaN(dt)||float.IsInfinity(dt))return;

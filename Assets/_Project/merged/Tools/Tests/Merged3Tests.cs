@@ -38,6 +38,24 @@ internal static class Merged3Tests
         int track=mix.Track;mix.Step(3,float.NaN,3,true);Check(mix.Track==track,"Invalid timing changed music.");
         for(int i=0;i<1200;i++)mix.Step(0,.016f,3,true);
         Check(mix.Weight(0)>.999f,"Battle music did not return to exploration.");
+        // Walking from the meadow into the snow and the amber grove must never jump between tracks.
+        var areas=new float[8];var before=new float[8];
+        foreach(var walk in new[]{((0f,-76f),(130f,-76f)),((10f,-40f),(-72f,-84f)),((0f,0f),(0f,70f)),((0f,0f),(52f,0f))})
+        {
+            Merged3Rules.RegionWeights(walk.Item1.Item1,3,walk.Item1.Item2,before);
+            for(int step=1;step<=400;step++)
+            {
+                float t=step/400f;
+                Merged3Rules.RegionWeights(walk.Item1.Item1+(walk.Item2.Item1-walk.Item1.Item1)*t,3,walk.Item1.Item2+(walk.Item2.Item2-walk.Item1.Item2)*t,areas);
+                float total=0;
+                for(int i=0;i<8;i++){total+=areas[i];Check(areas[i]>=-.0001f&&areas[i]<=1.0001f,"Area weight out of bounds.");Check(Math.Abs(areas[i]-before[i])<.08f,"Area music jumps while walking.");before[i]=areas[i];}
+                Check(Math.Abs(total-1)<.001f,"Area weights must add up to one.");
+            }
+        }
+        var blend=new Merged3MusicMix();
+        Merged3Rules.RegionWeights(130,8,-76,areas);
+        for(int i=0;i<600;i++)blend.StepBlend(areas,.016f,3);
+        Check(blend.Track==5&&blend.Weight(5)>.99f,"Blend did not settle on the frost track.");
         Console.WriteLine("PASS: "+_checks+" Merged3 assertions: biome/context/heart layout/traction and rapid audio retargeting.");
     }
 }

@@ -42,7 +42,12 @@ namespace Echoheart.World
         {
             if(_terrain==null||_blend==null||_solidTemplate==null){Debug.LogError("Merged3 biome references are missing.",this);enabled=false;return;}
             OpenMeadowBoundary();
-            if(_outline.Length>1)Merged3Rules.MapRim=_outline;
+            if(_outline.Length>1)
+            {
+                var rim=new float[_outline.Length*2];
+                for(int i=0;i<_outline.Length;i++){rim[i*2]=_outline[i].x;rim[i*2+1]=_outline[i].y;}
+                Merged3Rules.MapRim=rim;
+            }
             _motor=_player!=null?_player.GetComponent<PlayerMotor>():null;
             _original=_terrain.terrainData;_collider=_terrain.GetComponent<TerrainCollider>();
             _drawOriginal=_terrain.drawHeightmap;

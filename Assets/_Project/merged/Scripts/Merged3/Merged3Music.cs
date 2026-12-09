@@ -14,7 +14,7 @@ namespace Echoheart.Audio
         [SerializeField] private AudioClip[] _tracks;
         private readonly AudioSource[] _sources=new AudioSource[12];
         private readonly Merged3MusicMix _mix=new Merged3MusicMix();
-        private int _previousBoss=-1;
+        private readonly float[] _areas=new float[8];
         private float _duck=1f,_battle;
         private AtmosphereAmbience _ambience;
         private void Awake()
@@ -34,12 +34,19 @@ namespace Echoheart.Audio
             if(_world==null||_world.Flow.Player.Player==null)return;
             var state=_world.Flow.State;Vector3 p=_world.Flow.Player.Player.position;
             int boss=state==GameState.Playing?_world.ActiveBoss:-1;
-            int region=state==GameState.Title||state==GameState.Complete?0:Merged3Rules.Region(p.x,p.y,p.z);
-            // Pausing holds the battle selection; death/retry and leaving a fight release it.
-            int target=state==GameState.Paused?_mix.Track:boss>=0?8+boss:region;
             float fade=Merged3Options.Current!=null?Merged3Options.Current.FadeSeconds:3f;
-            _mix.Step(target,Time.unscaledDeltaTime,fade,boss>=0||_previousBoss!=boss);
-            _previousBoss=boss;
+            // Pausing holds the mix as it is; death/retry and leaving a fight release the battle track.
+            if(state!=GameState.Paused)
+            {
+                if(boss>=0)_mix.Step(8+boss,Time.unscaledDeltaTime,fade,true);
+                else if(state==GameState.Title||state==GameState.Complete)_mix.Step(0,Time.unscaledDeltaTime,fade,true);
+                else
+                {
+                    // Between areas both tracks play, each as loud as that area is present.
+                    Merged3Rules.RegionWeights(p.x,p.y,p.z,_areas);
+                    _mix.StepBlend(_areas,Time.unscaledDeltaTime,fade);
+                }
+            }
             float duck=state==GameState.Paused?.25f:state==GameState.Dead?.18f:state==GameState.Complete?.6f:1f;
             _duck=Mathf.MoveTowards(_duck,duck,Time.unscaledDeltaTime*2f);
             // During a fight the battle track has to stay in front of the area loops.

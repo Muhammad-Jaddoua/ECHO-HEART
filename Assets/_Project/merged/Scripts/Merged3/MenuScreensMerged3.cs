@@ -157,7 +157,8 @@ namespace Echoheart.UI
             _devFps=Toggle(t,"Show frame rate",-444,()=>{Merged5Dev.Current?.ToggleFps();RefreshSettings();});
             _ui.Button(t,"Teleport now",304,-508,360,()=>{var d=Merged5Dev.Current;if(d==null)return;bool ok=d.TeleportNow();RefreshSettings();SettingsStatus.text=ok?"Teleported to "+d.SpotName+". Resume to play there.":"Start the game first.";},false,52);
             _ui.Button(t,"Heal to full",686,-508,360,()=>{Merged5Dev.Current?.HealFull();RefreshSettings();SettingsStatus.text="Health restored.";},false,52);
-            _ui.Button(t,"Defeat guardians, open portal",304,-568,742,()=>{var d=Merged5Dev.Current;if(d==null)return;d.OpenPortal();RefreshSettings();SettingsStatus.text="Guardians defeated. Resume the game to watch the echoes reach the gate.";},false,52);
+            _ui.Button(t,"Collect all relics",304,-568,360,()=>{var d=Merged5Dev.Current;if(d==null)return;int n=d.CollectAllRelics();RefreshSettings();SettingsStatus.text=n>0?n+" relics collected. All relics found.":"Every relic is already collected.";},false,52);
+            _ui.Button(t,"Beat bosses, open portal",686,-568,360,()=>{var d=Merged5Dev.Current;if(d==null)return;d.OpenPortal();RefreshSettings();SettingsStatus.text="Guardians defeated. Resume the game to watch the echoes reach the gate.";},false,52);
             _tabButtons[4].gameObject.SetActive(false);_tabs[4].gameObject.SetActive(false);_tabMarks[4].gameObject.SetActive(false);
         }
         private void RefreshDeveloper()

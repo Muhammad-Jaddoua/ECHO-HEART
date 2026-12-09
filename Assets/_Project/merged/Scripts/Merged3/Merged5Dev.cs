@@ -131,6 +131,23 @@ namespace Echoheart.UI
 
         public void ToggleFps() => ShowFps = !ShowFps;
 
+        /// <summary>Collects every relic still out there (sealed and chest ones too). Returns how many were added.</summary>
+        public int CollectAllRelics()
+        {
+            RelicCounterV13 counter = _flow != null ? _flow.Relics : null;
+            if (counter == null || counter.Relics == null) return 0;
+            int added = 0;
+            foreach (HiddenRelicV12 relic in counter.Relics)
+            {
+                if (relic == null || relic.Collected) continue;
+                relic.Collect();
+                added++;
+            }
+            // Publish now rather than on the counter's next poll, so the HUD and the all-relics reward react at once.
+            counter.Refresh(true);
+            return added;
+        }
+
         // ---------------- places ----------------
 
         public string SpotName => SpotNames[_spot];

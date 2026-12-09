@@ -70,7 +70,7 @@ The Quit button is hidden on the web.
 ### Developer mode
 
 *Settings → Adventure → Developer mode* (off at every start) adds a *Developer* tab: show any mood, take any power,
-teleport to an area, take no damage, show the frame rate, heal, and defeat the guardians and open the lake portal.
+teleport to an area, take no damage, show the frame rate, heal, collect every relic, and defeat the guardians and open the lake portal.
 Turning it off puts everything back.
 
 ## Jehad world, UI and audio checkpoint

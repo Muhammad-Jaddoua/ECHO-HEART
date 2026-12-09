@@ -32,7 +32,14 @@ namespace Echoheart.World
 
         private void OnTriggerEnter(Collider other)
         {
-            if (_collected || other.gameObject.layer != Layers.Player) return;
+            if (other.gameObject.layer != Layers.Player) return;
+            Collect();
+        }
+
+        /// <summary>Collects it exactly as touching it would (also used by the developer shortcut). Once per run.</summary>
+        public void Collect()
+        {
+            if (_collected) return;
             _collected = true;
             _onDiscovered.Invoke();
             gameObject.SetActive(false);

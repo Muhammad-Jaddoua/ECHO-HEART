@@ -47976,6 +47976,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8666806056699729116, guid: 2a3a7bb39265aa84a84ddd21bacd63e1, type: 3}
+      propertyPath: _mood
+      value: 
+      objectReference: {fileID: 11400000, guid: dbb7c722c5cea9f489a186514157c533, type: 2}
+    - target: {fileID: 8666806056699729116, guid: 2a3a7bb39265aa84a84ddd21bacd63e1, type: 3}
       propertyPath: _blend
       value: 12
       objectReference: {fileID: 0}

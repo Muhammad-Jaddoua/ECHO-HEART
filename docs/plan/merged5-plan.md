@@ -40,7 +40,7 @@ Presentation: Wed 9 Dec 2026, 12:30. Order is by importance; **the last two grou
 
 | # | Change | How |
 |---|---|---|
-| D1 | Celestial mood fades in across the whole woodland | Chosen: wide zone over the woodland, fully on near the boss. Fade width stays 12 m as in V6; only the box grows. |
+| D1 | Whole amber forest uses the Celestial mood | Changed from the earlier idea of a wider fade: the forest zone now simply uses `Mood_Celestial`, so there is no amber mood. Zone box and 12 m fade stay as they were. Undo by setting the zone back to `Mood_Amber`. |
 
 ## Group E: boss combat (about 70 min)
 

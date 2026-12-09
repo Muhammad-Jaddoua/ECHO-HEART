@@ -6,7 +6,7 @@ namespace Echoheart.Player
 {
     /// <summary>
     /// Picks the hero's animation from gameplay state. Reads only: gameplay timing never depends on it.
-    /// Roll and swim are called by their mechanics through <see cref="PlayRoll"/> and <see cref="SetSwimming"/>.
+    /// Roll follows the motor; swimming is set through <see cref="SetSwimming"/>.
     /// </summary>
     public class PlayerVisual : MonoBehaviour
     {
@@ -31,7 +31,7 @@ namespace Echoheart.Player
         private string _arms, _oneShot;
         private float _armsWeight;
         private float _lockedUntil, _oneShotUntil;
-        private bool _swimming;
+        private bool _swimming, _rolling;
         private Quaternion _modelRest;
 
         private void Awake() => _modelRest = _model.localRotation;
@@ -73,6 +73,9 @@ namespace Echoheart.Player
                 SetArms(0f);
                 return;
             }
+
+            if (_motor.IsRolling && !_rolling) PlayRoll(_motor.RollSeconds);
+            _rolling = _motor.IsRolling;
 
             if (Time.time < _lockedUntil)
             {

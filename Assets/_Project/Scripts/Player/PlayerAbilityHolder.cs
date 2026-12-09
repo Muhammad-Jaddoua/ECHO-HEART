@@ -58,7 +58,7 @@ namespace Echoheart.Player
         private void Update()
         {
             bool canAttack = Current != null && (_health == null || !_health.IsDead)
-                && (_inhale == null || !_inhale.IsInhaling);
+                && (_inhale == null || !_inhale.IsInhaling) && !_motor.IsRolling;
             bool held = canAttack && Current.Type == AbilityType.Fire;
             IsFlaming = held && _input.AttackHeld;
             if (!canAttack || !(held ? IsFlaming : _input.AttackPressed)) return;

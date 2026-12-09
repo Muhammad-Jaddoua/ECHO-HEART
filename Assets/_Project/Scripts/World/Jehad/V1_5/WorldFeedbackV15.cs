@@ -24,6 +24,8 @@ namespace Echoheart.World
         private readonly HashSet<Health> _bound = new HashSet<Health>();
         private bool[] _collected;
         private CharacterController _controller;
+        private Echoheart.Player.PlayerMotor _motor;
+        private bool _rolling;
         private PlayerAbilityHolder _holder;
         private PlayerInhale _inhale;
         private Vector3 _lastPlayer;
@@ -116,6 +118,14 @@ namespace Echoheart.World
                 Vector3 position = _flow.Player.Player.position;
                 float distance = new Vector2(position.x - _lastPlayer.x, position.z - _lastPlayer.z).magnitude;
                 bool grounded = _controller != null && _controller.isGrounded;
+                if (_motor == null && _controller != null) _motor = _controller.GetComponent<Echoheart.Player.PlayerMotor>();
+                bool rolling = _motor != null && _motor.IsRolling;
+                if (Playing && rolling && !_rolling)
+                {
+                    _audio.PlayWorld(WorldCueV15.Roll, position);
+                    _particles.Burst(WorldBurstV15.Dust, position - Vector3.up * 0.2f);
+                }
+                _rolling = rolling;
                 if (Playing && !_refresh && Time.time >= _movementAfter && distance < 8f)
                 {
                     if (!ExternalAirborneCues)

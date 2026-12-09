@@ -47,7 +47,7 @@ namespace Echoheart.UI
             _zone=ui.Label(_objectivePanel,"THE ISLAND AWAITS",18,-10,554,20,12,UiFactoryMerged3.Mint,true,TextAnchor.MiddleCenter);
             _objective=ui.Label(_objectivePanel,"Choose your own path.",18,-34,554,31,19,UiFactoryMerged3.Cream,true,TextAnchor.MiddleCenter);
             _hints=ui.Rect("Control hints",_root,0,5,760,18,new Vector2(.5f,0));
-            ui.Label(_hints,"RMB  INHALE     LMB  POWER     SHIFT  RUN     SPACE  JUMP     E  INTERACT     M  MAP     ESC  PAUSE",0,0,760,18,11,UiFactoryMerged3.Muted,false,TextAnchor.MiddleCenter);
+            ui.Label(_hints,"RMB  INHALE     LMB  POWER     SHIFT  RUN     CTRL  ROLL     SPACE  JUMP     E  INTERACT     M  MAP     ESC  PAUSE",0,0,760,18,11,UiFactoryMerged3.Muted,false,TextAnchor.MiddleCenter);
             _boss=ui.Panel("Guardian encounter",_root,0,-24,560,76,UiFactoryMerged3.Forest,new Vector2(.5f,1));
             _bossName=ui.Label(_boss,"",18,-12,390,25,17,UiFactoryMerged3.Cream,true);
             _bossText=ui.Label(_boss,"",410,-14,132,24,14,UiFactoryMerged3.Muted,false,TextAnchor.UpperRight);
@@ -89,7 +89,8 @@ namespace Echoheart.UI
         {
             _hearts.Tick(values.ReduceMotion);
             if(_world==null){_world=Object.FindFirstObjectByType<Merged3World>();if(_world!=null)_map.Bind(_world);}
-            if(_flow.State==GameState.Playing&&Keyboard.current!=null&&Keyboard.current.mKey.wasPressedThisFrame)Expand(!_expanded);
+            bool map=(Keyboard.current!=null&&Keyboard.current.mKey.wasPressedThisFrame)||(Gamepad.current!=null&&Gamepad.current.selectButton.wasPressedThisFrame);
+            if(_flow.State==GameState.Playing&&map)Expand(!_expanded);
             float mapScale=Merged3Options.Current!=null?Merged3Options.Current.MapScale:1;
             if(!Mathf.Approximately(mapScale,_mapScale))Apply(values);
             if(_world==null||Time.unscaledTime<_nextLabels)return;_nextLabels=Time.unscaledTime+.1f;

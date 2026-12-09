@@ -47,7 +47,9 @@ namespace Echoheart.World
             if (_revealAfterLid && Opened && _animation >= ChestRevealPolicyV120.ClearAt && _rewardTrigger != null && !_rewardTrigger.enabled && !_reward.Collected) RevealReward();
             bool prompt = !Opened && Near && _flow.State == GameState.Playing;
             if (prompt != _prompt) { _prompt = prompt; GameEvents.RaisePromptChanged(prompt ? "E  Open secret chest" : string.Empty); }
-            if (prompt && Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame) TryOpen();
+            bool pressed = (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
+                || (Gamepad.current != null && Gamepad.current.buttonNorth.wasPressedThisFrame);
+            if (prompt && pressed) TryOpen();
         }
         public bool TryOpen()
         {

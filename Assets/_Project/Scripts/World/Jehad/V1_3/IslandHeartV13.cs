@@ -51,7 +51,9 @@ namespace Echoheart.World
                 GameEvents.RaisePromptChanged(show ? "E  Restore the Island Heart" : string.Empty);
             }
             if (_flow.State == GameState.Playing) ApplyVisual(0f);
-            if (show && Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame) TryInteract();
+            bool pressed = (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
+                || (Gamepad.current != null && Gamepad.current.buttonNorth.wasPressedThisFrame);
+            if (show && pressed) TryInteract();
         }
 
         public bool TryInteract()

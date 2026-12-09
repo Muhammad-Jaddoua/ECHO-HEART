@@ -35,7 +35,15 @@ namespace Echoheart.Player
         [Tooltip("Seconds after walking off a ledge during which a jump is still allowed.")]
         [SerializeField, Min(0f)] private float _coyoteSeconds = 0.12f;
 
+        [Header("Rolling")]
+        [SerializeField, Min(0f)] private float _rollSpeed = 13f;
+        [SerializeField, Min(0.1f)] private float _rollSeconds = 0.42f;
+        [Tooltip("Seconds after a roll before the next one can start.")]
+        [SerializeField, Min(0f)] private float _rollCooldown = 0.25f;
+
         private CharacterController _controller;
+        private Vector3 _rollDirection;
+        private float _rollUntil, _nextRollAt, _rollExitSpeed;
         private Vector3 _horizontalVelocity;
         private float _verticalVelocity;
         private float _lastGroundedAt = float.NegativeInfinity;
@@ -44,6 +52,9 @@ namespace Echoheart.Player
         private float _facingHeldUntil;
 
         public bool IsGrounded { get; private set; }
+        /// <summary>A roll owns the body: no jumping, attacking or inhaling until it ends.</summary>
+        public bool IsRolling => Time.time < _rollUntil;
+        public float RollSeconds => _rollSeconds;
         public Vector3 Velocity => _horizontalVelocity + Vector3.up * _verticalVelocity;
         /// <summary>Optional ground surface grip. One preserves the original movement response.</summary>
         public float GroundTraction { get; set; } = 1f;
@@ -60,6 +71,7 @@ namespace Echoheart.Player
         {
             float dt = Time.deltaTime;
             UpdateGrounded();
+            TryStartRoll();
             UpdateHorizontal(dt);
             UpdateVertical(dt);
 
@@ -73,7 +85,7 @@ namespace Echoheart.Player
         public void SetMovementLocked(bool locked)
         {
             _movementLocked = locked;
-            if (locked) _horizontalVelocity = Vector3.zero;
+            if (locked) { _horizontalVelocity = Vector3.zero; _rollUntil = 0f; }
         }
 
         /// <summary>
@@ -83,7 +95,7 @@ namespace Echoheart.Player
         public void FaceDirection(Vector3 direction, float holdSeconds = 0f)
         {
             direction.y = 0f;
-            if (direction.sqrMagnitude <= 0.0001f) return;
+            if (direction.sqrMagnitude <= 0.0001f || IsRolling) return;
             transform.rotation = Quaternion.LookRotation(direction, Vector3.up);
             _facingHeldUntil = Mathf.Max(_facingHeldUntil, Time.time + holdSeconds);
         }
@@ -104,6 +116,20 @@ namespace Echoheart.Player
             _verticalVelocity = 0f;
             _jumpedSinceGrounded = false;
             _facingHeldUntil = 0f;
+            _rollUntil = 0f;
+        }
+
+        // Rolls toward the held direction, or straight ahead when standing still.
+        private void TryStartRoll()
+        {
+            if (_movementLocked || !IsGrounded || IsRolling || Time.time < _nextRollAt || !_input.RollPressed) return;
+            Vector3 wanted = CameraRelative(_input.Move);
+            _rollDirection = wanted.sqrMagnitude > 0.01f ? wanted.normalized : transform.forward;
+            _rollExitSpeed = wanted.sqrMagnitude > 0.01f ? _moveSpeed * (_input.SprintHeld ? _sprintMultiplier : 1f) : 0f;
+            transform.rotation = Quaternion.LookRotation(_rollDirection, Vector3.up);
+            _facingHeldUntil = 0f;
+            _rollUntil = Time.time + _rollSeconds;
+            _nextRollAt = _rollUntil + _rollCooldown;
         }
 
         private void UpdateGrounded()
@@ -119,6 +145,14 @@ namespace Echoheart.Player
 
         private void UpdateHorizontal(float dt)
         {
+            if (IsRolling)
+            {
+                // Fast at first, easing into the run speed so momentum carries out of the roll.
+                float left = Mathf.Clamp01((_rollUntil - Time.time) / _rollSeconds);
+                float end = Mathf.Max(_rollExitSpeed, _moveSpeed * 0.5f);
+                _horizontalVelocity = _rollDirection * Mathf.Lerp(end, _rollSpeed, Mathf.Sqrt(left));
+                return;
+            }
             float speed = _input.SprintHeld ? _moveSpeed * _sprintMultiplier : _moveSpeed;
             Vector3 desired = _movementLocked ? Vector3.zero : CameraRelative(_input.Move) * speed;
 
@@ -136,7 +170,7 @@ namespace Echoheart.Player
 
         private void UpdateVertical(float dt)
         {
-            bool canJump = !_movementLocked && !_jumpedSinceGrounded && Time.time - _lastGroundedAt <= _coyoteSeconds;
+            bool canJump = !_movementLocked && !IsRolling && !_jumpedSinceGrounded && Time.time - _lastGroundedAt <= _coyoteSeconds;
             if (canJump && _input.ConsumeJump())
             {
                 _verticalVelocity = Mathf.Sqrt(2f * _jumpHeight * -_gravity);

@@ -23,6 +23,7 @@ namespace Echoheart.Player
         private InputAction _interact;
         private InputAction _pause;
         private InputAction _sprint;
+        private InputAction _roll;
         private float _jumpPressedAt = float.NegativeInfinity;
 
         public Vector2 Move => _move.ReadValue<Vector2>();
@@ -33,6 +34,7 @@ namespace Echoheart.Player
         public bool AttackHeld => _attack.IsPressed();
         public bool InhaleHeld => _inhale.IsPressed();
         public bool SprintHeld => _sprint.IsPressed();
+        public bool RollPressed => _roll.WasPressedThisFrame();
         public bool InteractPressed => _interact.WasPressedThisFrame();
         public bool PausePressed => _pause.WasPressedThisFrame();
         public bool GameplayEnabled => _map.enabled;
@@ -48,6 +50,7 @@ namespace Echoheart.Player
             _interact = _map.FindAction("Interact", true);
             _pause = _map.FindAction("Pause", true);
             _sprint = _map.FindAction("Sprint", true);
+            _roll = _map.FindAction("Roll", true);
         }
 
         private void OnEnable()

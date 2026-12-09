@@ -185,9 +185,9 @@ namespace Echoheart.UI
         private void BuildControls(Transform parent)
         {
             Controls=Card("Controls",parent);Header(Controls,"A LITTLE GUIDANCE","Controls");
-            string[,] rows={{"Move (hold Shift to run)","W A S D  ·  Shift"},{"Jump","Space"},{"Inhale (Sword / ICE / Fire)","Hold right mouse"},{"Use power / hold Fire","Left mouse"},{"Orbit camera","Move mouse"},{"Interact with chests / Heart","E"},{"Expand / close island atlas","M"},{"Pause / back","Esc"},{"Menus","Arrows / Tab · Enter / Space"}};
-            for(int i=0;i<rows.GetLength(0);i++){float y=-184-i*45;_ui.Label(Controls,rows[i,0],40,y,450,40,22,UiFactoryMerged3.Cream,false,TextAnchor.MiddleLeft);var key=_ui.Panel("Control key",Controls,512,y,548,40,UiFactoryMerged3.Card);_ui.Label(key,rows[i,1],12,0,524,40,21,UiFactoryMerged3.Mint,true,TextAnchor.MiddleCenter);}
-            _ui.Label(Controls,"Gamepad: navigate menus with the stick / D-pad, select with South, back with East.",40,-616,1020,42,19,UiFactoryMerged3.Muted);
+            string[,] rows={{"Move (hold Shift to run)","W A S D  ·  Shift"},{"Jump","Space"},{"Roll","Left Ctrl"},{"Inhale (Sword / ICE / Fire)","Hold right mouse"},{"Use power / hold Fire","Left mouse"},{"Orbit camera","Move mouse"},{"Interact with chests / Heart","E"},{"Expand / close island atlas","M"},{"Pause / back","Esc"},{"Menus","Arrows / Tab · Enter / Space"}};
+            for(int i=0;i<rows.GetLength(0);i++){float y=-184-i*41;_ui.Label(Controls,rows[i,0],40,y,450,37,22,UiFactoryMerged3.Cream,false,TextAnchor.MiddleLeft);var key=_ui.Panel("Control key",Controls,512,y,548,37,UiFactoryMerged3.Card);_ui.Label(key,rows[i,1],12,0,524,37,21,UiFactoryMerged3.Mint,true,TextAnchor.MiddleCenter);}
+            _ui.Label(Controls,"Gamepad: A jump · B roll · X power · Y interact · LT inhale · L3 run · View map · Start pause. Menus: A select, B back.",40,-606,1020,60,19,UiFactoryMerged3.Muted);
             _controlsBack=_ui.Button(Controls,"Back",40,-678,250,()=>_owner.Back(),false,52);
         }
         private void BuildCredits(Transform parent)

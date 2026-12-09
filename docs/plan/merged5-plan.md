@@ -71,3 +71,10 @@ echoes are collected. Original hint texts are in `merged5-hints-backup.md`.
   copied before editing.
 - After each group: compile, check the console, run the ending and boss tests, commit locally. Push only when approved.
 - No change to mood assets. Fade widths stay as in AnimationPolish_V6.
+
+## Status (9 Dec)
+
+- A, B, C, D, E: done and tested.
+- F: done. The tunnel is at (500, 40, 500), far from the island; the gate calls `Merged4Tunnel.Begin()`, which dips to black, places the player at the mouth, lets them walk about 7 s, then fades to black and shows the end card.
+- G2: done. Fire boss room is 42 x 42 (was 30 x 30) with 2 dragons (new navmesh asset in `merged/World/Echoheart_Merged5`); one extra knight in the Knight arena.
+- G1 (cave roof hole, side path): not done. Cut for time.

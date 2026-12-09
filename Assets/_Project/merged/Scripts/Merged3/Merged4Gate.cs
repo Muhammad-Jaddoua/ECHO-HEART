@@ -33,6 +33,8 @@ namespace Echoheart.World
         [SerializeField] private Material _spark;
         [Tooltip("Objects of the older ending that this gate replaces.")]
         [SerializeField] private Renderer[] _hide;
+        [Tooltip("When set, stepping into the open portal walks into the tunnel instead of ending the game at once.")]
+        [SerializeField] private Merged4Tunnel _tunnel;
         [Header("Sounds")]
         [SerializeField] private AudioClip _placeSound;
         [SerializeField] private AudioClip _beatSound, _wakeSound, _sinkSound, _openSound, _humSound;
@@ -264,7 +266,11 @@ namespace Echoheart.World
         {
             Say(string.Empty);
             Vector3 local = transform.InverseTransformPoint(player.position + Vector3.up * 0.9f);
-            if (Mathf.Abs(local.z) < 0.55f && Mathf.Abs(local.x) < 1.7f && local.y > -2.8f && local.y < 1.9f) _world.EnterPortal();
+            if (Mathf.Abs(local.z) < 0.55f && Mathf.Abs(local.x) < 1.7f && local.y > -2.8f && local.y < 1.9f)
+            {
+                if (_tunnel != null) _tunnel.Begin();
+                else _world.EnterPortal();
+            }
         }
 
         public void ResetFor(RetryScope scope)

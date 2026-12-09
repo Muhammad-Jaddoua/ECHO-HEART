@@ -130,7 +130,7 @@ namespace Echoheart.UI
             if(_world==null||Time.unscaledTime<_nextLabels)return;_nextLabels=Time.unscaledTime+.1f;
             int active=_world.ActiveBoss;_boss.gameObject.SetActive(active>=0);
             // The journey panel only speaks once the echoes are collected; before that it was just noise.
-            _objectivePanel.gameObject.SetActive(_hintsOn&&_world.PortalReady);
+            _objectivePanel.gameObject.SetActive(_hintsOn&&_world.PortalReady&&!Merged4Tunnel.Inside);
             if(active>=0)
             {var hp=_world.BossHealth(active);_bossWeak.text=active==3?"NO WEAKNESS":"WEAK TO "+Merged3World.Weaknesses[active];_bossName.text=Merged3World.BossNames[active].ToUpperInvariant();if(hp!=null){_bossText.text=hp.Current+" / "+hp.Max;_bossFill.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,524f*hp.Current/Mathf.Max(1,hp.Max));}}
             for(int i=0;i<4;i++)_echo.Set(i,_world.Placed(i)?Merged4EchoHeart.Piece.Restored:_world.Defeated(i)?Merged4EchoHeart.Piece.Collected:Merged4EchoHeart.Piece.Empty);

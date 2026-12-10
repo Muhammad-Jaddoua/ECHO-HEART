@@ -26,7 +26,8 @@ namespace Echoheart.World
 
         private readonly List<Object> _made = new List<Object>();
         private readonly List<(Transform body, Vector3 home, float phase)> _floating = new List<(Transform, Vector3, float)>();
-        private readonly List<(Mesh mesh, Vector3[] rest, float phase)> _cloth = new List<(Mesh, Vector3[], float)>();
+        // The third array is a scratch buffer reused every frame: cloning the rest pose each frame allocated about 25 KB per frame.
+        private readonly List<(Mesh mesh, Vector3[] rest, Vector3[] moved, float phase)> _cloth = new List<(Mesh, Vector3[], Vector3[], float)>();
         private System.Random _random;
 
         private float Next(float low, float high) => low + (float)_random.NextDouble() * (high - low);
@@ -113,7 +114,8 @@ namespace Echoheart.World
                     Shard(root, Crystal(0.14f, 0.34f, 4, 1f), gold, new Vector3(0f, height - 0.1f, 0f), Quaternion.identity);
                     Mesh sheet = Sheet(1.5f, 2.7f);
                     Shard(root, sheet, cloth, new Vector3(0.08f, height - 0.2f, 0f), Quaternion.identity);
-                    _cloth.Add((sheet, sheet.vertices, Next(0f, 6f)));
+                    Vector3[] rest = sheet.vertices;
+                    _cloth.Add((sheet, rest, new Vector3[rest.Length], Next(0f, 6f)));
                     break;
                 }
             }
@@ -250,12 +252,15 @@ namespace Echoheart.World
                 body.localPosition = home + Vector3.up * (Mathf.Sin(time * 0.8f + phase) * 0.28f);
                 body.localRotation = Quaternion.Euler(0f, time * 18f + phase * 60f, 0f);
             }
-            foreach ((Mesh mesh, Vector3[] rest, float phase) in _cloth)
+            foreach ((Mesh mesh, Vector3[] rest, Vector3[] moved, float phase) in _cloth)
             {
-                var moved = (Vector3[])rest.Clone();
                 for (int i = 0; i < moved.Length; i++)
-                    moved[i].z += Mathf.Sin(time * 2.6f + phase + moved[i].x * 3.5f + moved[i].y * 1.3f) * 0.16f * (moved[i].x * 0.8f - moved[i].y * 0.15f);
-                mesh.vertices = moved;
+                {
+                    Vector3 v = rest[i];
+                    v.z += Mathf.Sin(time * 2.6f + phase + v.x * 3.5f + v.y * 1.3f) * 0.16f * (v.x * 0.8f - v.y * 0.15f);
+                    moved[i] = v;
+                }
+                mesh.SetVertices(moved);
             }
         }
 

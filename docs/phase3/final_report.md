@@ -108,9 +108,38 @@ Merged5 gate-audio checks covered cue ordering and hum reset. No final-build lou
 
 ### Target and recorded conditions
 
-The [proposal-derived design target](../reference/game-design.md) is **60 FPS at 1920 x 1080**, corresponding to a **16.67 ms frame budget**. Final standalone compliance with that target has not been established.
+The [proposal-derived design target](../reference/game-design.md) is **60 FPS at 1920 x 1080**, corresponding to a **16.67 ms frame budget**. Final standalone compliance was measured on 11 December 2026 and is reported first, below.
 
-The team recorded the following measurements on **Merged5 on 9 December 2026**, in Unity Editor Play mode, on an **Intel Core i7-14650HX, NVIDIA GeForce RTX 4060 Laptop GPU and 32 GB RAM**. Game-view resolution was **1453 x 734**, VSync was off, and each location was sampled once per frame for **8 seconds**. These values are carried forward from the [team's recorded report](https://github.com/Muhammad-Jaddoua/ECHO-HEART/blob/534f187ff1f3779886332eec1b33e2979eab5d0d/docs/phase3/final_report.md); they were not re-measured for this revision.
+### Final standalone profile (11 December 2026)
+
+Raw data, charts and the method are in [docs/phase3/perf](perf/README.md).
+
+**Setup.** A Windows Development Build of `Echoheart_Final` (the released scene) on an Intel Core i7-14650HX, NVIDIA GeForce RTX 4060 Laptop GPU (Direct3D 12) and 32 GB RAM, **1920 x 1080 windowed**, quality level "PC" with VSync off. A command-line recorder in the player started a new game, switched on developer mode with god mode, visited six spots and, after 6 s of settling, sampled **every frame for 10 s** per spot (about 11,000 frames per run). It read frame time, CPU and GPU frame time, draw calls, SetPass calls, triangles and GC activity from the player itself.
+
+**Result for the game as released (run 1).**
+
+| Spot | Avg frame ms (fps) | p99 ms | Worst ms | 1% low fps | Frames over 16.7 ms | CPU ms | GPU ms | Draw calls | SetPass |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Start meadow | 7.2 (138) | 15.8 | 57.6 | 63 | 0.9% | 7.2 | 3.3 | 1905 | 206 |
+| Amber forest | 6.1 (164) | 8.4 | 11.1 | 119 | 0.0% | 6.1 | 3.1 | 1725 | 175 |
+| Knight arena | 4.5 (220) | 8.2 | 10.5 | 122 | 0.0% | 4.5 | 1.9 | 451 | 104 |
+| Fire dungeon | 4.2 (235) | 8.2 | 10.2 | 122 | 0.0% | 4.2 | 2.3 | 313 | 89 |
+| Ice cave | 6.2 (162) | 11.2 | 26.3 | 89 | 0.2% | 6.2 | 2.7 | 1827 | 156 |
+| Lake gate | 5.9 (168) | 10.0 | 34.9 | 100 | 0.3% | 5.9 | 3.1 | 1329 | 131 |
+
+A second run with the same settings agreed within about 0.5 ms on every average (`frames_run2_repeat.csv`).
+
+![Frame time per spot](perf/frametime.png)
+
+- **Target.** The 60 FPS / 16.67 ms budget at 1080p is met at every measured spot: averages are 4.2 to 7.2 ms (138 to 235 FPS), the 99th percentile is at most 15.8 ms, and at most 0.9% of frames exceed the budget. The Editor figures reported earlier (40 to 48 FPS) were dominated by the Editor itself.
+- **Spikes.** The worst frames are isolated: 57.6 ms in the start meadow (two spikes inside 10 s), 34.9 ms at the lake gate and 26.3 ms in the ice cave. They were not attributed to a cause; they are the remaining stability risk.
+- **Bottleneck.** The game is **CPU-bound**: CPU frame time equals frame time and the GPU needs only 1.9 to 3.3 ms. Frame time follows draw calls: the meadow, amber forest and ice cave submit about 1,700 to 1,900 draw calls and cost 6 to 7 ms, the arenas about 300 to 450 and cost 4 to 4.5 ms. Dense scenery is therefore the main cost, which the foliage batching and LODs listed below are aimed at.
+
+![CPU and GPU time per spot](perf/cpu_gpu.png)
+
+**Limits of this evidence.** One machine; the Unity Editor was open and idle; god mode was on; Development Build overhead is included; the numbers come from in-player counters and charts, not Profiler-window screenshots; the WebGL build was not measured.
+
+The earlier Editor-only measurements below, recorded on **Merged5 on 9 December 2026**, are kept for history and are superseded by the standalone profile. The team recorded them, in Unity Editor Play mode, on an **Intel Core i7-14650HX, NVIDIA GeForce RTX 4060 Laptop GPU and 32 GB RAM**. Game-view resolution was **1453 x 734**, VSync was off, and each location was sampled once per frame for **8 seconds**. These values are carried forward from the [team's recorded report](https://github.com/Muhammad-Jaddoua/ECHO-HEART/blob/534f187ff1f3779886332eec1b33e2979eab5d0d/docs/phase3/final_report.md); they were not re-measured for this revision.
 
 | Workload | Average frame (ms) | 99th percentile (ms) | Worst frame (ms) | GC collections |
 |---|---:|---:|---:|---:|
@@ -130,6 +159,7 @@ These Editor averages correspond to approximately **40-48 FPS** and all exceed t
 | Dense scenery and repeated vegetation | Shared foliage meshes, spatial batches, cached matrices/frustum planes, visibility bounds and distant tree LODs. | [Performance notes](../jehad/PERFORMANCE.md). Intended to reduce duplicated geometry and off-screen work; no isolated native before/after timing was captured. |
 | Repeated combat queries | Reusable buffers in melee overlap and projectile sweep queries; per-attack hit tracking. | Combat source linked in section 2. The query buffers avoid repeatedly allocating result arrays; their final-frame benefit is not separately measured. |
 | Audio/VFX object growth | Eight reusable world-SFX voices and bounded feedback/sparkle systems. | Audio source and performance notes. This bounds those subsystems, not every sound or particle source in the game. |
+| Per-frame garbage from cloth banners | `ThemeScatter` reuses one vertex buffer per banner instead of cloning the mesh vertices every frame (see the measured fix below). | Measured in the standalone build: about 25 KB to about 4 KB allocated per frame. |
 | Repeated number formatting | Cached formatted strings when the displayed value is unchanged. | A recorded .NET 8 microbenchmark measured the actual count-text helper; results below. It does not measure Unity UI rebuilds or player frame time. |
 
 **Measured isolated improvement.** The [V1.27 validation record](../jehad/versions/Jehad_V1.27.validation.json) contains 10,000 warmed unchanged-value calls for each formatter case:
@@ -141,13 +171,28 @@ These Editor averages correspond to approximately **40-48 FPS** and all exceed t
 
 This earlier component test demonstrates removed repeated string allocations. Construction, changed values and other UI work can still allocate; it is not a final-player benchmark.
 
+**Measured fix: per-frame garbage (standalone build).** Every spot allocated a flat **about 25 KB per frame** (3 to 6 MB/s) and triggered **28 to 47 garbage collections per 10 s**, regardless of scene content. To find the source, the recorder switched whole groups of behaviours off at runtime and re-measured ([ablation.md](perf/ablation.md)): turning off the World group removed the garbage, narrowing it to the snow/theme scripts, and reading their per-frame code showed that `ThemeScatter.Update` cloned the vertex array of every cloth banner and re-assigned the mesh each frame, in all four theme areas whether or not they were visible. The fix keeps one reusable buffer per banner and uses `Mesh.SetVertices`.
+
+![Allocation per frame before and after](perf/alloc_before_after.png)
+
+| Spot | Alloc KB/frame before to after | GC collections per 10 s before to after | Avg frame ms before to after | p99 ms before to after |
+|---|---|---|---|---|
+| Start meadow | 24.9 to 4.3 | 28 to 5 | 7.2 to 6.6 | 15.8 to 9.3 |
+| Amber forest | 24.8 to 3.9 | 33 to 6 | 6.1 to 6.0 | 8.4 to 8.4 |
+| Knight arena | 24.8 to 4.1 | 44 to 9 | 4.5 to 4.2 | 8.2 to 8.0 |
+| Fire dungeon | 25.9 to 4.6 | 47 to 10 | 4.2 to 3.9 | 8.2 to 8.2 |
+| Ice cave | 25.0 to 4.1 | 32 to 7 | 6.2 to 5.7 | 11.2 to 10.1 |
+| Lake gate | 24.2 to 4.0 | 33 to 6 | 5.9 to 5.3 | 10.0 to 7.4 |
+
+Allocation fell by about 83% and collections by about 80%, with 0.1 to 0.6 ms off the average frame. The remaining 4 KB per frame includes the recorder's own CSV formatting, so it is an upper bound for the game. **The fix is committed on `main` after the release: the published `v1.0-final` Windows and web archives were built before it and still contain the old behaviour.** The same ablation also showed that the minimap, hearts, audio, AI, combat and atmosphere code allocate negligibly per frame.
+
 **Remaining investigation.** [ProjectileAttack](../../Assets/_Project/Scripts/Combat/ProjectileAttack.cs) still instantiates shots and optional use VFX, so complete projectile pooling is not claimed. Profiling the released player should establish the dominant markers before comparing individual fixes.
 
 ### Final-build stability evidence
 
 The team's 11 December record reports a Windows build completed in **59 s with 0 errors**, with **510 warnings attributed to packages**, and a WebGL build completed in **4 min 46 s with 0 errors**. The Windows player was then left running for **35 seconds**, at approximately **0.9 GB working set**, with no errors or exceptions reported in its log. This is a launch smoke test, not a sustained performance test or proof of a full end-to-end playthrough.
 
-Changes after Merged5 were not re-profiled. Final-player captures, controlled native before/after results, final-browser FPS/loading measurements and raw build/runtime logs remain missing. Browser mouse capture was checked only in an embedded pane; a normal-browser demo check is still needed.
+The standalone profile above replaces the earlier gap in final-player captures and supplies a controlled before/after result. Final-browser FPS and loading measurements are still missing, and a raw build log is not attached. Browser mouse capture was checked only in an embedded pane; a normal-browser demo check is still needed.
 
 ## 6. Bug triage and stability log
 
@@ -166,12 +211,13 @@ Priority uses **P1** for major gameplay/progression risks, **P2** for significan
 | P3 | Boss health UI and the bottom location line obscured play. | Used a slim boss bar with its weakness and removed redundant location text. | Recorded UI revision. |
 | P3 | Charge warnings overpowered the ground underneath them. | Replaced the bright strip with a translucent aiming/locked warning. | Implemented in the final warning material/script. |
 | P3 | The red low-health edge appeared too early. | Changed it to appear only on the last heart. | The latest team record confirms in play that it shows only on the last heart. |
+| P2 | Constant per-frame garbage (about 25 KB per frame, 28 to 47 garbage collections per 10 s) in every area. | Cloth banners in `ThemeScatter` no longer clone their vertex arrays every frame; one buffer is reused. | Standalone before/after capture: about 4 KB per frame and 5 to 10 collections per 10 s afterwards. Committed after the release, so the published archives do not include it (section 5). |
 
 Recorded Merged5 checks cover the gate/ending (**20**), Ice fight/seal (**6**), all four bosses' charges and the enlarged Fire room/extra enemies. These are earlier integration checks, not a fresh run of the final binaries.
 
 **Outside playtesting.** External testers did play the game and report unclear goals, world problems and the sinking Ice puzzle platform. Their findings informed the gate/portal ending and world/puzzle fixes. This is retrospective feedback evidence: tester identities, session dates, counts and a structured session log were not preserved, so the original three-tester target cannot be verified from the record. The owner also reported a problem-free playthrough on 10 December.
 
-**Carry-over and known limits:** final standalone profiling, formal playtest documentation and audio licence-text confirmations remain open.
+**Carry-over and known limits:** formal playtest documentation, browser (WebGL) performance measurement and audio licence-text confirmations remain open.
 
 ## 7. Final presentation package and repository cleanup
 

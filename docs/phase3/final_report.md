@@ -158,3 +158,32 @@ changes were made directly on `main`, which skipped the review the course asks f
 
 **Next time.** Profile and record from the first playable build, schedule testers a week before the deadline, and keep
 the branch-and-review workflow to the end.
+
+## 9. Team contributions in Phase 3
+
+Roles follow the Milestone 2 plan. This section lists what each person added in the final phase, from the commit history.
+
+**Muhammad Jaddoua** (combat, boss AI, health/damage, core contracts, then the polish and final-loop pass)
+- *Art and animation:* imported only the used character, boss, weapon and dragon packs (all credited), animated characters,
+  bosses and attack effects (AnimationPolish V2 to V6), element boss effects, moving while attacking and inhaling.
+- *Atmosphere and look:* the per-area mood system and mood zones, the painted look, boss themes and game feel, smooth ground
+  borders and snow line, the ice area rebuild (rim, cave entrance, icicles, snow), the fire entrance and deep passage, the whole
+  amber forest on one mood, and the final tuning of zone boundaries (amber nudge, Knight mood out to 45 m).
+- *Audio:* picked music and sounds, area music blended along the same gradients as the scenery, boss and water sounds, and the gate,
+  echo and portal sounds.
+- *Game loop and world:* four independent guardians with weaknesses, the Echo drop on defeat, the lake gate with its four echo
+  cavities and the gold-and-black portal ending with its tunnel, three starting hearts, the slim boss bar, left-side hints, the
+  ice-cave icicle seal, the larger fire room, and extra enemies in the arenas.
+- *Combat:* the third boss attack (a mid-range charge with a ground warning line, shared by all four bosses) and its translucent warning.
+- *Player and UI:* swimming with splashes and swim sprint, roll on Left Ctrl, gamepad interact and map, floating hearts with a
+  heartbeat, the anatomical Echo Heart, a round minimap, and the relic counter.
+- *Release engineering:* developer mode, the final scene (`Echoheart_Final`), the Windows and WebGL builds with a custom page
+  template, the GitHub release, the Unity Play page, the README and this report.
+
+**Tariq Alothman** (player movement, camera, inhale, HUD, scene integration): late-phase additions merged into the final
+scene include the regional snow and matching ice mood, solid bridge decks, the player slope fix, the Ice relic puzzle,
+a developer shortcut to collect every relic, and keeping the bosses inside their arenas.
+
+**Jehad Alharbi** (level layout, collectibles and secrets, game flow and menus, audio): the level, secrets and collectibles,
+menu and session flow, and the audio and performance groundwork that the final scene builds on (`docs/jehad/`).
+

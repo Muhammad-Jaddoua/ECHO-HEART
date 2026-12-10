@@ -24,11 +24,11 @@ Echoheart_Final is the only scene in Build Settings.
 
 | Member | Role |
 |---|---|
-| Muhammad Jaddoua | Combat, enemy & boss AI, health/damage, core contracts |
+| Muhammad Jaddoua | Combat, enemy & boss AI, health/damage, core contracts (Phase 2). **Phase 3:** the whole polish and final-loop pass: animated characters, bosses and attack effects, the per-area atmosphere/mood system and painted look, music blending and sound picks, the four-guardian loop with the lake gate, portal and tunnel ending, the third boss attack (charge), swimming and roll, hearts/minimap HUD, developer mode, the Echoheart_Final scene, the web build, the release and Unity Play page |
 | Tariq Alothman | Player movement, camera, inhale, HUD, scene integration & builds |
 | Jehad Alharbi | Level layout, collectibles & secrets, game flow & menus, audio |
 
-*(Roles per the Milestone 2 plan; final split confirmed at the 14 Nov team meeting.)*
+*(Roles per the Milestone 2 plan; final split confirmed at the 14 Nov team meeting. Phase 3 contributions are detailed in `docs/phase3/final_report.md`, section 9.)*
 
 ## Controls
 

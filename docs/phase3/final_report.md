@@ -31,6 +31,8 @@ New Game, pause/resume, death, retry and completion are integrated with movement
 | Web build archive | [Echoheart_Final_Web.zip](https://github.com/Muhammad-Jaddoua/ECHO-HEART/releases/download/v1.0-final/Echoheart_Final_Web.zip) | Extract and serve through HTTP. Opening `index.html` directly through `file://` is insufficient. |
 | Source and build instructions | [Repository README](../../README.md) | Use the pinned Unity version and Git LFS, then open `Echoheart_Final.unity`. |
 
+**Release versus `main`.** After the `v1.0-final` builds were published, one performance fix (the cloth-banner garbage fix in section 5) was committed to `main`. The Windows and web archives above were **not rebuilt** with it, deliberately: the fix reuses a buffer and keeps the same vertex animation maths, so no gameplay or visual change is intended (the banners were not re-inspected in game; the capture runs ended with no exceptions), and the released builds already meet the 60 FPS target in every measured area, so they cover what is needed to evaluate the game. The updated source's performance was measured in a standalone build made for profiling (section 5): allocation per frame fell from about 25 KB to about 4 KB, and average frame time stayed at 3.9 to 6.6 ms. Anyone who builds from `main` gets that version; the release assets remain the pre-fix snapshot.
+
 To reproduce the released source:
 
 ```bash
@@ -184,7 +186,7 @@ This earlier component test demonstrates removed repeated string allocations. Co
 | Ice cave | 25.0 to 4.1 | 32 to 7 | 6.2 to 5.7 | 11.2 to 10.1 |
 | Lake gate | 24.2 to 4.0 | 33 to 6 | 5.9 to 5.3 | 10.0 to 7.4 |
 
-Allocation fell by about 83% and collections by about 80%, with 0.1 to 0.6 ms off the average frame. The remaining 4 KB per frame includes the recorder's own CSV formatting, so it is an upper bound for the game. **The fix is committed on `main` after the release: the published `v1.0-final` Windows and web archives were built before it and still contain the old behaviour.** The same ablation also showed that the minimap, hearts, audio, AI, combat and atmosphere code allocate negligibly per frame.
+Allocation fell by about 83% and collections by about 80%, with 0.1 to 0.6 ms off the average frame. The remaining 4 KB per frame includes the recorder's own CSV formatting, so it is an upper bound for the game. **Performance of the updated version (`main`).** After the fix, every measured spot averages 3.9 to 6.6 ms (about 150 to 255 FPS), with a 99th percentile of at most 10.1 ms and allocation of about 4 KB per frame, so the updated source is at least as fast as the release in every area and its worst-case meadow p99 improved from 15.8 to 9.3 ms. **The fix is committed on `main` after the release and the published `v1.0-final` Windows and web archives were not rebuilt:** they still contain the old behaviour (about 25 KB per frame). This is acceptable for evaluation because the fix is not intended to change gameplay or visuals, and the released builds, which are the ones measured in the "as released" table above, already meet the 60 FPS target everywhere. The same ablation also showed that the minimap, hearts, audio, AI, combat and atmosphere code allocate negligibly per frame.
 
 **Remaining investigation.** [ProjectileAttack](../../Assets/_Project/Scripts/Combat/ProjectileAttack.cs) still instantiates shots and optional use VFX, so complete projectile pooling is not claimed. Profiling the released player should establish the dominant markers before comparing individual fixes.
 

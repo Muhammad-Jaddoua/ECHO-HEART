@@ -1,9 +1,11 @@
 # ECHOHEART — final build report
 
 **Team:** Muhammad Jaddoua, Tariq Alothman, Jehad Alharbi · SWE 402, KFUPM, Term 261 · Instructor: Dr. Omar Hammad  
-**Build:** `Echoheart_Merged5` (Windows 64-bit, Unity 6000.3.27f1, URP) · built 9 Dec 2026  
-**Report state:** written the morning of the presentation. Every number below was measured; anything not measured is
-listed as *pending* in section 7 and is not claimed.
+**Build:** `Echoheart_Final` (scene `Assets/_Project/Scenes/Echoheart_Final.unity`; Windows 64-bit and WebGL, Unity 6000.3.27f1, URP), release `v1.0-final`  
+**Release candidate links:** [GitHub Release v1.0-final](https://github.com/Muhammad-Jaddoua/ECHO-HEART/releases/tag/v1.0-final) (Windows and web zips) · [Play in the browser (Unity Play)](https://play.unity.com/en/games/64fa2851-1153-43fe-a79e-72d831277c83/echoheart)  
+**Report state:** updated on 11 Dec for the final build. Every number below was measured; anything not measured is
+listed as *pending* in section 7 and is not claimed. Performance numbers in section 4 were taken on the earlier Merged5 scene
+(see the note there).
 
 ## 1. Final build summary
 
@@ -12,10 +14,10 @@ listed as *pending* in section 7 and is not claimed.
 Frost Warden (ice) and the Celestial Sentinel. Each guardian drops an Echo. Placing all four on the lake gate opens a
 portal, and walking into it ends the game.
 
-**Run it.** Unzip `Echoheart_Merged5.zip` and start `Echoheart.exe` (Windows 10/11, 64-bit, about 170 MB unpacked).
-To build from source: open the repo in Unity 6000.3.27f1, open
-`Assets/_Project/merged/Scenes/Echoheart_Merged5.unity`, then *File → Build Profiles → Windows* with only that scene in the
-list (it is the one scene in Build Settings now).
+**Run it.** Download `Echoheart_Final_Windows.zip` from the [release](https://github.com/Muhammad-Jaddoua/ECHO-HEART/releases/tag/v1.0-final), unzip and start `Echoheart.exe`
+(Windows 10/11, 64-bit, about 170 MB unpacked), or play the web version on [Unity Play](https://play.unity.com/en/games/64fa2851-1153-43fe-a79e-72d831277c83/echoheart).
+To build from source: open the repo in Unity 6000.3.27f1, open `Assets/_Project/Scenes/Echoheart_Final.unity`, then
+*File → Build Profiles → Windows* with only that scene in the list (it is the one scene in Build Settings).
 
 | Input | Action |
 |---|---|
@@ -30,10 +32,11 @@ list (it is the one scene in Build Settings now).
 | M | Map |
 | Esc | Pause |
 
-**Web version.** The same scene also builds for WebGL (59 MB, Gzip with decompression fallback); see the README for
-how to build and serve it. It was loaded and played in a browser on 9 Dec: title, pause, settings and developer mode work.
-No frame-rate measurement was taken in the browser, and the mouse-capture behaviour was only checked in an embedded
-browser pane, so check it in a normal browser before relying on it for a demo.
+**Web version.** The same scene builds for WebGL (59 MB, Gzip with decompression fallback; zip attached to the release and
+published on Unity Play); see the README for how to build and serve it. The earlier Merged5 web build was loaded and played in a
+browser on 9 Dec: title, pause, settings and developer mode work. The final web build was uploaded to Unity Play but no frame-rate
+measurement was taken in the browser, and mouse-capture behaviour was only checked in an embedded browser pane, so check it in a
+normal browser before relying on it for a demo.
 
 **Developer mode.** *Settings → Adventure → Developer mode* (off at every start) opens a Developer tab for demos and
 testing: force any mood, take any power, teleport to an area, take no damage, show the frame rate, heal, and defeat the
@@ -57,6 +60,12 @@ guardian uses the same three attacks (ranged shot, ground slam, and a charge wit
   icicles during the Frost Warden fight; the charge attack shows a coloured ground line; the ending is a gold-and-black
   spiral tunnel that fades to black before the end card; the boss bar is slim and shows the weakness; hints sit in a
   small left-side panel.
+- **Final-build changes (Merged6x → Merged7 → Final).** The charge-attack ground warning is now translucent like the slam
+  warning; the portal tunnel is shorter, closed at both ends and fades from bright gold to pure black (its own mood
+  `Mood_Tunnel`, so no island fog shows); the Knight's royal mood now covers the forest within 45 m of the arena so the player
+  can tell a guardian area is near; the amber-forest boundary moved slightly so it starts where the amber trees do; the red
+  low-health edge shows only on the last heart; the snow spills out of the ice cave through a regional snow box and a
+  matching ice mood (teammate work merged in).
 
 ## 3. Audio
 
@@ -86,8 +95,13 @@ profile and no frame-rate target is claimed from them.
 **Earlier work that helps.** Shared meshes and batched foliage, distance LODs for foliage, pooled projectiles and
 bounded audio sources (see `docs/jehad/PERFORMANCE.md`). No before/after measurement of any single fix was taken.
 
-**Build smoke test.** The Windows player was launched for 30 seconds on 9 Dec: it stayed running and its log had no
-errors or exceptions. The build itself finished with 0 errors (485 shader warnings from packages, none from project code).
+**Note on the numbers.** The table above was measured on the Merged5 scene on 9 Dec. The final scene adds a regional snow box,
+the Ice relic puzzle, a shorter tunnel and a wider Knight mood zone but no new systems that run every frame, and these were
+**not re-measured**.
+
+**Build smoke test (final build).** The final Windows player was launched for 35 seconds on 11 Dec: it stayed running
+(about 0.9 GB working set) and its log had no errors or exceptions. The final Windows build finished with 0 errors in 59 s
+(510 shader warnings from packages, none from project code); the WebGL build finished with 0 errors in 4 min 46 s.
 
 ## 5. Bug triage and stability log (9 Dec)
 
@@ -98,6 +112,11 @@ errors or exceptions. The build itself finished with 0 errors (485 shader warnin
 | Medium | Hints promised things the game did not do | Every hint was checked against the code; true ones were shortened and moved to a small left panel, the original wording is saved in `docs/plan/merged5-hints-backup.md` |
 | Medium | Enemy standing next to the portal; gate faced away from the bridge | Enemy moved to the bridge start; gate turned to face the shore |
 | Low | Boss bar too large, bottom location line distracting | Slim bar with name, health and weakness; location line removed |
+| Medium | Ice relic puzzle: snowballs shot from the platform hit an invisible wall | A leftover tree-trunk collider (the tree had been removed) stood 0.5 m from the plate; disabled it and raised the plate 10 cm so it no longer sinks into the snow. Re-checked with sphere sweeps to all three targets; not fired by hand |
+| Medium | Portal tunnel was long and showed the edge of the world at its end | Shortened to about a 17 m walk, closed both ends with black lids, own black-fog mood, short fade |
+| Low | Boss charge warning too bright on the ground | Alpha-blended strip (0.16 aiming, 0.34 locked) |
+| Low | Red low-health edge showed from the second hit and was distracting | Now only on the last heart (threshold 2 to 1); confirmed it no longer shows at 2 hearts, the one-heart case was not driven live |
+| Low | Amber-forest mood started too early on the path | East edge of its zone moved 10 m inward |
 | Open | Hole in the ice-cave roof and a cleared side path were planned but not built | Cut for time (see section 7) |
 
 Automated play-mode checks run on Merged5: lake gate and ending (20 checks), ice fight and seal (6), the charge attack
@@ -108,18 +127,19 @@ errors.
 
 - **Demo route.** Title → New Game → fight any guardian (Knight is closest; show its weakness in the bar and a charge
   warning line) → Fire dungeon and Ice cave → collect echoes → place them on the lake gate → walk into the portal → end card.
-- **Fallback.** Run the same route from the zip build. The recorded fallback video is *pending* (section 7).
-- **Repo.** README (setup, controls, build, roles), `docs/ASSET_CREDITS.md`, `docs/reference/contract-changes.md`
-  (every shared-contract change) and `docs/plan/merged5-plan.md` (this round's plan and status).
+- **Fallback.** Run the same route from the Windows zip build (also kept unzipped locally), or open the Unity Play page. The recorded
+  fallback video is *pending* (section 7).
+- **Repo.** README (play link, setup, controls, build, roles), the published `v1.0-final` release with both builds, `docs/ASSET_CREDITS.md`, `docs/reference/contract-changes.md`
+  (every shared-contract change) and `docs/plan/merged5-plan.md` (the last big round's plan and status). Earlier scene copies (`merged/` folder, Merged2 to Merged7) are kept for comparison; `Echoheart_Final` is the only scene in Build Settings.
 
 ## 7. Not done / pending (stated plainly)
 
 - **No build profiler capture.** Only the Editor frame times above. Capturing the Windows build in the Unity Profiler is
   still to do, as is a before/after number for one optimisation.
 - **No recorded fallback video** and **no outside-tester playtest log** (the proposal promised three testers). Only the
-  team's own scripted checks and play are recorded.
+  team's own scripted checks and play are recorded; the repo owner played through the final changes on 10 Dec and reported no problems.
 - **Hole in the ice-cave roof / side-path cleanup** was not built.
-- **Final tag and GitHub release** are not published yet.
+- **Final tag and GitHub release** are published (`v1.0-final`, Windows and web zips); a recorded fallback video is not linked.
 - The team worked directly on `main` on the last days at the team's own decision (8 Dec), so the later history has no PR
   reviews; the earlier milestone work did use branches and PRs.
 

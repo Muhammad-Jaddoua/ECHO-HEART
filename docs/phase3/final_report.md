@@ -1,189 +1,235 @@
-# ECHOHEART — final build report
+# ECHOHEART - Phase 3 Final Build Report
 
-**Team:** Muhammad Jaddoua, Tariq Alothman, Jehad Alharbi · SWE 402, KFUPM, Term 261 · Instructor: Dr. Omar Hammad  
-**Build:** `Echoheart_Final` (scene `Assets/_Project/Scenes/Echoheart_Final.unity`; Windows 64-bit and WebGL, Unity 6000.3.27f1, URP), release `v1.0-final`  
-**Release candidate links:** [GitHub Release v1.0-final](https://github.com/Muhammad-Jaddoua/ECHO-HEART/releases/tag/v1.0-final) (Windows and web zips) · [Play in the browser (Unity Play)](https://play.unity.com/en/games/64fa2851-1153-43fe-a79e-72d831277c83/echoheart)  
-**Report state:** updated on 11 Dec for the final build. Every number below was measured; anything not measured is
-listed as *pending* in section 7 and is not claimed. Performance numbers in section 4 were taken on the earlier Merged5 scene
-(see the note there).
+**SWE 402 Game Programming, KFUPM, Term 261**  
+**Team:** Muhammad Jaddoua, Tariq Alothman and Jehad Alharbi  
+**Instructor:** Dr. Omar Hammad  
+**Report date:** 11 December 2026  
+**Release:** [v1.0-final](https://github.com/Muhammad-Jaddoua/ECHO-HEART/releases/tag/v1.0-final), tagged commit [`d2fa801`](https://github.com/Muhammad-Jaddoua/ECHO-HEART/commit/d2fa801460f579737e0acd24e3b511bf9663a2b0)  
+**Production scene:** `Assets/_Project/Scenes/Echoheart_Final.unity`  
+**Engine and pipeline:** Unity 6000.3.27f1, Universal Render Pipeline (URP)
+
+Prepared against the [Phase 3 requirements and rubric](https://github.com/gamedevkfupm/swe402/blob/main/project/Phase3_Final_Build_Description.md).
 
 ## 1. Final build summary
 
-**What it is.** A short third-person adventure on one island. The player inhales enemies to copy **Sword**, **Ice** or
-**Fire** (one held at a time) and beats four guardians in any order: the Stone Knight, the Cinder Colossus (fire), the
-Frost Warden (ice) and the Celestial Sentinel. Each guardian drops an Echo. Placing all four on the lake gate opens a
-portal, and walking into it ends the game.
+### Playable experience
 
-**Run it.** Download `Echoheart_Final_Windows.zip` from the [release](https://github.com/Muhammad-Jaddoua/ECHO-HEART/releases/tag/v1.0-final), unzip and start `Echoheart.exe`
-(Windows 10/11, 64-bit, about 170 MB unpacked), or play the web version on [Unity Play](https://play.unity.com/en/games/64fa2851-1153-43fe-a79e-72d831277c83/echoheart).
-To build from source: open the repo in Unity 6000.3.27f1, open `Assets/_Project/Scenes/Echoheart_Final.unity`, then
-*File → Build Profiles → Windows* with only that scene in the list (it is the one scene in Build Settings).
+ECHOHEART is a single-player, third-person action adventure on one island. The player explores woodland, lakeside, snow and dungeon areas; inhales ordinary enemies to borrow **Sword**, **ICE** or **Fire**; and holds one power at a time. Capturing an enemy replaces the current power, while defeating it by attacking does not grant that power.
+
+Four guardians can be challenged in any order. Each uses ranged shots, a ground slam and a telegraphed charge, followed by recovery windows. Defeating a guardian yields an Echo and adds one maximum-health point. The player starts with three hearts. The Stone Knight is weak to Sword, the Cinder Colossus to ICE, and the Frost Warden to Fire; the Celestial Sentinel has no elemental weakness.
+
+The final objective is to bring the four Echoes to the lake gate and press **E** to place them. The completed gate wakes, sinks and opens a portal. Walking through the portal leads into a short gold-to-black tunnel and then the completion screen. A separate ending message rewards finding every relic.
+
+New Game, pause/resume, death, retry and completion are integrated with movement, combat, roll and swimming. Retry restores the player through the session-flow system; a new game resets the run. All areas belong to one playable Unity scene.
+
+### Release candidate and run instructions
+
+| Delivery | Link or location | How to run |
+|---|---|---|
+| Windows 64-bit player | [Echoheart_Final_Windows.zip](https://github.com/Muhammad-Jaddoua/ECHO-HEART/releases/download/v1.0-final/Echoheart_Final_Windows.zip) | Extract the entire ZIP and run `Echoheart.exe`. Keep its data folder and bundled libraries beside the executable. |
+| Playable web build | [ECHOHEART on Unity Play](https://play.unity.com/en/games/64fa2851-1153-43fe-a79e-72d831277c83/echoheart) | Open the page, allow the initial download, and click inside the game to capture the mouse. |
+| Web build archive | [Echoheart_Final_Web.zip](https://github.com/Muhammad-Jaddoua/ECHO-HEART/releases/download/v1.0-final/Echoheart_Final_Web.zip) | Extract and serve through HTTP. Opening `index.html` directly through `file://` is insufficient. |
+| Source and build instructions | [Repository README](../../README.md) | Use the pinned Unity version and Git LFS, then open `Echoheart_Final.unity`. |
+
+To reproduce the released source:
+
+```bash
+git lfs install
+git clone https://github.com/Muhammad-Jaddoua/ECHO-HEART
+cd ECHO-HEART
+git checkout v1.0-final
+git lfs pull
+```
+
+Open the project in Unity **6000.3.27f1**, allow imports/restoration to finish, and open `Echoheart_Final.unity`. It is the only enabled scene in [Build Settings](../../ProjectSettings/EditorBuildSettings.asset). In **File > Build Profiles**, select Windows or Web and build into `Builds/`. Web uses the project's full-window template, Gzip and decompression fallback.
+
+For a local web preview, serve the extracted web-build directory:
+
+```bash
+python -m http.server 8000
+```
+
+Visit `http://localhost:8000`. The web ZIP is approximately 59 MiB; loading time was not measured. Web builds hide Quit.
+
+### Controls
 
 | Input | Action |
 |---|---|
-| WASD / left stick | Move |
-| Mouse / right stick | Camera |
-| Shift | Run |
+| WASD / left stick | Camera-relative movement |
+| Mouse / right stick | Orbit camera |
+| Left Shift | Run |
 | Space | Jump |
 | Left Ctrl / gamepad B | Roll |
-| Right mouse (hold) | Inhale an enemy to copy its power |
-| Left mouse | Use the held power |
-| E | Interact (place echoes, open chests) |
-| M | Map |
-| Esc | Pause |
+| Hold right mouse | Inhale an enemy and copy its power |
+| Left mouse | Use the current power; hold for Fire |
+| E | Interact with chests and place Echoes at the gate |
+| M | Open or close the map |
+| Esc | Pause, resume or go back in menus |
 
-**Web version.** The same scene builds for WebGL (59 MB, Gzip with decompression fallback; zip attached to the release and
-published on Unity Play); see the README for how to build and serve it. The earlier Merged5 web build was loaded and played in a
-browser on 9 Dec: title, pause, settings and developer mode work. The final web build was uploaded to Unity Play but no frame-rate
-measurement was taken in the browser, and mouse-capture behaviour was only checked in an embedded browser pane, so check it in a
-normal browser before relying on it for a demo.
+Swimming activates through the water system. Settings offer Music/SFX volume, reverting display previews, UI scale, contrast, reduced motion, hints, crosshair and map options. Developer mode starts off and adds inspection shortcuts for moods, powers, teleports, health, relics and the portal.
 
-**Developer mode.** *Settings → Adventure → Developer mode* (off at every start) opens a Developer tab for demos and
-testing: force any mood, take any power, teleport to an area, take no damage, show the frame rate, heal, and defeat the
-guardians and open the lake portal. A play-mode check drives the real settings buttons and confirms each function
-(all moods shown, damage blocked, powers, all 7 teleports standing on ground, portal opened).
+## 2. Gameplay, physics and AI integration
 
-**Rules worth knowing.** The player has 3 hearts. Each guardian has a weakness shown in its health bar: the Knight takes
-double from the Sword, the Cinder Colossus from Ice, the Frost Warden from Fire; the Celestial Sentinel has none. Every
-guardian uses the same three attacks (ranged shot, ground slam, and a charge with a ground warning line).
+**Player and flow.** [PlayerMotor](../../Assets/_Project/Scripts/Player/PlayerMotor.cs) owns movement, while [PlayerAbilityHolder](../../Assets/_Project/Scripts/Player/PlayerAbilityHolder.cs) owns the single power slot. [SessionFlowV13](../../Assets/_Project/Scripts/World/Jehad/V1_3/SessionFlowV13.cs) coordinates state changes and retry transactions. This separation lets menus and presentation observe gameplay without becoming damage or progression owners.
 
-## 2. Visual production
+**Collision and hit accounting.** [MeleeHitbox](../../Assets/_Project/Scripts/Combat/MeleeHitbox.cs) uses a timed volume, a reusable non-allocating overlap buffer and a per-swing target set. [Projectile](../../Assets/_Project/Scripts/Combat/Projectile.cs) sphere-casts its travelled segment to catch hits between frames. Explicit masks, teams and attack identifiers prevent self-hits and duplicate damage from the same attack.
 
-- **Mood system.** A zone-based atmosphere (`AtmosphereDirector` and `AtmosphereZone`) blends fog, light, sky and
-  post-processing by where the player stands: meadow, Celestial woodland, snow, grotto, and the guardian arenas.
-  Fade widths and mood assets were kept identical to the earlier AnimationPolish_V6 scene.
-- **Painted look.** `WorldStyle` repaints environment materials with the project's `Painted` shader for one style across
-  third-party nature packs.
-- **Characters and animation.** Ready-made animated models (credited in `docs/ASSET_CREDITS.md`) driven by
-  presentation-only scripts, so gameplay timing never depends on animation.
-- **Last-day additions (Merged5).** Snow and the ice mood spill out in front of the ice cave; the cave is sealed with
-  icicles during the Frost Warden fight; the charge attack shows a coloured ground line; the ending is a gold-and-black
-  spiral tunnel that fades to black before the end card; the boss bar is slim and shows the weakness; hints sit in a
-  small left-side panel.
-- **Final-build changes (Merged6x → Merged7 → Final).** The charge-attack ground warning is now translucent like the slam
-  warning; the portal tunnel is shorter, closed at both ends and fades from bright gold to pure black (its own mood
-  `Mood_Tunnel`, so no island fog shows); the Knight's royal mood now covers the forest within 45 m of the arena so the player
-  can tell a guardian area is near; the amber-forest boundary moved slightly so it starts where the amber trees do; the red
-  low-health edge shows only on the last heart; the snow spills out of the ice cave through a regional snow box and a
-  matching ice mood (teammate work merged in).
+**State-driven challenge.** Ordinary enemies share an [EnemyBrain](../../Assets/_Project/Scripts/AI/EnemyBrain.cs) with variant attack behaviour. [BossBrain](../../Assets/_Project/Scripts/AI/BossBrain.cs) uses `Idle`, `Telegraph`, `Attack`, `Recover` and `Defeated` states. It chooses slam, ranged shot or charge according to range and attack rules. A charge stops tracking the player partway through its warning so that a committed line can be dodged. Arena confinement stops pursuit and charges from carrying bosses outside their encounter spaces. Definitions hold tuning data, so the same implementation supports all four guardians.
 
-## 3. Audio
+**Progression.** [Merged3World](../../Assets/_Project/merged/Scripts/Merged3/Merged3World.cs) records one reward per guardian and delegates final activation to [Merged4Gate](../../Assets/_Project/merged/Scripts/Merged3/Merged4Gate.cs). The gate has explicit closed, waking, sinking, blinding and open stages, with guarded Echo placement and one completion path. This keeps rewards, presentation and completion from independently advancing the same objective twice.
 
-Region music crossfades by place, a separate battle track plays during a guardian fight, and ambient loops, footsteps,
-combat and UI sounds are event-driven. The lake gate has its own sounds: echo pickup, placing each echo, a heartbeat that
-grows as echoes are placed, the sink, the portal opening and a looping hum. A scripted check confirms each of those
-sounds plays at the right moment and the hum stops on a new game.
+## 3. Visual production pass
 
-## 4. Performance and stability
+| Area of production | Final decision and purpose |
+|---|---|
+| Lighting and atmosphere | [AtmosphereDirector](../../Assets/_Project/Scripts/World/Atmosphere/AtmosphereDirector.cs) blends directional light, ambient color, fog, sky and mood parameters through spatial zones. Meadow, woodland, snow, grotto and guardian areas have distinct identities. The Knight mood reaches into the surrounding forest, while the woodland boundary was aligned with the actual trees. |
+| Materials and shaders | [WorldStyle](../../Assets/_Project/Scripts/World/Atmosphere/WorldStyle.cs) applies a consistent painted treatment to environment materials from different asset packs. The custom [Painted shader](../../Assets/_Project/Materials/Atmosphere/Painted.shader) supplies the surface style with shadow and depth passes. [PaintedWater](../../Assets/_Project/Materials/Atmosphere/PaintedWater.shader) adds ripples, reflection/glitter and shore foam, with mood-dependent frozen or molten variations. |
+| Combat VFX and readability | Element colors identify attacks and copied powers. Slam areas and charge lines communicate danger before damage. The final charge warning is translucent so it remains visible without covering the ground. Capture, hits, rewards and defeat have separate feedback. |
+| Animation | [PlayerVisual](../../Assets/_Project/Scripts/Player/PlayerVisual.cs) selects locomotion, attack, inhale, hurt, defeat and roll presentation from gameplay state. Upper-body masking lets arms act while legs continue moving. Swimming combines movement-dependent body lean/lift with procedural strokes because the imported animation pack has no dedicated swim clip. Damage and attack timing remain gameplay-driven. |
+| Camera | [PlayerCameraInput](../../Assets/_Project/Scripts/Player/PlayerCameraInput.cs) drives the Cinemachine orbit from the same input reader as movement, with separate mouse/stick handling and pause-aware cursor control. Respawn and teleport reset the camera behind the player rather than sweeping across the island. Scenic title framing and bounded game-feel effects add presentation without changing the control model. |
+| Post-processing | A runtime URP volume uses neutral tonemapping, color adjustments, bloom and vignette. Parameters follow the current mood. The tunnel has its own black-fog mood so island atmosphere does not leak into the ending. The red low-health edge is restricted to the last heart. |
+| HUD and usability | Heart-based health, power identification, relic/Echo progress, map, interaction prompts and a slim contextual boss bar expose the current state. Weakness appears inside the boss bar. Hints were shortened and moved into a small side panel; redundant bottom-of-screen information was removed. |
 
-**Measured (Unity Editor, play mode).** Hardware: Intel Core i7-14650HX, NVIDIA GeForce RTX 4060 Laptop GPU, 32 GB RAM,
-Game view 1453 x 734, VSync off. Each row is 8 seconds of play at the spot, sampled once per frame.
+Regional snow and an ice atmosphere extend onto the approach to Frostveil. Solid bridge decks, adjusted scenery placement and the Ice relic puzzle were integrated through the later merged scenes. The final portal tunnel was shortened, capped and faded from gold to black to hide the edge of the world and make completion more deliberate.
 
-| Spot | Avg frame | p99 | Worst | GC collections |
-|---|---|---|---|---|
-| Start meadow | 24.8 ms (40 fps) | 29.9 ms | 42.3 ms | 1 |
-| Amber forest | 24.0 ms (42 fps) | 30.2 ms | 45.7 ms | 1 |
-| Knight arena fight | 21.7 ms (46 fps) | 29.3 ms | 39.4 ms | 1 |
-| Fire dungeon fight | 21.0 ms (48 fps) | 27.7 ms | 35.6 ms | 1 |
-| Ice cave fight | 22.0 ms (46 fps) | 26.5 ms | 29.2 ms | 0 |
-| Lake gate | 23.9 ms (42 fps) | 32.3 ms | 43.0 ms | 0 |
+Models, textures, sounds and generated/project-authored graphics are listed in [Asset Credits](../ASSET_CREDITS.md). The Echo Heart chamber artwork is identified there as generated imagery fitted to the team's heart outline. The credits still identify missing licence-text confirmation for the TomMusic and Leohpaz audio packs; this provenance gap remains documented rather than being described as fully cleared.
 
-These are Editor numbers: the Editor itself, the Scene view and the tooling that drove the test all cost frame time, so the
-standalone build should do better. They show no spikes and almost no garbage collection, but they are **not** a build
-profile and no frame-rate target is claimed from them.
+## 4. Audio production pass
 
-**Earlier work that helps.** Shared meshes and batched foliage, distance LODs for foliage, pooled projectiles and
-bounded audio sources (see `docs/jehad/PERFORMANCE.md`). No before/after measurement of any single fix was taken.
+**Music integration and mix.** [Merged3Music](../../Assets/_Project/merged/Scripts/Merged3/Merged3Music.cs) owns twelve music sources: eight area slots and four battle slots. [RegionWeights](../../Assets/_Project/merged/Scripts/Merged3/Merged3Rules.cs) computes spatial area contributions, and the music mixer eases toward those weights. Source gain uses the square root of each weight for an equal-power-style blend. A guardian encounter selects its battle slot; ambience is ducked during combat so warnings and attacks stay prominent. Pause and death reduce music level, while Music and SFX remain separately adjustable. External music ownership suppresses the legacy regional music layer to avoid two soundtrack systems playing together.
 
-**Note on the numbers.** The table above was measured on the Merged5 scene on 9 Dec. The final scene adds a regional snow box,
-the Ice relic puzzle, a shorter tunnel and a wider Knight mood zone but no new systems that run every frame, and these were
-**not re-measured**.
+**Event-driven feedback.** Capture, attacks, hits, hurt, defeat, movement, pickups, chests and UI actions trigger distinct sounds. [WorldAudioV15](../../Assets/_Project/Scripts/Audio/Jehad/V1_5/WorldAudioV15.cs) reuses eight world-SFX voices and has dedicated held-action/ambient channels. Repeated footsteps sit below significant attack, warning and reward cues. Fire and inhale loops follow held actions and stop when their action/state ends.
 
-**Build smoke test (final build).** The final Windows player was launched for 35 seconds on 11 Dec: it stayed running
-(about 0.9 GB working set) and its log had no errors or exceptions. The final Windows build finished with 0 errors in 59 s
-(510 shader warnings from packages, none from project code); the WebGL build finished with 0 errors in 4 min 46 s.
+**Spatial sound.** World effects use 3D sources with distance attenuation; the reusable world voices use a linear rolloff from 2 m to 32 m. Music is non-spatial. Water sound follows the nearest point on the water route, and mood ambience supports local identity. The lake gate adds placement sounds, a strengthening heartbeat, waking/sinking/opening cues and a spatial portal hum. The gate's source events are tied to its stages, and its reset path stops the hum for a new run.
 
-## 5. Bug triage and stability log (9 Dec)
+Merged5 gate-audio checks covered cue ordering and hum reset. No final-build loudness measurement or listening capture is attached.
 
-| Severity | Issue | Resolution |
+## 5. Performance and optimization report
+
+### Target and recorded conditions
+
+The [proposal-derived design target](../reference/game-design.md) is **60 FPS at 1920 x 1080**, corresponding to a **16.67 ms frame budget**. Final standalone compliance with that target has not been established.
+
+The team recorded the following measurements on **Merged5 on 9 December 2026**, in Unity Editor Play mode, on an **Intel Core i7-14650HX, NVIDIA GeForce RTX 4060 Laptop GPU and 32 GB RAM**. Game-view resolution was **1453 x 734**, VSync was off, and each location was sampled once per frame for **8 seconds**. These values are carried forward from the [team's recorded report](https://github.com/Muhammad-Jaddoua/ECHO-HEART/blob/534f187ff1f3779886332eec1b33e2979eab5d0d/docs/phase3/final_report.md); they were not re-measured for this revision.
+
+| Workload | Average frame (ms) | 99th percentile (ms) | Worst frame (ms) | GC collections |
+|---|---:|---:|---:|---:|
+| Start meadow | 24.8 | 29.9 | 42.3 | 1 |
+| Amber forest | 24.0 | 30.2 | 45.7 | 1 |
+| Knight arena fight | 21.7 | 29.3 | 39.4 | 1 |
+| Fire dungeon fight | 21.0 | 27.7 | 35.6 | 1 |
+| Ice cave fight | 22.0 | 26.5 | 29.2 | 0 |
+| Lake gate | 23.9 | 32.3 | 43.0 | 0 |
+
+These Editor averages correspond to approximately **40-48 FPS** and all exceed the 16.67 ms target budget. The 45.7 ms worst frame shows a spike; low collection counts do not establish zero allocation. Missing CPU/GPU timings, allocation call stacks, rendering counters and profiler screenshots prevent attribution to a dominant bottleneck. The short Editor samples do not verify final-player performance at 1080p.
+
+### Optimization work and measured scope
+
+| Pressure point | Implemented response | Evidence and limit |
 |---|---|---|
-| High | Widening the amber-forest mood zone also covered the start meadow, giving it the wrong mood | Zone resized; meadow checked against V6 |
-| Medium | Ice cave could be entered or left during the boss fight | `Merged4CaveSeal` closes it with icicles during the fight and opens it when the guardian falls. Tested: open before, sealed during, blocks the way out, open after |
-| Medium | Hints promised things the game did not do | Every hint was checked against the code; true ones were shortened and moved to a small left panel, the original wording is saved in `docs/plan/merged5-hints-backup.md` |
-| Medium | Enemy standing next to the portal; gate faced away from the bridge | Enemy moved to the bridge start; gate turned to face the shore |
-| Low | Boss bar too large, bottom location line distracting | Slim bar with name, health and weakness; location line removed |
-| High | Outside playtesters found the game loop made no sense: the goal was about hearts, but there was no heart in the world | Added the lake gate and the portal ending so the four Echoes lead to a clear finish |
-| Medium | Ice relic puzzle: snowballs shot from the platform hit an invisible wall | A leftover tree-trunk collider (the tree had been removed) stood 0.5 m from the plate; disabled it and raised the plate 10 cm so it no longer sinks into the snow. Re-checked with sphere sweeps to all three targets, and confirmed working in play by the repo owner |
-| Medium | Portal tunnel was long and showed the edge of the world at its end | Shortened to about a 17 m walk, closed both ends with black lids, own black-fog mood, short fade |
-| Low | Boss charge warning too bright on the ground | Alpha-blended strip (0.16 aiming, 0.34 locked) |
-| Low | Red low-health edge showed from the second hit and was distracting | Now only on the last heart (threshold 2 to 1); confirmed in play that it shows on the last heart only |
-| Low | Amber-forest mood started too early on the path | East edge of its zone moved 10 m inward |
+| Dense scenery and repeated vegetation | Shared foliage meshes, spatial batches, cached matrices/frustum planes, visibility bounds and distant tree LODs. | [Performance notes](../jehad/PERFORMANCE.md). Intended to reduce duplicated geometry and off-screen work; no isolated native before/after timing was captured. |
+| Repeated combat queries | Reusable buffers in melee overlap and projectile sweep queries; per-attack hit tracking. | Combat source linked in section 2. The query buffers avoid repeatedly allocating result arrays; their final-frame benefit is not separately measured. |
+| Audio/VFX object growth | Eight reusable world-SFX voices and bounded feedback/sparkle systems. | Audio source and performance notes. This bounds those subsystems, not every sound or particle source in the game. |
+| Repeated number formatting | Cached formatted strings when the displayed value is unchanged. | A recorded .NET 8 microbenchmark measured the actual count-text helper; results below. It does not measure Unity UI rebuilds or player frame time. |
 
-Automated play-mode checks run on Merged5: lake gate and ending (20 checks), ice fight and seal (6), the charge attack
-for all four bosses, the enlarged fire room with its two dragons and the extra knight. All pass; the Unity console has no
-errors.
+**Measured isolated improvement.** The [V1.27 validation record](../jehad/versions/Jehad_V1.27.validation.json) contains 10,000 warmed unchanged-value calls for each formatter case:
 
-## 6. Presentation package
+| Formatter case | Previous expressions: allocated managed bytes | Cached helper: allocated managed bytes |
+|---|---:|---:|
+| Display counter | 1,680,000 | 0 |
+| Pending counter | 400,000 | 0 |
 
-- **Demo route.** Title → New Game → fight any guardian (Knight is closest; show its weakness in the bar and a charge
-  warning line) → Fire dungeon and Ice cave → collect echoes → place them on the lake gate → walk into the portal → end card.
-- **Fallback.** Run the same route from the Windows zip build (also kept unzipped locally), or open the Unity Play page. The recorded
-  fallback video is *pending* (section 7).
-- **Repo.** README (play link, setup, controls, build, roles), the published `v1.0-final` release with both builds, `docs/ASSET_CREDITS.md`, `docs/reference/contract-changes.md`
-  (every shared-contract change) and `docs/plan/merged5-plan.md` (the last big round's plan and status). Earlier scene copies (`merged/` folder, Merged2 to Merged7) are kept for comparison; `Echoheart_Final` is the only scene in Build Settings.
+This earlier component test demonstrates removed repeated string allocations. Construction, changed values and other UI work can still allocate; it is not a final-player benchmark.
 
-## 7. Not done / pending (stated plainly)
+**Remaining investigation.** [ProjectileAttack](../../Assets/_Project/Scripts/Combat/ProjectileAttack.cs) still instantiates shots and optional use VFX, so complete projectile pooling is not claimed. Profiling the released player should establish the dominant markers before comparing individual fixes.
 
-- **No build profiler capture.** Only the Editor frame times above. Capturing the Windows build in the Unity Profiler is
-  still to do, as is a before/after number for one optimisation.
-- **No recorded fallback video yet** (the team will record it from the Windows build).
-- **Outside playtesting happened but was not logged formally.** Outside testers played the game and told the team what confused
-  them; the findings were fixed in the final build (the heart-less goal became the lake gate and portal ending, world bugs
-  were fixed, and the ice puzzle platform that sank into the ground was raised). There is no written session log.
-- **Final tag and GitHub release** are published (`v1.0-final`, Windows and web zips); a recorded fallback video is not linked.
-- The team worked directly on `main` on the last days at the team's own decision (8 Dec), so the later history has no PR
-  reviews; the earlier milestone work did use branches and PRs.
+### Final-build stability evidence
 
-## 8. Postmortem
+The team's 11 December record reports a Windows build completed in **59 s with 0 errors**, with **510 warnings attributed to packages**, and a WebGL build completed in **4 min 46 s with 0 errors**. The Windows player was then left running for **35 seconds**, at approximately **0.9 GB working set**, with no errors or exceptions reported in its log. This is a launch smoke test, not a sustained performance test or proof of a full end-to-end playthrough.
 
-**What worked.** Putting each change in its own scene copy (Merged3 → Merged4 → Merged5) kept a playable version at every
-step and made comparing against older versions easy. Data-driven bosses (one definition per guardian, one shared brain)
-meant a new attack such as the charge was written once and worked for all four. Small scripted play-mode checks caught
-real mistakes, for example a mood zone that quietly changed the start meadow.
+Changes after Merged5 were not re-profiled. Final-player captures, controlled native before/after results, final-browser FPS/loading measurements and raw build/runtime logs remain missing. Browser mouse capture was checked only in an embedded pane; a normal-browser demo check is still needed.
 
-**What went wrong.** Scope grew far past the proposal (four bosses, swimming, roll, minimap, a lake gate) and the last
-days were spent on polish while profiling, outside testers and the fallback video slipped. Early checks that only read
-code missed a missing namespace that Unity caught at compile time, so native checks should come first. Several late
-changes were made directly on `main`, which skipped the review the course asks for.
+## 6. Bug triage and stability log
 
-**Next time.** Profile and record from the first playable build, schedule testers a week before the deadline, and keep
-the branch-and-review workflow to the end.
+Priority uses **P1** for major gameplay/progression risks, **P2** for significant interaction or presentation problems, and **P3** for smaller readability issues. Verification is stated separately from implementation.
+
+| Priority | Issue | Resolution | Recorded verification |
+|---|---|---|---|
+| P1 | Outside testers could not connect the heart-related goal to a visible objective in the world. | Added the lake gate, placeable Echoes and portal ending to make progress and the finish explicit. | Outside feedback and the resulting changes are recorded retrospectively in the latest team report. |
+| P1 | Bosses could follow the player outside their arenas. | Added arena confinement for pursuit, charges and return movement. | Present in the final boss/world source and documented in the final integration history; no separate final-build capture is attached. |
+| P1 | The Ice cave remained enterable/exitable during its encounter. | An icicle seal closes for the fight and releases after defeat/reset. | Merged5 scripted checks covered open-before, sealed-during, blocked passage and open-after behaviour. |
+| P2 | Expanding woodland atmosphere changed the starting meadow's mood. | Resized the zone and compared the meadow against the earlier atmosphere reference. | Team integration check recorded in the earlier final report. |
+| P2 | The Ice relic platform's shots hit an invisible obstacle. | Disabled a stale tree-trunk collider and raised the plate by 0.1 m. | Sphere sweeps reached all three targets; the repository owner subsequently confirmed the puzzle working in play. |
+| P2 | The gate faced away from the bridge and an enemy occupied its approach. | Rotated the gate and moved the enemy to the far bridge approach. | Recorded scene-placement correction. |
+| P2 | The ending tunnel was too long and exposed the world edge. | Shortened the walk, capped both ends, applied a tunnel-specific black-fog mood and refined the fade. | Included in the final scene; earlier gate/ending checks were run on Merged5. |
+| P2 | Hints described behaviour the game did not provide. | Checked hints against implementation, shortened them and moved them into a compact side panel. | Original text preserved in the [hint backup](../plan/merged5-hints-backup.md). |
+| P3 | Boss health UI and the bottom location line obscured play. | Used a slim boss bar with its weakness and removed redundant location text. | Recorded UI revision. |
+| P3 | Charge warnings overpowered the ground underneath them. | Replaced the bright strip with a translucent aiming/locked warning. | Implemented in the final warning material/script. |
+| P3 | The red low-health edge appeared too early. | Changed it to appear only on the last heart. | The latest team record confirms in play that it shows only on the last heart. |
+
+Recorded Merged5 checks cover the gate/ending (**20**), Ice fight/seal (**6**), all four bosses' charges and the enlarged Fire room/extra enemies. These are earlier integration checks, not a fresh run of the final binaries.
+
+**Outside playtesting.** External testers did play the game and report unclear goals, world problems and the sinking Ice puzzle platform. Their findings informed the gate/portal ending and world/puzzle fixes. This is retrospective feedback evidence: tester identities, session dates, counts and a structured session log were not preserved, so the original three-tester target cannot be verified from the record. The owner also reported a problem-free playthrough on 10 December.
+
+**Carry-over and known limits:** final standalone profiling, formal playtest documentation, the video recording and audio licence-text confirmations remain open.
+
+## 7. Final presentation package and repository cleanup
+
+### Live demonstration plan
+
+| Segment | What to show | Technical point |
+|---|---|---|
+| Opening | Launch the released player, New Game, movement and camera. | Reproducible build and clear controls. |
+| Core loop | Inhale an enemy, replace a power, attack and collect a reward. | One-slot ability ownership and immediate feedback. |
+| Encounter | Fight the Stone Knight; show weakness, slam/charge warnings, roll and recovery. | Shared boss FSM, hit response and readable VFX. |
+| Production tour | Show woodland, Frostveil and water, with an area-music transition. Briefly show settings/map. | Lighting/material/audio integration, animation and usability. |
+| Failure and ending | Demonstrate retry, then place four Echoes and enter the lake portal/tunnel. | Fail/win state flow and the guarded completion sequence. |
+
+Normal gameplay is preferred. Any Developer-tab teleport or portal shortcut used for a compressed tour must be disclosed. No rehearsal record is attached.
+
+### Fallback media and offline plan
+
+**Fallback demo video URL:**
+<!-- Paste the final-build recording URL on the line above before submission. Intentionally blank for the team's upcoming recording. -->
+
+The recording is pending. It will follow the released build from title to ending, with controls and any shortcuts identified. The published Windows ZIP is the offline executable backup; the rubric still requires the separate recording.
+
+### Release and repository state
+
+- [v1.0-final](https://github.com/Muhammad-Jaddoua/ECHO-HEART/releases/tag/v1.0-final) publishes both Windows and Web archives and identifies the released source snapshot.
+- The [README](../../README.md) supplies the play link, controls, setup, build instructions and team roles. `Echoheart_Final` is the sole enabled build scene; earlier merged scenes remain for comparison rather than being included in the final scene list.
+- [Asset Credits](../ASSET_CREDITS.md), the [contract-change log](../reference/contract-changes.md) and the [last polish plan](../plan/merged5-plan.md) retain the production trail and cut work.
+- [Issues](https://github.com/Muhammad-Jaddoua/ECHO-HEART/issues), [pull requests](https://github.com/Muhammad-Jaddoua/ECHO-HEART/pulls) and commits retain the collaboration record. Earlier work used branches/PRs; final integration moved directly onto `main` by team decision, falling short of the course's teammate-reviewed PR policy.
+- This report revision updates documentation. It does not replace the release archives, move the final tag or claim that missing captures were produced.
+
+## 8. Team postmortem
+
+**What worked.** Versioned checkpoints enabled comparison while retaining playable references. Shared contracts separated player, combat, UI and world ownership, and one data-driven charge implementation supported four guardians. Outside feedback exposed the unclear goal and prompted the gate/portal ending. Native checks caught concrete errors such as an atmosphere boundary affecting the start area. The final scene and published archives provide a clear delivery target.
+
+**What failed.** Growth from one guardian and a small clearing to four encounters, more regions, swimming, roll, a map and a staged ending displaced standalone profiling, formal playtest records, recording and review. Source-only checks missed problems exposed by Unity compilation and gameplay. Direct integration on `main` reduced review discipline. Earlier scene copies also remained coupled when they referenced shared prefabs or scripts.
+
+**What we would change.** Freeze content earlier; use native compile/play checks before polishing; profile the released player from the first complete loop; schedule outside testers and recording before the final week; and keep branch/PR review through release. Near-term work is a final-player 1080p profile on the declared hardware, a controlled optimization comparison guided by that capture, completion of the fallback recording, and closure of the remaining playtest/provenance records. Additional content comes after these delivery gaps.
 
 ## 9. Team contributions in Phase 3
 
-Roles follow the Milestone 2 plan. This section lists what each person added in the final phase, from the commit history.
+The following preserves the [team's latest contribution record](https://github.com/Muhammad-Jaddoua/ECHO-HEART/blob/f26c19d4deca7cf09fd3176a1e12e3ebf544462e/docs/phase3/final_report.md#9-team-contributions-in-phase-3), extending the original milestone roles to reflect the final production work.
 
-**Muhammad Jaddoua** (combat, boss AI, health/damage, core contracts, then the polish and final-loop pass)
-- *Art and animation:* imported only the used character, boss, weapon and dragon packs (all credited), animated characters,
-  bosses and attack effects (AnimationPolish V2 to V6), element boss effects, moving while attacking and inhaling.
-- *Atmosphere and look:* the per-area mood system and mood zones, the painted look, boss themes and game feel, smooth ground
-  borders and snow line, the ice area rebuild (rim, cave entrance, icicles, snow), the fire entrance and deep passage, the whole
-  amber forest on one mood, and the final tuning of zone boundaries (amber nudge, Knight mood out to 45 m).
-- *Audio:* picked music and sounds, area music blended along the same gradients as the scenery, boss and water sounds, and the gate,
-  echo and portal sounds.
-- *Game loop and world:* four independent guardians with weaknesses, the Echo drop on defeat, the lake gate with its four echo
-  cavities and the gold-and-black portal ending with its tunnel, three starting hearts, the slim boss bar, left-side hints, the
-  ice-cave icicle seal, the larger fire room, and extra enemies in the arenas.
-- *Combat:* the third boss attack (a mid-range charge with a ground warning line, shared by all four bosses) and its translucent warning.
-- *Player and UI:* swimming with splashes and swim sprint, roll on Left Ctrl, gamepad interact and map, floating hearts with a
-  heartbeat, the anatomical Echo Heart, a round minimap, and the relic counter.
-- *Release engineering:* developer mode, the final scene (`Echoheart_Final`), the Windows and WebGL builds with a custom page
-  template, the GitHub release, the Unity Play page, the README and this report.
+**Muhammad Jaddoua** led the Phase 3 polish and final-loop pass alongside combat, boss AI, health/damage and core contracts. His work covered the selected character/boss/weapon/dragon imports and animation, elemental attack effects, the painted look, area moods and boss themes, game feel, ground/snow transitions and Ice/Fire/woodland presentation. He selected/integrated music and sound, blended area music, and added gate/Echo/portal audio. Final-loop work included four independent guardians and weaknesses, Echo drops, the lake gate and tunnel ending, three starting hearts, the slim boss bar, compact hints, the cave seal, the larger Fire room and extra enemies. He also implemented the shared charge and warning, swimming/splashes/sprint, roll, gamepad interaction/map support, floating health hearts, anatomical Echo Heart, round minimap and relic counter. Release work included developer mode, the final scene, Windows/WebGL builds, web template, release, Unity Play page and documentation.
 
-**Tariq Alothman** (player movement, camera, inhale, HUD, scene integration): late-phase additions merged into the final
-scene include the regional snow and matching ice mood, solid bridge decks, the player slope fix, the Ice relic puzzle,
-a developer shortcut to collect every relic, and keeping the bosses inside their arenas.
+**Tariq Alothman** owned the player movement, camera, inhale, HUD and integration foundation. His late-phase contributions merged into the final scene included regional snow and its matching mood, solid bridge decks, the player slope fix, the Ice relic puzzle, the collect-all-relics developer shortcut and boss arena confinement.
 
-**Jehad Alharbi** (level layout, collectibles and secrets, game flow and menus, audio): the level, secrets and collectibles,
-menu and session flow, and the audio and performance groundwork that the final scene builds on (`docs/jehad/`).
+**Jehad Alharbi** provided the level-layout, collectibles/secrets, menu/session-flow, audio and performance groundwork used by the final scene, documented in [the Jehad handoff](../jehad/README.md).
 
+## 10. Course competency coverage
+
+| Required competency | Demonstrated implementation or evidence |
+|---|---|
+| Core gameplay systems engineering | Camera-relative movement, inhale/copy, a single held power, interaction, retry and the gate-to-ending flow (sections 1-2). |
+| Physics and collision systems | Layer/team masks, swept projectile hits, timed melee volumes and per-attack de-duplication (section 2). |
+| AI behaviour design | Shared enemy logic and the boss Idle/Telegraph/Attack/Recover/Defeated FSM, range-based decisions and arena confinement (section 2). |
+| Real-time graphics pipeline | URP, custom painted/water shaders, lighting, fog and spatial mood blending (section 3). |
+| Technical art and polish | Layered animation, procedural swimming, elemental VFX, camera handling and post-processing (section 3). |
+| Audio systems design | Spatial SFX, event/stage-driven cues, regional music weights, battle mixing and separate volume controls (section 4). |
+| UI/UX feedback | Hearts, power/progress indicators, map, compact prompts, boss weakness and reverting display settings (sections 1 and 3). |
+| Performance optimization and debugging | Editor measurements, the scoped allocation comparison, bounded subsystem strategies and severity-based fixes; final-player evidence remains incomplete (sections 5-6). |
+| Production and collaboration practices | A tagged release, reproducible scene/build selection, named contributions and production records, with the late PR-workflow deviation stated explicitly (sections 7-9). |

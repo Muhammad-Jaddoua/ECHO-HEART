@@ -171,7 +171,7 @@ Recorded Merged5 checks cover the gate/ending (**20**), Ice fight/seal (**6**), 
 
 **Outside playtesting.** External testers did play the game and report unclear goals, world problems and the sinking Ice puzzle platform. Their findings informed the gate/portal ending and world/puzzle fixes. This is retrospective feedback evidence: tester identities, session dates, counts and a structured session log were not preserved, so the original three-tester target cannot be verified from the record. The owner also reported a problem-free playthrough on 10 December.
 
-**Carry-over and known limits:** final standalone profiling, formal playtest documentation, the video recording and audio licence-text confirmations remain open.
+**Carry-over and known limits:** final standalone profiling, formal playtest documentation and audio licence-text confirmations remain open.
 
 ## 7. Final presentation package and repository cleanup
 
@@ -189,10 +189,9 @@ Normal gameplay is preferred. Any Developer-tab teleport or portal shortcut used
 
 ### Fallback media and offline plan
 
-**Fallback demo video URL:**
-<!-- Paste the final-build recording URL on the line above before submission. Intentionally blank for the team's upcoming recording. -->
+**Fallback demo video URL:** <https://github.com/Muhammad-Jaddoua/ECHO-HEART/blob/main/docs/media/echoheart-demo.mp4>
 
-The recording is pending. It will follow the released build from title to ending, with controls and any shortcuts identified. The published Windows ZIP is the offline executable backup; the rubric still requires the separate recording.
+The recording (5 min 33 s, re-encoded to 1080p) is a playthrough of the final build, committed at `docs/media/echoheart-demo.mp4`. The published Windows ZIP remains the offline executable backup.
 
 ### Release and repository state
 

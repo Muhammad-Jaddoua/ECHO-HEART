@@ -147,7 +147,7 @@ A second run with the same settings agreed within about 0.5 ms on every average 
 
 ![CPU and GPU time per spot](perf/cpu_gpu.png)
 
-**Limits of this evidence.** One machine; the Unity Editor was open and idle; god mode was on and no combat was scripted, so a fight-loaded frame budget was not measured; Development Build overhead is included; the numbers come from in-player counters and charts, not Profiler-window screenshots; the WebGL build was not measured.
+**Limits of this evidence.** One machine; the Unity Editor was open and idle; god mode was on and no combat was scripted, so a fight-loaded frame budget was not measured; Development Build overhead is included; the standalone numbers come from in-player counters and charts, and the only Profiler-window capture is the Editor Play-mode screenshot below; the WebGL build was not measured.
 
 **Superseded Editor measurements (history only, not the final result).** The earlier Editor-only measurements below, recorded on **Merged5 on 9 December 2026**, are kept for history and are superseded by the standalone profile. The team recorded them, in Unity Editor Play mode, on an **Intel Core i7-14650HX, NVIDIA GeForce RTX 4060 Laptop GPU and 32 GB RAM**. Game-view resolution was **1453 x 734**, VSync was off, and each location was sampled once per frame for **8 seconds**. These values are carried forward from the [team's recorded report](https://github.com/Muhammad-Jaddoua/ECHO-HEART/blob/534f187ff1f3779886332eec1b33e2979eab5d0d/docs/phase3/final_report.md); they were not re-measured for this revision.
 
@@ -196,7 +196,13 @@ This earlier component test demonstrates removed repeated string allocations. Co
 
 Allocation fell by about 83% and collections by about 80%, with 0.1 to 0.6 ms off the average frame. The remaining 4 KB per frame includes the recorder's own CSV formatting, so it is an upper bound for the game. **Performance of the updated version (`main`).** After the fix, every measured spot averages 3.9 to 6.6 ms (about 150 to 255 FPS), with a 99th percentile of at most 10.1 ms and allocation of about 4 KB per frame, so the updated source is at least as fast as the release in every area and its worst-case meadow p99 improved from 15.8 to 9.3 ms. **The fix is committed on `main` after the release and the published `v1.0-final` Windows and web archives were not rebuilt:** they still contain the old behaviour (about 25 KB per frame). This is acceptable for evaluation because the fix is not intended to change gameplay or visuals, and the released source, measured as a Development Build in the "before the fix" table above, already meets the 60 FPS target everywhere (the archives themselves are not instrumented, so their frame times were not measured directly). The same ablation also showed that the minimap, hearts, audio, AI, combat and atmosphere code allocate negligibly per frame.
 
-**Remaining investigation.** [ProjectileAttack](../../Assets/_Project/Scripts/Combat/ProjectileAttack.cs) still instantiates shots and optional use VFX, so complete projectile pooling is not claimed. The ablation found combat code allocating negligibly in the sampled spots, but a combat-loaded capture, Profiler-window screenshots and a browser (WebGL) measurement are open items ([#44](https://github.com/Muhammad-Jaddoua/ECHO-HEART/issues/44)).
+**Profiler-window capture (Editor Play mode).** The Unity Profiler recorded 5,075 frames of Editor Play mode on the same machine:
+
+![Unity Profiler in Editor Play mode](../media/profiler/editor-profiler-playmode.png)
+
+Reading it: in the CPU Usage module the frame time sits mostly below the 16 ms (60 FPS) line, rendering and scripts dominate, and the red markers in the Highlights bar and the occasional taller bars are the isolated spikes (a few cross the 33 ms line). The Rendering module shows steady batch, SetPass and triangle counts, and the Memory module's *GC Allocated In Frame* trace shows recurring allocation spikes; the capture does not say which code allocates them and the project revision it ran was not recorded, so it is not used to claim anything about the fix. The Hierarchy at the bottom shows the last recorded frame, which is an Editor idle frame (0.34 ms), so it is not a gameplay frame. The Editor adds its own overhead, so this capture shows the Profiler views and the spike pattern; the standalone tables above are the performance figures of record.
+
+**Remaining investigation.** [ProjectileAttack](../../Assets/_Project/Scripts/Combat/ProjectileAttack.cs) still instantiates shots and optional use VFX, so complete projectile pooling is not claimed. The ablation found combat code allocating negligibly in the sampled spots, but a combat-loaded capture, a Profiler capture of the built player and a browser (WebGL) measurement are open items ([#44](https://github.com/Muhammad-Jaddoua/ECHO-HEART/issues/44)).
 
 ### Final-build stability evidence
 
@@ -232,7 +238,7 @@ Recorded Merged5 checks cover the gate/ending (**20**), Ice fight/seal (**6**), 
 | ID | Priority | Open item | Tracking |
 |---|---|---|---|
 | K-01 | P2 | Isolated frame spikes of 26 to 64 ms in standalone runs, not attributed to a cause. | Section 5 |
-| K-02 | P2 | WebGL/browser FPS and load time, mouse capture in a normal browser, a combat-loaded profile and Profiler-window captures were not measured. | [#44](https://github.com/Muhammad-Jaddoua/ECHO-HEART/issues/44) |
+| K-02 | P2 | WebGL/browser FPS and load time, mouse capture in a normal browser, a combat-loaded profile and a Profiler capture of the built player were not measured (one Editor Play-mode Profiler capture is in section 5). | [#44](https://github.com/Muhammad-Jaddoua/ECHO-HEART/issues/44) |
 | K-03 | P3 | Release archives predate the cloth-banner garbage fix on `main`; the banners were not re-inspected visually in game after it. | [#43](https://github.com/Muhammad-Jaddoua/ECHO-HEART/issues/43) |
 | K-04 | P3 | `ProjectileAttack` still instantiates shots (no pooling). | Section 5 |
 | K-05 | P3 | Licence text for the TomMusic and Leohpaz audio packs is unconfirmed. | [#45](https://github.com/Muhammad-Jaddoua/ECHO-HEART/issues/45) |

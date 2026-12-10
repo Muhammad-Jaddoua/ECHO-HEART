@@ -2,7 +2,7 @@
 
 *Borrow their powers. Restore your world.*
 
-**▶ [Play it in your browser](https://play.unity.com/en/games/64fa2851-1153-43fe-a79e-72d831277c83/echoheart)** (Unity Play) · [Windows and web builds](https://github.com/Muhammad-Jaddoua/ECHO-HEART/releases/tag/v1.0-final) · [Demo video (5 min)](https://github.com/Muhammad-Jaddoua/ECHO-HEART/blob/main/docs/media/echoheart-demo.mp4)
+**▶ [Play it in your browser](https://play.unity.com/en/games/64fa2851-1153-43fe-a79e-72d831277c83/echoheart)** (Unity Play) · [Windows and web builds](https://github.com/Muhammad-Jaddoua/ECHO-HEART/releases/tag/v1.0-final) · [Demo video (5 min 33 s)](https://github.com/Muhammad-Jaddoua/ECHO-HEART/blob/main/docs/media/echoheart-demo.mp4)
 
 <p align="center"><a href="https://play.unity.com/en/games/64fa2851-1153-43fe-a79e-72d831277c83/echoheart"><img src="docs/media/echoheart-thumbnail.png" alt="Echoheart: a small spirit on a forest path" width="720"></a></p>
 
@@ -82,7 +82,7 @@ Turning it off puts everything back.
 The combined review scene is [`Jehad_V1.27.unity`](Assets/_Project/Scenes/Jehad/Jehad_V1.27.unity).
 It contains Jehad's world, collectibles/secrets, flow, menus, music, SFX and VFX
 with the historical movement-only review player. The production player is
-integrated in Echoheart, Merged2 and Merged3; see the merged folder for current scene work.
+integrated in the final scene `Echoheart_Final` (earlier steps Merged2 to Merged7 remain in the merged folder for comparison).
 
 Contribution, validation evidence and integration details: [`docs/jehad/README.md`](docs/jehad/README.md).
 

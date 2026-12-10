@@ -11,7 +11,7 @@ collections (`ProfilerRecorder`). The build is made by `Assets/_Project/Editor/P
 
 | File | What it is |
 |---|---|
-| `frames_run1_as_released.csv` | Every sampled frame, the game exactly as released (before the allocation fix) |
+| `frames_run1_as_released.csv` | Every sampled frame, the released scene before the allocation fix (Development Build) |
 | `frames_run2_repeat.csv` | A repeat of run 1, same settings |
 | `frames_after_fix.csv` | Same capture after the cloth-banner allocation fix |
 | `summary_all_runs.md` | Per-spot tables for all three runs |

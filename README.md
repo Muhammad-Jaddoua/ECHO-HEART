@@ -86,13 +86,16 @@ integrated in Echoheart, Merged2 and Merged3; see the merged folder for current 
 
 Contribution, validation evidence and integration details: [`docs/jehad/README.md`](docs/jehad/README.md).
 
-Tariq and Mohammed: start with the [integration handoff](docs/jehad/INTEGRATION.md) for player/combat bindings, event ownership, retry rules and joint tests.
+Tariq and Muhammad: start with the [integration handoff](docs/jehad/INTEGRATION.md) for player/combat bindings, event ownership, retry rules and joint tests.
 
 ## Docs
 
 - Proposal: [`docs/phase1/echoheart_proposal.pdf`](docs/phase1/echoheart_proposal.pdf)
 - Design reference: [`docs/reference/game-design.md`](docs/reference/game-design.md)
 - Architecture: [`docs/reference/architecture.md`](docs/reference/architecture.md)
+- Phase 3 final report (build, visual/audio pass, performance, bug log, presentation, postmortem): [`docs/phase3/final_report.md`](docs/phase3/final_report.md)
+- Standalone profiling evidence and raw data: [`docs/phase3/perf/`](docs/phase3/perf/README.md)
+- Known issues and open work: [issue board, milestone M3](https://github.com/Muhammad-Jaddoua/ECHO-HEART/issues) and report section 6
 - Milestone 2 plan: [`docs/plan/milestone2-plan.md`](docs/plan/milestone2-plan.md)
 - Contributing / workflow: [`CONTRIBUTING.md`](CONTRIBUTING.md)
 - Asset credits: [`docs/ASSET_CREDITS.md`](docs/ASSET_CREDITS.md)

@@ -4,7 +4,7 @@
 **Team:** Muhammad Jaddoua, Tariq Alothman and Jehad Alharbi  
 **Instructor:** Dr. Omar Hammad  
 **Report date:** 11 December 2026  
-**Release:** [v1.0-final](https://github.com/Muhammad-Jaddoua/ECHO-HEART/releases/tag/v1.0-final), tagged commit [`d2fa801`](https://github.com/Muhammad-Jaddoua/ECHO-HEART/commit/d2fa801460f579737e0acd24e3b511bf9663a2b0)  
+**Release:** [v1.0-final](https://github.com/Muhammad-Jaddoua/ECHO-HEART/releases/tag/v1.0-final), published 9 December 2026, tagged commit [`d2fa801`](https://github.com/Muhammad-Jaddoua/ECHO-HEART/commit/d2fa801460f579737e0acd24e3b511bf9663a2b0)  
 **Production scene:** `Assets/_Project/Scenes/Echoheart_Final.unity`  
 **Engine and pipeline:** Unity 6000.3.27f1, Universal Render Pipeline (URP)
 
@@ -92,6 +92,14 @@ Swimming activates through the water system. Settings offer Music/SFX volume, re
 | Post-processing | A runtime URP volume uses neutral tonemapping, color adjustments, bloom and vignette. Parameters follow the current mood. The tunnel has its own black-fog mood so island atmosphere does not leak into the ending. The red low-health edge is restricted to the last heart. |
 | HUD and usability | Heart-based health, power identification, relic/Echo progress, map, interaction prompts and a slim contextual boss bar expose the current state. Weakness appears inside the boss bar. Hints were shortened and moved into a small side panel; redundant bottom-of-screen information was removed. |
 
+**In-game stills.** Frames from the [5 min 33 s demo recording](../media/echoheart-demo.mp4) of the final build show the result of the pass (full-size files are in [docs/media/shots](../media/shots/)):
+
+| | | |
+|---|---|---|
+| ![Start meadow](../media/shots/meadow.jpg)<br>Start meadow | ![Stone Knight arena](../media/shots/stone-knight.jpg)<br>Stone Knight arena, weakness in the boss bar | ![Frost Warden](../media/shots/frost-warden.jpg)<br>Frost Warden in the ice cave |
+| ![Snow approach](../media/shots/snow.jpg)<br>Snowy approach with Ice relic puzzle | ![Cinder Colossus](../media/shots/cinder-colossus.jpg)<br>Cinder Colossus, molten mood | ![Celestial Sentinel](../media/shots/celestial-sentinel.jpg)<br>Celestial Sentinel clearing |
+| ![Lake gate](../media/shots/lake-gate.jpg)<br>Lake gate with the four Echoes | ![Completion screen](../media/shots/completion.jpg)<br>Completion screen after the tunnel | |
+
 Regional snow and an ice atmosphere extend onto the approach to Frostveil. Solid bridge decks, adjusted scenery placement and the Ice relic puzzle were integrated through the later merged scenes. The final portal tunnel was shortened, capped and faded from gold to black to hide the edge of the world and make completion more deliberate.
 
 Models, textures, sounds and generated/project-authored graphics are listed in [Asset Credits](../ASSET_CREDITS.md). The Echo Heart chamber artwork is identified there as generated imagery fitted to the team's heart outline. The credits still identify missing licence-text confirmation for the TomMusic and Leohpaz audio packs; this provenance gap remains documented rather than being described as fully cleared.
@@ -116,9 +124,9 @@ The [proposal-derived design target](../reference/game-design.md) is **60 FPS at
 
 Raw data, charts and the method are in [docs/phase3/perf](perf/README.md).
 
-**Setup.** A Windows Development Build of `Echoheart_Final` (the released scene) on an Intel Core i7-14650HX, NVIDIA GeForce RTX 4060 Laptop GPU (Direct3D 12) and 32 GB RAM, **1920 x 1080 windowed**, quality level "PC" with VSync off. A command-line recorder in the player started a new game, switched on developer mode with god mode, visited six spots and, after 6 s of settling, sampled **every frame for 10 s** per spot (about 11,000 frames per run). It read frame time, CPU and GPU frame time, draw calls, SetPass calls, triangles and GC activity from the player itself.
+**Setup.** A Windows Development Build of `Echoheart_Final` (the released scene, with the same game code as the release `d2fa801` plus the profiling recorder; the release archives themselves are not instrumented) on an Intel Core i7-14650HX, NVIDIA GeForce RTX 4060 Laptop GPU (Direct3D 12) and 32 GB RAM, **1920 x 1080 windowed**, quality level "PC" with VSync off. A command-line recorder in the player started a new game, switched on developer mode with god mode, teleported to six spots and held the player there (no scripted combat; the arena and cave rows are therefore the cost of each area with whatever enemies are active, not a measured fight sequence), visiting six spots and, after 6 s of settling, sampled **every frame for 10 s** per spot (about 11,000 frames per run). It read frame time, CPU and GPU frame time, draw calls, SetPass calls, triangles and GC activity from the player itself.
 
-**Result for the game as released (run 1).**
+**Result for the released scene before the fix (run 1, Development Build).**
 
 | Spot | Avg frame ms (fps) | p99 ms | Worst ms | 1% low fps | Frames over 16.7 ms | CPU ms | GPU ms | Draw calls | SetPass |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -129,17 +137,17 @@ Raw data, charts and the method are in [docs/phase3/perf](perf/README.md).
 | Ice cave | 6.2 (162) | 11.2 | 26.3 | 89 | 0.2% | 6.2 | 2.7 | 1827 | 156 |
 | Lake gate | 5.9 (168) | 10.0 | 34.9 | 100 | 0.3% | 5.9 | 3.1 | 1329 | 131 |
 
-A second run with the same settings agreed within about 0.5 ms on every average (`frames_run2_repeat.csv`).
+A second run with the same settings agreed within about 0.5 ms on every average (`frames_run2_repeat.csv`). Worst frames were not reproducible between runs: the repeat run had 34.1 ms in the meadow (57.6 ms in run 1) and a single 64.3 ms frame in the Knight arena that run 1 did not show; the after-fix run's worst frame was 25.8 ms in the meadow.
 
 ![Frame time per spot](perf/frametime.png)
 
-- **Target.** The 60 FPS / 16.67 ms budget at 1080p is met at every measured spot: averages are 4.2 to 7.2 ms (138 to 235 FPS), the 99th percentile is at most 15.8 ms, and at most 0.9% of frames exceed the budget. The Editor figures reported earlier (40 to 48 FPS) were dominated by the Editor itself.
-- **Spikes.** The worst frames are isolated: 57.6 ms in the start meadow (two spikes inside 10 s), 34.9 ms at the lake gate and 26.3 ms in the ice cave. They were not attributed to a cause; they are the remaining stability risk.
-- **Bottleneck.** The game is **CPU-bound**: CPU frame time equals frame time and the GPU needs only 1.9 to 3.3 ms. Frame time follows draw calls: the meadow, amber forest and ice cave submit about 1,700 to 1,900 draw calls and cost 6 to 7 ms, the arenas about 300 to 450 and cost 4 to 4.5 ms. Dense scenery is therefore the main cost, which the foliage batching and LODs listed below are aimed at.
+- **Target.** The 60 FPS / 16.67 ms budget at 1080p is met at every measured spot: averages are 4.2 to 7.2 ms (138 to 235 FPS), the 99th percentile is at most 15.8 ms, and at most 0.9% of frames exceed the budget. The earlier Editor Play-mode figures (40 to 48 FPS) are much slower than the player; the Editor adds overhead of its own, which was not separately measured.
+- **Spikes.** The worst frames are isolated: 57.6 ms in the start meadow (two spikes inside 10 s), 34.9 ms at the lake gate and 26.3 ms in the ice cave. They moved between runs (see above), were not attributed to a cause, and are the remaining stability risk.
+- **Bottleneck.** The game is **CPU-bound**: CPU frame time equals frame time and the GPU needs only 1.9 to 3.3 ms. Frame time follows draw calls: the meadow, amber forest and ice cave submit about 1,700 to 1,900 draw calls and cost 6 to 7 ms, the arenas about 300 to 450 and cost 4 to 4.5 ms. Dense scenery is therefore the main cost, which the foliage batching and LODs listed below are aimed at. The ablation corroborates this (single 6 s samples in the meadow, [ablation.md](perf/ablation.md)): switching the whole World group off cut the frame from 6.70 to 4.07 ms and Foliage alone to 5.45 ms, whereas AI, Audio and Combat changed it by 0.2 ms or less and UI by about 0.7 ms.
 
 ![CPU and GPU time per spot](perf/cpu_gpu.png)
 
-**Limits of this evidence.** One machine; the Unity Editor was open and idle; god mode was on; Development Build overhead is included; the numbers come from in-player counters and charts, not Profiler-window screenshots; the WebGL build was not measured.
+**Limits of this evidence.** One machine; the Unity Editor was open and idle; god mode was on and no combat was scripted, so a fight-loaded frame budget was not measured; Development Build overhead is included; the numbers come from in-player counters and charts, not Profiler-window screenshots; the WebGL build was not measured.
 
 The earlier Editor-only measurements below, recorded on **Merged5 on 9 December 2026**, are kept for history and are superseded by the standalone profile. The team recorded them, in Unity Editor Play mode, on an **Intel Core i7-14650HX, NVIDIA GeForce RTX 4060 Laptop GPU and 32 GB RAM**. Game-view resolution was **1453 x 734**, VSync was off, and each location was sampled once per frame for **8 seconds**. These values are carried forward from the [team's recorded report](https://github.com/Muhammad-Jaddoua/ECHO-HEART/blob/534f187ff1f3779886332eec1b33e2979eab5d0d/docs/phase3/final_report.md); they were not re-measured for this revision.
 
@@ -188,38 +196,47 @@ This earlier component test demonstrates removed repeated string allocations. Co
 
 Allocation fell by about 83% and collections by about 80%, with 0.1 to 0.6 ms off the average frame. The remaining 4 KB per frame includes the recorder's own CSV formatting, so it is an upper bound for the game. **Performance of the updated version (`main`).** After the fix, every measured spot averages 3.9 to 6.6 ms (about 150 to 255 FPS), with a 99th percentile of at most 10.1 ms and allocation of about 4 KB per frame, so the updated source is at least as fast as the release in every area and its worst-case meadow p99 improved from 15.8 to 9.3 ms. **The fix is committed on `main` after the release and the published `v1.0-final` Windows and web archives were not rebuilt:** they still contain the old behaviour (about 25 KB per frame). This is acceptable for evaluation because the fix is not intended to change gameplay or visuals, and the released builds, which are the ones measured in the "as released" table above, already meet the 60 FPS target everywhere. The same ablation also showed that the minimap, hearts, audio, AI, combat and atmosphere code allocate negligibly per frame.
 
-**Remaining investigation.** [ProjectileAttack](../../Assets/_Project/Scripts/Combat/ProjectileAttack.cs) still instantiates shots and optional use VFX, so complete projectile pooling is not claimed. Profiling the released player should establish the dominant markers before comparing individual fixes.
+**Remaining investigation.** [ProjectileAttack](../../Assets/_Project/Scripts/Combat/ProjectileAttack.cs) still instantiates shots and optional use VFX, so complete projectile pooling is not claimed. The ablation found combat code allocating negligibly in the sampled spots, but a combat-loaded capture, Profiler-window screenshots and a browser (WebGL) measurement are open items ([#44](https://github.com/Muhammad-Jaddoua/ECHO-HEART/issues/44)).
 
 ### Final-build stability evidence
 
-The team's 11 December record reports a Windows build completed in **59 s with 0 errors**, with **510 warnings attributed to packages**, and a WebGL build completed in **4 min 46 s with 0 errors**. The Windows player was then left running for **35 seconds**, at approximately **0.9 GB working set**, with no errors or exceptions reported in its log. This is a launch smoke test, not a sustained performance test or proof of a full end-to-end playthrough.
+The build record for the release archives (built 9 December 2026 from `d2fa801`) reports a Windows build completed in **59 s with 0 errors**, with **510 warnings attributed to packages**, and a WebGL build completed in **4 min 46 s with 0 errors**. The Windows player was then left running for **35 seconds**, at approximately **0.9 GB working set**, with no errors or exceptions reported in its log. This is a launch smoke test, not a sustained performance test or proof of a full end-to-end playthrough.
 
-The standalone profile above replaces the earlier gap in final-player captures and supplies a controlled before/after result. Final-browser FPS and loading measurements are still missing, and a raw build log is not attached. Browser mouse capture was checked only in an embedded pane; a normal-browser demo check is still needed.
+The standalone profile above fills the earlier gap in final-player captures and supplies a controlled before/after result. Final-browser FPS and loading measurements are still missing, and a raw build log is not attached. Browser mouse capture was checked only in an embedded pane; a normal-browser demo check is still needed.
 
 ## 6. Bug triage and stability log
 
 Priority uses **P1** for major gameplay/progression risks, **P2** for significant interaction or presentation problems, and **P3** for smaller readability issues. Verification is stated separately from implementation.
 
-| Priority | Issue | Resolution | Recorded verification |
-|---|---|---|---|
-| P1 | Outside testers could not connect the heart-related goal to a visible objective in the world. | Added the lake gate, placeable Echoes and portal ending to make progress and the finish explicit. | Outside feedback and the resulting changes are recorded retrospectively in the latest team report. |
-| P1 | Bosses could follow the player outside their arenas. | Added arena confinement for pursuit, charges and return movement. | Present in the final boss/world source and documented in the final integration history; no separate final-build capture is attached. |
-| P1 | The Ice cave remained enterable/exitable during its encounter. | An icicle seal closes for the fight and releases after defeat/reset. | Merged5 scripted checks covered open-before, sealed-during, blocked passage and open-after behaviour. |
-| P2 | Expanding woodland atmosphere changed the starting meadow's mood. | Resized the zone and compared the meadow against the earlier atmosphere reference. | Team integration check recorded in the earlier final report. |
-| P2 | The Ice relic platform's shots hit an invisible obstacle. | Disabled a stale tree-trunk collider and raised the plate by 0.1 m. | Sphere sweeps reached all three targets; the repository owner subsequently confirmed the puzzle working in play. |
-| P2 | The gate faced away from the bridge and an enemy occupied its approach. | Rotated the gate and moved the enemy to the far bridge approach. | Recorded scene-placement correction. |
-| P2 | The ending tunnel was too long and exposed the world edge. | Shortened the walk, capped both ends, applied a tunnel-specific black-fog mood and refined the fade. | Included in the final scene; earlier gate/ending checks were run on Merged5. |
-| P2 | Hints described behaviour the game did not provide. | Checked hints against implementation, shortened them and moved them into a compact side panel. | Original text preserved in the [hint backup](../plan/merged5-hints-backup.md). |
-| P3 | Boss health UI and the bottom location line obscured play. | Used a slim boss bar with its weakness and removed redundant location text. | Recorded UI revision. |
-| P3 | Charge warnings overpowered the ground underneath them. | Replaced the bright strip with a translucent aiming/locked warning. | Implemented in the final warning material/script. |
-| P3 | The red low-health edge appeared too early. | Changed it to appear only on the last heart. | The latest team record confirms in play that it shows only on the last heart. |
-| P2 | Constant per-frame garbage (about 25 KB per frame, 28 to 47 garbage collections per 10 s) in every area. | Cloth banners in `ThemeScatter` no longer clone their vertex arrays every frame; one buffer is reused. | Standalone before/after capture: about 4 KB per frame and 5 to 10 collections per 10 s afterwards. Committed after the release, so the published archives do not include it (section 5). |
+| ID | Priority | Issue | Resolution | Recorded verification | Status |
+|---|---|---|---|---|---|
+| B-01 | P1 | Outside testers could not connect the heart-related goal to a visible objective in the world. | Added the lake gate, placeable Echoes and portal ending to make progress and the finish explicit. | Outside feedback and the resulting changes are recorded retrospectively in the latest team report. | Fixed in the final build |
+| B-02 | P1 | Bosses could follow the player outside their arenas. | Added arena confinement for pursuit, charges and return movement. | Present in the final boss/world source and documented in the final integration history; no separate final-build capture is attached. | Fixed in the final build |
+| B-03 | P1 | The Ice cave remained enterable/exitable during its encounter. | An icicle seal closes for the fight and releases after defeat/reset. | Merged5 scripted checks covered open-before, sealed-during, blocked passage and open-after behaviour. | Fixed in the final build |
+| B-04 | P2 | Expanding woodland atmosphere changed the starting meadow's mood. | Resized the zone and compared the meadow against the earlier atmosphere reference. | Team integration check recorded in the earlier final report. | Fixed in the final build |
+| B-05 | P2 | The Ice relic platform's shots hit an invisible obstacle. | Disabled a stale tree-trunk collider and raised the plate by 0.1 m. | Sphere sweeps reached all three targets; the repository owner subsequently confirmed the puzzle working in play. | Fixed in the final build |
+| B-06 | P2 | The gate faced away from the bridge and an enemy occupied its approach. | Rotated the gate and moved the enemy to the far bridge approach. | Recorded scene-placement correction. | Fixed in the final build |
+| B-07 | P2 | The ending tunnel was too long and exposed the world edge. | Shortened the walk, capped both ends, applied a tunnel-specific black-fog mood and refined the fade. | Included in the final scene; earlier gate/ending checks were run on Merged5. | Fixed in the final build |
+| B-08 | P2 | Hints described behaviour the game did not provide. | Checked hints against implementation, shortened them and moved them into a compact side panel. | Original text preserved in the [hint backup](../plan/merged5-hints-backup.md). | Fixed in the final build |
+| B-09 | P3 | Boss health UI and the bottom location line obscured play. | Used a slim boss bar with its weakness and removed redundant location text. | Recorded UI revision. | Fixed in the final build |
+| B-10 | P3 | Charge warnings overpowered the ground underneath them. | Replaced the bright strip with a translucent aiming/locked warning. | Implemented in the final warning material/script. | Fixed in the final build |
+| B-11 | P3 | The red low-health edge appeared too early. | Changed it to appear only on the last heart. | The latest team record confirms in play that it shows only on the last heart. | Fixed in the final build |
+| B-12 | P2 | Constant per-frame garbage (about 25 KB per frame, 28 to 47 garbage collections per 10 s) in every area. | Cloth banners in `ThemeScatter` no longer clone their vertex arrays every frame; one buffer is reused. | Standalone before/after capture: about 4 KB per frame and 5 to 10 collections per 10 s afterwards. Committed after the release, so the published archives do not include it (section 5). | Fixed on `main`; not in the release archives |
 
-Recorded Merged5 checks cover the gate/ending (**20**), Ice fight/seal (**6**), all four bosses' charges and the enlarged Fire room/extra enemies. These are earlier integration checks, not a fresh run of the final binaries.
+Recorded Merged5 checks cover the gate/ending (**20**), Ice fight/seal (**6**), all four bosses' charges and the enlarged Fire room/extra enemies. These counts come from the team's earlier report; their log files are not in the repository, and they are earlier integration checks, not a fresh run of the final binaries.
 
 **Outside playtesting.** External testers did play the game and report unclear goals, world problems and the sinking Ice puzzle platform. Their findings informed the gate/portal ending and world/puzzle fixes. This is retrospective feedback evidence: tester identities, session dates, counts and a structured session log were not preserved, so the original three-tester target cannot be verified from the record. The owner also reported a problem-free playthrough on 10 December.
 
-**Carry-over and known limits:** formal playtest documentation, browser (WebGL) performance measurement and audio licence-text confirmations remain open.
+**Open and known issues.** Each is tracked on the [issue board](https://github.com/Muhammad-Jaddoua/ECHO-HEART/issues) under milestone *M3 - Final Build*.
+
+| ID | Priority | Open item | Tracking |
+|---|---|---|---|
+| K-01 | P2 | Isolated frame spikes of 26 to 64 ms in standalone runs, not attributed to a cause. | Section 5 |
+| K-02 | P2 | WebGL/browser FPS and load time, a combat-loaded profile and Profiler-window captures were not measured. | [#44](https://github.com/Muhammad-Jaddoua/ECHO-HEART/issues/44) |
+| K-03 | P3 | Release archives predate the cloth-banner garbage fix on `main`; the banners were not re-inspected visually in game after it. | [#43](https://github.com/Muhammad-Jaddoua/ECHO-HEART/issues/43) |
+| K-04 | P3 | `ProjectileAttack` still instantiates shots (no pooling). | Section 5 |
+| K-05 | P3 | Licence text for the TomMusic and Leohpaz audio packs is unconfirmed. | [#45](https://github.com/Muhammad-Jaddoua/ECHO-HEART/issues/45) |
+| K-06 | P3 | No structured playtest log (testers played; findings were fixed in B-01 and B-05). | [#21](https://github.com/Muhammad-Jaddoua/ECHO-HEART/issues/21) |
 
 ## 7. Final presentation package and repository cleanup
 
@@ -233,29 +250,31 @@ Recorded Merged5 checks cover the gate/ending (**20**), Ice fight/seal (**6**), 
 | Production tour | Show woodland, Frostveil and water, with an area-music transition. Briefly show settings/map. | Lighting/material/audio integration, animation and usability. |
 | Failure and ending | Demonstrate retry, then place four Echoes and enter the lake portal/tunnel. | Fail/win state flow and the guarded completion sequence. |
 
-Normal gameplay is preferred. Any Developer-tab teleport or portal shortcut used for a compressed tour must be disclosed. No rehearsal record is attached.
+Normal gameplay is preferred. Any Developer-tab teleport or portal shortcut used for a compressed tour must be disclosed. A timed rehearsal was not recorded; the 5 min 33 s fallback video below is the recorded end-to-end run.
 
 ### Fallback media and offline plan
 
 **Fallback demo video URL:** <https://github.com/Muhammad-Jaddoua/ECHO-HEART/blob/main/docs/media/echoheart-demo.mp4>
 
-The recording (5 min 33 s, re-encoded to 1080p) is a playthrough of the final build, committed at `docs/media/echoheart-demo.mp4`. The published Windows ZIP remains the offline executable backup.
+The recording (5 min 33 s, re-encoded to 1080p, 76 MB) is a playthrough of the final build, committed at `docs/media/echoheart-demo.mp4`. It is stored with Git LFS, so the GitHub link above plays it in the browser, while a clone needs `git lfs pull`. It uses the Developer settings tab (visible at 0:35) to compress the tour, which the demo plan above requires us to disclose. The published Windows ZIP remains the offline executable backup, and the release page lists both archives.
 
 ### Release and repository state
 
 - [v1.0-final](https://github.com/Muhammad-Jaddoua/ECHO-HEART/releases/tag/v1.0-final) publishes both Windows and Web archives and identifies the released source snapshot.
 - The [README](../../README.md) supplies the play link, controls, setup, build instructions and team roles. `Echoheart_Final` is the sole enabled build scene; earlier merged scenes remain for comparison rather than being included in the final scene list.
 - [Asset Credits](../ASSET_CREDITS.md), the [contract-change log](../reference/contract-changes.md) and the [last polish plan](../plan/merged5-plan.md) retain the production trail and cut work.
-- [Issues](https://github.com/Muhammad-Jaddoua/ECHO-HEART/issues), [pull requests](https://github.com/Muhammad-Jaddoua/ECHO-HEART/pulls) and commits retain the collaboration record. Earlier work used branches/PRs; final integration moved directly onto `main` by team decision, falling short of the course's teammate-reviewed PR policy.
+- [Issues](https://github.com/Muhammad-Jaddoua/ECHO-HEART/issues), [pull requests](https://github.com/Muhammad-Jaddoua/ECHO-HEART/pulls) and commits retain the collaboration record. On 11 December 2026 the Phase 2 issues that were delivered were closed, milestone *M3 - Final Build* was created, and Phase 3 work was recorded as issues [#39 to #42](https://github.com/Muhammad-Jaddoua/ECHO-HEART/issues?q=is%3Aissue+milestone%3A%22M3+-+Final+Build+%28Dec+10%29%22) with the open items above. Those four issues are retroactive records (the work was done directly on `main`) and say so; pull request [#33](https://github.com/Muhammad-Jaddoua/ECHO-HEART/pull/33) (TextMesh Pro import) is still open. Earlier work used branches/PRs; final integration moved directly onto `main` by team decision, falling short of the course's teammate-reviewed PR policy.
 - This report revision updates documentation. It does not replace the release archives, move the final tag or claim that missing captures were produced.
 
 ## 8. Team postmortem
 
-**What worked.** Versioned checkpoints enabled comparison while retaining playable references. Shared contracts separated player, combat, UI and world ownership, and one data-driven charge implementation supported four guardians. Outside feedback exposed the unclear goal and prompted the gate/portal ending. Native checks caught concrete errors such as an atmosphere boundary affecting the start area. The final scene and published archives provide a clear delivery target.
+**What worked.** Versioned checkpoints enabled comparison while retaining playable references. Shared contracts separated player, combat, UI and world ownership, and one data-driven charge implementation supported four guardians. Outside feedback exposed the unclear goal and prompted the gate/portal ending. Checks run inside Unity (compilation, scripted scene checks and play tests) caught concrete errors such as an atmosphere boundary affecting the start area. The final scene and published archives provide a clear delivery target.
 
 **What failed.** Growth from one guardian and a small clearing to four encounters, more regions, swimming, roll, a map and a staged ending displaced standalone profiling, formal playtest records, recording and review. Source-only checks missed problems exposed by Unity compilation and gameplay. Direct integration on `main` reduced review discipline. Earlier scene copies also remained coupled when they referenced shared prefabs or scripts.
 
-**What we would change.** Freeze content earlier; use native compile/play checks before polishing; profile the released player from the first complete loop; schedule outside testers and recording before the final week; and keep branch/PR review through release. Near-term work is a final-player 1080p profile on the declared hardware, a controlled optimization comparison guided by that capture, completion of the fallback recording, and closure of the remaining playtest/provenance records. Additional content comes after these delivery gaps.
+**What we would change.** Freeze content earlier; use native compile/play checks before polishing; profile the released player from the first complete loop; schedule outside testers and recording before the final week; and keep branch/PR review through release. Near-term work is a combat-loaded and browser (WebGL) profile with Profiler-window captures, rebuilding the release archives from `main` with the garbage fix, a structured playtest log and closure of the audio provenance record (items K-01 to K-06). Additional content comes after these delivery gaps.
+
+**What the data taught us.** Profiling the player late was costly in a specific way: the standalone capture found about 25 KB of garbage per frame in every area, caused by one mesh-clone loop that had shipped in the release unnoticed, and finding it took a systematic ablation (switching behaviour groups off one at a time) rather than a glance. Editor Play-mode measurements had hidden it behind Editor overhead. The lesson we would apply from the first complete loop is to profile the built player with a fixed, repeatable capture script, as `PerfCaptureRun` now does.
 
 ## 9. Team contributions in Phase 3
 
@@ -278,5 +297,5 @@ The following preserves the [team's latest contribution record](https://github.c
 | Technical art and polish | Layered animation, procedural swimming, elemental VFX, camera handling and post-processing (section 3). |
 | Audio systems design | Spatial SFX, event/stage-driven cues, regional music weights, battle mixing and separate volume controls (section 4). |
 | UI/UX feedback | Hearts, power/progress indicators, map, compact prompts, boss weakness and reverting display settings (sections 1 and 3). |
-| Performance optimization and debugging | Editor measurements, the scoped allocation comparison, bounded subsystem strategies and severity-based fixes; final-player evidence remains incomplete (sections 5-6). |
+| Performance optimization and debugging | A standalone 1080p profile of the final scene (two runs plus a fix run), an ablation that isolated and removed 25 KB per frame of garbage, bounded subsystem strategies and severity-based fixes; Profiler-window captures and combat-loaded and browser measurements remain open (sections 5-6). |
 | Production and collaboration practices | A tagged release, reproducible scene/build selection, named contributions and production records, with the late PR-workflow deviation stated explicitly (sections 7-9). |

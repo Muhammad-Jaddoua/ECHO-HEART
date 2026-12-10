@@ -1,4 +1,4 @@
-### uncapped
+### Run 1: released scene before the fix (VSync off)
 
 | Spot | Frames | Avg ms (fps) | p95 | p99 | Worst | 1% low fps | >16.7 ms | >33.3 ms | CPU ms | GPU ms | Main thread ms | Draw calls | Batches | SetPass | Tris (M) | GC heap MB | Total MB | GC runs | Alloc MB/s | Alloc KB/frame |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -9,7 +9,7 @@
 | Ice cave | 1616 | 6.2 (162) | 9.0 | 11.2 | 26.3 | 89 | 0.2% | 0.0% | 6.2 | 2.7 | 6.2 | 1827 | 1796 | 156 | 1.51 | 21 | 530 | 32 | 3.95 | 25.0 |
 | Lake gate | 1685 | 5.9 (168) | 7.2 | 10.0 | 34.9 | 100 | 0.3% | 0.1% | 5.9 | 3.1 | 5.9 | 1329 | 1318 | 131 | 1.79 | 20 | 529 | 33 | 3.99 | 24.2 |
 
-### vsync
+### Run 2: repeat of run 1 (VSync off)
 
 | Spot | Frames | Avg ms (fps) | p95 | p99 | Worst | 1% low fps | >16.7 ms | >33.3 ms | CPU ms | GPU ms | Main thread ms | Draw calls | Batches | SetPass | Tris (M) | GC heap MB | Total MB | GC runs | Alloc MB/s | Alloc KB/frame |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -20,7 +20,7 @@
 | Ice cave | 1708 | 5.9 (171) | 7.7 | 10.2 | 12.1 | 98 | 0.0% | 0.0% | 5.9 | 2.9 | 5.8 | 1824 | 1793 | 155 | 1.50 | 21 | 529 | 34 | 4.20 | 25.2 |
 | Lake gate | 1820 | 5.5 (182) | 7.0 | 8.9 | 12.5 | 112 | 0.0% | 0.0% | 5.5 | 2.8 | 5.5 | 895 | 887 | 140 | 1.14 | 21 | 530 | 36 | 4.38 | 24.6 |
 
-### after
+### After the cloth-banner fix (VSync off)
 
 | Spot | Frames | Avg ms (fps) | p95 | p99 | Worst | 1% low fps | >16.7 ms | >33.3 ms | CPU ms | GPU ms | Main thread ms | Draw calls | Batches | SetPass | Tris (M) | GC heap MB | Total MB | GC runs | Alloc MB/s | Alloc KB/frame |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|

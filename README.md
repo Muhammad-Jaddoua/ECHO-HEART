@@ -2,7 +2,7 @@
 
 *Borrow their powers. Restore your world.*
 
-**▶ [Play it in your browser](https://play.unity.com/en/games/64fa2851-1153-43fe-a79e-72d831277c83/echoheart)** (Unity Play) · [Windows and web builds](https://github.com/Muhammad-Jaddoua/ECHO-HEART/releases/tag/v1.0-final)
+**▶ [Play it in your browser](https://play.unity.com/en/games/64fa2851-1153-43fe-a79e-72d831277c83/echoheart)** (Unity Play) · [Windows and web builds](https://github.com/Muhammad-Jaddoua/ECHO-HEART/releases/tag/v1.0-final) · [Demo video (5 min)](https://github.com/Muhammad-Jaddoua/ECHO-HEART/blob/main/docs/media/echoheart-demo.mp4)
 
 <p align="center"><a href="https://play.unity.com/en/games/64fa2851-1153-43fe-a79e-72d831277c83/echoheart"><img src="docs/media/echoheart-thumbnail.png" alt="Echoheart: a small spirit on a forest path" width="720"></a></p>
 

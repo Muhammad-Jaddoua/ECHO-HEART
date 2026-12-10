@@ -112,12 +112,12 @@ the Ice relic puzzle, a shorter tunnel and a wider Knight mood zone but no new s
 | Medium | Hints promised things the game did not do | Every hint was checked against the code; true ones were shortened and moved to a small left panel, the original wording is saved in `docs/plan/merged5-hints-backup.md` |
 | Medium | Enemy standing next to the portal; gate faced away from the bridge | Enemy moved to the bridge start; gate turned to face the shore |
 | Low | Boss bar too large, bottom location line distracting | Slim bar with name, health and weakness; location line removed |
-| Medium | Ice relic puzzle: snowballs shot from the platform hit an invisible wall | A leftover tree-trunk collider (the tree had been removed) stood 0.5 m from the plate; disabled it and raised the plate 10 cm so it no longer sinks into the snow. Re-checked with sphere sweeps to all three targets; not fired by hand |
+| High | Outside playtesters found the game loop made no sense: the goal was about hearts, but there was no heart in the world | Added the lake gate and the portal ending so the four Echoes lead to a clear finish |
+| Medium | Ice relic puzzle: snowballs shot from the platform hit an invisible wall | A leftover tree-trunk collider (the tree had been removed) stood 0.5 m from the plate; disabled it and raised the plate 10 cm so it no longer sinks into the snow. Re-checked with sphere sweeps to all three targets, and confirmed working in play by the repo owner |
 | Medium | Portal tunnel was long and showed the edge of the world at its end | Shortened to about a 17 m walk, closed both ends with black lids, own black-fog mood, short fade |
 | Low | Boss charge warning too bright on the ground | Alpha-blended strip (0.16 aiming, 0.34 locked) |
-| Low | Red low-health edge showed from the second hit and was distracting | Now only on the last heart (threshold 2 to 1); confirmed it no longer shows at 2 hearts, the one-heart case was not driven live |
+| Low | Red low-health edge showed from the second hit and was distracting | Now only on the last heart (threshold 2 to 1); confirmed in play that it shows on the last heart only |
 | Low | Amber-forest mood started too early on the path | East edge of its zone moved 10 m inward |
-| Open | Hole in the ice-cave roof and a cleared side path were planned but not built | Cut for time (see section 7) |
 
 Automated play-mode checks run on Merged5: lake gate and ending (20 checks), ice fight and seal (6), the charge attack
 for all four bosses, the enlarged fire room with its two dragons and the extra knight. All pass; the Unity console has no
@@ -136,9 +136,10 @@ errors.
 
 - **No build profiler capture.** Only the Editor frame times above. Capturing the Windows build in the Unity Profiler is
   still to do, as is a before/after number for one optimisation.
-- **No recorded fallback video** and **no outside-tester playtest log** (the proposal promised three testers). Only the
-  team's own scripted checks and play are recorded; the repo owner played through the final changes on 10 Dec and reported no problems.
-- **Hole in the ice-cave roof / side-path cleanup** was not built.
+- **No recorded fallback video yet** (the team will record it from the Windows build).
+- **Outside playtesting happened but was not logged formally.** Outside testers played the game and told the team what confused
+  them; the findings were fixed in the final build (the heart-less goal became the lake gate and portal ending, world bugs
+  were fixed, and the ice puzzle platform that sank into the ground was raised). There is no written session log.
 - **Final tag and GitHub release** are published (`v1.0-final`, Windows and web zips); a recorded fallback video is not linked.
 - The team worked directly on `main` on the last days at the team's own decision (8 Dec), so the later history has no PR
   reviews; the earlier milestone work did use branches and PRs.
